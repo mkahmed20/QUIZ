@@ -3,588 +3,545 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MK Chat</title>
+<meta name="theme-color" content="#0b1021">
+<title>MK Chat Pro</title>
 <style>
 :root{
-  --b:#f4f6fc;--c:#ffffffcc;--c2:#fff;--i:#0f172a;--m:#64748b;--l:#e2e8f0;
-  --p:#6366f1;--q:#ec4899;--ok:#10b981;--bad:#ef4444
+  --bg:#0b1021;
+  --surface:#121933;
+  --surface-2:#192345;
+  --glass:rgba(18,25,51,.76);
+  --ink:#f3f6ff;
+  --muted:#9aa7cc;
+  --line:rgba(255,255,255,.10);
+  --accent:#4f7cff;
+  --accent-2:#a855f7;
+  --ok:#10b981;
+  --warn:#f59e0b;
+  --bad:#ef4444;
+  --bub-in:#192345;
+  --bub-out:linear-gradient(135deg,#4f7cff,#8b5cf6);
 }
-.dark{
-  --b:#060812;--c:#0f1426d9;--c2:#131a30;--i:#f1f5f9;--m:#94a3b8;--l:#1e293b;
-  color-scheme:dark
+.light{
+  --bg:#eef2f9;
+  --surface:#ffffff;
+  --surface-2:#f4f6fb;
+  --glass:rgba(255,255,255,.82);
+  --ink:#0f172a;
+  --muted:#64748b;
+  --line:rgba(15,23,42,.10);
+  --bub-in:#ffffff;
+  --bub-out:linear-gradient(135deg,#2563eb,#7c3aed);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
 body{
-  margin:0;color:var(--i);font:15.5px/1.45 system-ui,"Noto Sans Bengali",sans-serif;
   background:
-    radial-gradient(60% 40% at 10% 0,color-mix(in srgb,var(--p) 26%,transparent),transparent),
-    radial-gradient(55% 40% at 100% 100%,color-mix(in srgb,var(--q) 24%,transparent),transparent),
-    var(--b);
-  background-attachment:fixed
+    radial-gradient(55% 45% at 15% 0%,color-mix(in srgb,var(--accent) 26%,transparent),transparent),
+    radial-gradient(55% 45% at 90% 100%,color-mix(in srgb,var(--accent-2) 22%,transparent),transparent),
+    var(--bg);
 }
-#a{
-  max-width:640px;margin:auto;height:100dvh;display:flex;flex-direction:column;
-  background:var(--c);backdrop-filter:blur(22px);position:relative;overflow:hidden
+#app{
+  max-width:680px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;
+  background:var(--glass);backdrop-filter:blur(20px);border-left:1px solid var(--line);border-right:1px solid var(--line);
+  position:relative;overflow:hidden
 }
-header{
+.topbar{
   display:flex;align-items:center;gap:10px;padding:12px 14px;
-  background:linear-gradient(120deg,var(--p),var(--q),var(--p));
-  background-size:220% 220%;animation:flow 10s ease infinite;
-  color:#fff;border-radius:0 0 24px 24px;box-shadow:0 12px 28px -12px var(--p);z-index:2
+  background:var(--surface);border-bottom:1px solid var(--line);z-index:4
 }
-header b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
-header small{opacity:.88;font-weight:400;font-size:12px}
-header button{background:#ffffff2b;color:#fff;min-width:38px;padding:8px 10px;border-radius:14px}
-.s{flex:1;overflow:auto;padding:12px;padding-bottom:84px;animation:in .28s cubic-bezier(.2,.9,.2,1)}
-input,textarea{
-  width:100%;padding:12px 16px;border-radius:22px;border:1.5px solid var(--l);
-  background:var(--c2);color:var(--i);font:inherit;margin:5px 0;transition:box-shadow .2s
+.topbar h1,.topbar b{margin:0;font-size:16px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+.icon-btn{
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+  border-radius:12px;padding:8px 10px;cursor:pointer;font:inherit;font-size:14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s
 }
-input:focus{outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--p) 22%,transparent);border-color:var(--p)}
-button{
-  font:inherit;border:0;border-radius:20px;padding:10px 14px;background:var(--b);color:var(--i);
-  cursor:pointer;transition:transform .14s,opacity .14s
+.icon-btn:active{transform:scale(.94)}
+.btn{
+  border:0;border-radius:14px;padding:11px 14px;font:inherit;font-weight:600;
+  cursor:pointer;background:var(--surface-2);color:var(--ink);transition:.15s
 }
-button:active{transform:scale(.92)}
-.p{background:linear-gradient(135deg,var(--p),var(--q));color:#fff;font-weight:700;box-shadow:0 10px 22px -10px var(--p)}
-.w{width:100%;padding:12px;margin:5px 0}
-.r{
-  display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:20px;
-  cursor:pointer;background:var(--c2);border:1px solid var(--l);margin-bottom:8px;
-  box-shadow:0 8px 20px -14px #0004;transition:transform .15s,box-shadow .15s
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
+.btn.danger{background:color-mix(in srgb,var(--bad) 18%,var(--surface-2));color:#fca5a5;border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.btn.full{width:100%;margin:5px 0}
+.scroll{flex:1;overflow:auto;padding:12px 14px 88px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:12px;margin-bottom:10px
 }
-.r:hover{transform:translateY(-1px);box-shadow:0 12px 24px -14px var(--p)}
-.r div{min-width:0;flex:1}
-.r small{display:block;color:var(--m);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.v{
-  width:46px;height:46px;flex:none;border-radius:50%;
-  background:linear-gradient(135deg,var(--p),var(--q)) center/cover;
-  color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;
-  box-shadow:0 0 0 2px var(--c2),0 0 0 4px color-mix(in srgb,var(--p) 55%,transparent);position:relative
+.row{
+  display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);margin-bottom:8px;cursor:pointer;transition:.15s
 }
-.v.on::after{
-  content:"";position:absolute;right:0;bottom:0;width:12px;height:12px;
-  border-radius:50%;background:var(--ok);border:2px solid var(--c2)
+.row:hover{border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.row .meta-col{flex:1;min-width:0}
+.row .title{font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px}
+.row .sub{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.badge{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+  font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px
 }
-.act{display:flex;gap:12px;overflow:auto;padding:4px 2px 12px;scrollbar-width:none}
-.act::-webkit-scrollbar{display:none}
-.act-i{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:58px;font-size:12px;cursor:pointer}
-.act-i span{max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.divd{
-  text-align:center;margin:12px 0 8px;font-size:11.5px;color:var(--m);
-  font-weight:600;letter-spacing:.3px
+.avatar{
+  width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;
+  font-weight:700;font-size:17px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2)) center/cover;
+  position:relative;border:2px solid var(--line)
 }
-.divd span{background:var(--c2);padding:4px 12px;border-radius:99px;border:1px solid var(--l)}
-.g{
-  max-width:78%;width:fit-content;margin:3px 0;padding:9px 13px;
-  border-radius:20px 20px 20px 6px;background:var(--c2);border:1px solid var(--l);
-  white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 4px 14px -8px #0004;
-  animation:pop .22s cubic-bezier(.2,1.3,.4,1);cursor:pointer
+.avatar.online::after{
+  content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;
+  background:var(--ok);border:2px solid var(--surface)
 }
-.g.me{
-  margin-left:auto;border:0;border-radius:20px 20px 6px 20px;
-  background:linear-gradient(135deg,var(--p),var(--q));color:#fff;
-  box-shadow:0 8px 20px -10px var(--p)
+.active-strip{display:flex;gap:12px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}
+.active-strip::-webkit-scrollbar{display:none}
+.active-item{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:60px;cursor:pointer;font-size:11.5px;color:var(--muted)}
+.active-item span{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.input{
+  width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font:inherit;margin:5px 0
 }
-.g img{max-width:100%;border-radius:14px;display:block;cursor:zoom-in}
-.g audio{max-width:210px;height:36px}
-.g a{color:inherit}
-.meta{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:10.5px;opacity:.7;margin-top:3px}
-.qt{display:block;border-left:3px solid currentColor;padding-left:8px;margin-bottom:4px;opacity:.78;font-size:12.5px}
-footer{
-  display:flex;gap:6px;padding:8px;margin:0 8px 8px;align-items:center;
-  border-radius:28px;background:var(--c2);border:1px solid var(--l);
-  box-shadow:0 10px 30px -12px #0005;padding-bottom:calc(8px + env(safe-area-inset-bottom))
+.input:focus{outline:none;border-color:var(--accent)}
+.msg-wrap{display:flex;flex-direction:column;gap:4px}
+.date-pill{align-self:center;font-size:11px;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:3px 10px;border-radius:999px;margin:8px 0}
+.bubble{
+  max-width:78%;width:fit-content;padding:9px 13px;border-radius:18px 18px 18px 5px;
+  background:var(--bub-in);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;
+  cursor:pointer;position:relative
 }
-footer input{margin:0;border:0;background:transparent;box-shadow:none!important;padding:10px}
-.bnav{
-  position:absolute;bottom:10px;left:12px;right:12px;display:flex;justify-content:space-around;
-  background:var(--c2);border:1px solid var(--l);border-radius:26px;padding:6px;
-  box-shadow:0 12px 32px -12px #0006;backdrop-filter:blur(16px);z-index:5
+.bubble.me{
+  margin-left:auto;background:var(--bub-out);color:#fff;border:0;border-radius:18px 18px 5px 18px
 }
-.bnav button{flex:1;background:transparent;font-size:12px;padding:8px 4px;border-radius:18px;color:var(--m);font-weight:600}
-.bnav button.on{background:linear-gradient(135deg,var(--p),var(--q));color:#fff}
-h1{
-  text-align:center;background:linear-gradient(135deg,var(--p),var(--q));
-  -webkit-background-clip:text;color:transparent;font-size:40px;letter-spacing:-1px;margin:14px 0 6px
+.bubble .quote{
+  display:block;font-size:12px;opacity:.8;border-left:2.5px solid currentColor;padding-left:7px;margin-bottom:4px
 }
-.tabs{display:flex;gap:6px;background:var(--b);padding:5px;border-radius:26px;margin:12px 0}
-.tabs button{flex:1;padding:10px 4px;background:transparent}
-.tabs .p{background:linear-gradient(135deg,var(--p),var(--q))}
-.ov{
-  position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:15
+.bubble .time{display:flex;justify-content:flex-end;gap:4px;font-size:10.5px;opacity:.72;margin-top:3px}
+.bubble .rx{display:inline-flex;gap:3px;margin-left:6px;font-size:12px}
+.composer{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;
+  background:var(--surface);border-top:1px solid var(--line);
+  padding-bottom:calc(8px + env(safe-area-inset-bottom))
 }
-.ov>div{
-  width:100%;max-width:640px;background:var(--c2);padding:16px;
-  border-radius:28px 28px 0 0;animation:up .28s cubic-bezier(.2,1.2,.3,1)
+.composer input{flex:1;margin:0;border-radius:999px;padding:10px 14px}
+.reply-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 14px;background:var(--surface-2);border-top:1px solid var(--line);font-size:12.5px
 }
-.em{display:flex;justify-content:space-between;margin-bottom:8px}
-.em button{font-size:24px;background:var(--b);border-radius:16px}
-#lb{
-  position:fixed;inset:0;background:#000e;display:grid;place-items:center;z-index:30;padding:16px;cursor:zoom-out
+.bottom-nav{
+  position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:6px;
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);z-index:5
 }
-#lb img{max-width:100%;max-height:92dvh;border-radius:14px}
-#call{
-  position:fixed;inset:0;background:#05070ff2;color:#fff;display:flex;
-  flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:25
+.bottom-nav button{
+  flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;
+  font-weight:600;padding:9px 6px;border-radius:14px;cursor:pointer
 }
-#call video{max-width:100%;max-height:45dvh;border-radius:18px}
-#lock{
-  position:fixed;inset:0;z-index:40;background:var(--b);display:flex;
-  flex-direction:column;justify-content:center;padding:30px;text-align:center
+.bottom-nav button.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
+.sheet{
+  position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center;z-index:30
 }
-#st{height:6px;border-radius:6px;transition:.3s;width:0}
-@keyframes in{from{opacity:0;transform:translateX(18px)}}
-@keyframes pop{from{opacity:0;transform:scale(.85) translateY(8px)}}
-@keyframes flow{50%{background-position:100% 100%}}
-@keyframes up{from{transform:translateY(100%)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.sheet-panel{
+  width:100%;max-width:680px;background:var(--surface);border-top:1px solid var(--line);
+  border-radius:24px 24px 0 0;padding:16px
+}
+.emoji-row{display:flex;justify-content:space-between;gap:6px;margin-bottom:10px}
+.emoji-row button{flex:1;font-size:22px;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer}
+.ghost-banner{
+  background:color-mix(in srgb,var(--warn) 18%,var(--surface));
+  border-bottom:1px solid color-mix(in srgb,var(--warn) 40%,transparent);
+  color:#fde68a;padding:7px 14px;font-size:12px;text-align:center;font-weight:600
+}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pill{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:12.5px;cursor:pointer}
+.pill.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--surface-2))}
+.empty{text-align:center;color:var(--muted);padding:32px 12px}
+.toast{
+  position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0f172a;color:#fff;
+  padding:8px 14px;border-radius:999px;font-size:12.5px;z-index:60;border:1px solid var(--line)
+}
 </style>
 </head>
 <body>
-<div id="a"></div>
+<div id="app"></div>
+
+<!-- Optional Firebase SDKs (auto-enabled when config.js provides CFG) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="config.js"></script>
 <script>
-firebase.initializeApp(CFG,"chat");
-const app=firebase.app("chat"),au=app.auth(),db=app.firestore();
-const $=s=>document.querySelector(s),A=$("#a");
-const x=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(14)}catch{}};
-let me,I,busy=false,my={},subs=[],chats=[],call=null,view="list",priv=null;
-const U=id=>db.collection("cu").doc(id),C=id=>db.collection("cc").doc(id);
-const cid=o=>[I,o].sort().join("_"),stop=()=>{subs.forEach(f=>f());subs=[]};
-const err=e=>alert(/password|credential|user-not/.test(e.code)?"Username বা password ঠিক নেই":/email-already/.test(e.code)?"এই username নেওয়া হয়ে গেছে":/permission/.test(e.code)?"অনুমতি নেই":e.message);
-const av=(u,on=false)=>`<span class="v ${on?"on":""}" ${/^data:image\//.test(u.ph)?`style="background-image:url(${x(u.ph)})"`:""}>${u.ph?"":x((u.n||"?")[0].toUpperCase())}</span>`;
-const theme=()=>{
-  document.documentElement.classList.toggle("dark",localStorage.cd==="1");
-  const t=(localStorage.ct||"#6366f1,#ec4899").split(",");
-  document.documentElement.style.setProperty("--p",t[0]);
-  document.documentElement.style.setProperty("--q",t[1]);
-};theme();
-const wall=()=>{
-  document.body.style.zoom=localStorage.zm||1;
-  $("#wp")?.remove();
-  if(localStorage.wp)document.head.insertAdjacentHTML("beforeend",`<style id="wp">#ms{background:${localStorage.wp}}</style>`);
-};wall();
-const dev=localStorage.dev||(localStorage.dev=Math.random().toString(36).slice(2,12));
-const hash=async p=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p)))].join(",");
-const dayLabel=ts=>{
-  const d=new Date(ts||0),t=new Date(),y=new Date(Date.now()-864e5);
+const $=s=>document.querySelector(s),APP=$("#app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const toast=msg=>{const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),1800)};
+
+// ===== Theme & Accent Presets =====
+const ACCENTS=[
+  ["Cobalt","#4f7cff","#a855f7"],
+  ["Emerald","#10b981","#06b6d4"],
+  ["Rose","#f43f5e","#fb923c"],
+  ["Amber","#f59e0b","#ef4444"]
+];
+const applyTheme=()=>{
+  document.documentElement.classList.toggle("light",localStorage.mk_light==="1");
+  const [a,b]=(localStorage.mk_accent||"#4f7cff,#a855f7").split(",");
+  document.documentElement.style.setProperty("--accent",a);
+  document.documentElement.style.setProperty("--accent-2",b);
+};
+applyTheme();
+
+// ===== Storage Adapter (Firestore if CFG exists, otherwise Local Demo Mode) =====
+const STORE_KEY="mk_chat_pro_v1";
+const seed=()=>{
+  const now=Date.now();
+  return {
+    mode:"demo",
+    me:{id:"boss",name:"MK Ahmed",user:"mk_ahmed20",role:"admin",bio:"Founder & Admin",seen:now},
+    users:[
+      {id:"boss",name:"MK Ahmed",user:"mk_ahmed20",role:"admin",bio:"Founder & Admin",seen:now,ok:true},
+      {id:"u1",name:"Nadia Rahman",user:"nadia_r",role:"user",bio:"HSC Science",seen:now-20000,ok:true},
+      {id:"u2",name:"Rafiq Hasan",user:"rafiq_h",role:"user",bio:"Designer",seen:now-3600000,ok:true},
+      {id:"u3",name:"Sadia Islam",user:"sadia_i",role:"user",bio:"Pending approval",seen:now-900000,ok:false}
+    ],
+    chats:[
+      {
+        id:"c_boss_u1",type:"dm",members:["boss","u1"],name:"Nadia Rahman",pinned:true,muted:false,unread:2,
+        last:"আজকের নোটগুলো পাঠিয়ে দিও",at:now-120000,
+        msgs:[
+          {id:"m1",from:"u1",text:"ভাইয়া, কেমন আছেন?",at:now-86400000*1.1,rx:{}},
+          {id:"m2",from:"boss",text:"আলহামদুলিল্লাহ, ভালো। তুমি?",at:now-3600000,rx:{"boss":"👍"},seen:true},
+          {id:"m3",from:"u1",text:"আজকের নোটগুলো পাঠিয়ে দিও",at:now-120000,rx:{}}
+        ]
+      },
+      {
+        id:"g_core",type:"group",members:["boss","u1","u2"],name:"MK Core Squad",pinned:false,muted:false,unread:0,
+        last:"নতুন থিমটা দারুণ লাগছে",at:now-5400000,
+        msgs:[
+          {id:"gm1",from:"u2",text:"নতুন থিমটা দারুণ লাগছে",at:now-5400000,rx:{"u1":"❤️"}}
+        ]
+      }
+    ],
+    ghostAudit:[]
+  };
+};
+let DB=(()=>{try{return JSON.parse(localStorage.getItem(STORE_KEY))||seed()}catch{return seed()}})();
+const saveDB=()=>localStorage.setItem(STORE_KEY,JSON.stringify(DB));
+
+let state={tab:"chats",chatId:null,ghostUserId:null,ghostChatId:null,replyTo:null,search:"",filter:"all",hiddenMsg:new Set(),starred:new Set()};
+const userById=id=>DB.users.find(u=>u.id===id)||{id,name:id,user:id,seen:0};
+const isOnline=u=>Date.now()-(u.seen||0)<130000;
+const avatar=(u,showOn=true)=>`<div class="avatar ${showOn&&isOnline(u)?"online":""}">${esc((u.name||"?")[0].toUpperCase())}</div>`;
+const fmtTime=ts=>new Date(ts||Date.now()).toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"});
+const fmtDay=ts=>{
+  const d=new Date(ts||Date.now()),t=new Date(),y=new Date(Date.now()-864e5);
   if(d.toDateString()===t.toDateString())return"আজকে";
   if(d.toDateString()===y.toDateString())return"গতকাল";
   return d.toLocaleDateString("bn-BD",{day:"numeric",month:"short"});
 };
-const hiddenSet=()=>new Set((localStorage["hid_"+I]||"").split(",").filter(Boolean));
-const starList=()=>{try{return JSON.parse(localStorage["star_"+I]||"[]")}catch{return[]}};
-const pinSet=()=>new Set((localStorage["pin_"+I]||"").split(",").filter(Boolean));
-const muteSet=()=>new Set((localStorage["mute_"+I]||"").split(",").filter(Boolean));
-const bnavHtml=tab=>`<nav class="bnav">
-  <button class="${tab==="list"?"on":""}" id="bnL">💬 চ্যাট</button>
-  <button class="${tab==="star"?"on":""}" id="bnS">⭐ স্টার্ড</button>
-  ${me?.email==="mk_ahmed20@chat.invalid"?`<button class="${tab==="adm"?"on":""}" id="bnA">🛡️ অ্যাডমিন</button>`:""}
-  <button class="${tab==="set"?"on":""}" id="bnC">⚙️ সেটিংস</button>
-</nav>`;
-const bindNav=()=>{
-  if($("#bnL"))$("#bnL").onclick=()=>{buzz();list()};
-  if($("#bnS"))$("#bnS").onclick=()=>{buzz();starredView()};
-  if($("#bnA"))$("#bnA").onclick=()=>{buzz();admin()};
-  if($("#bnC"))$("#bnC").onclick=()=>{buzz();settings()};
-};
 
-function login(){
-  stop();
-  A.innerHTML=`<div class="s"><h1>MK Chat</h1><div class="tabs"><button data-b="0">Login</button><button data-b="1">নতুন account</button><button data-b="2">Password</button></div>
-  <input id="u" placeholder="Username (a-z, 0-9)" autocapitalize="none" autocomplete="username">
-  <input id="w" type="password" placeholder="Password (কমপক্ষে ৮ অক্ষর)" autocomplete="current-password">
-  <div id="st"></div><input id="wc" type="password" placeholder="Password আবার লিখুন">
-  <button class="w" id="eye">👁️ Password দেখুন</button>
-  <input id="n" placeholder="আপনার নাম (নতুন account-এ)" maxlength="30">
-  <input id="w2" type="password" placeholder="নতুন password (বদলালে)">
-  <button class="p w" id="in">Log in</button><button class="p w" id="up">নতুন account-এর অনুরোধ</button>
-  <button class="w" id="ch">আগের password জানি, বদলাব</button><button class="w" id="fg">Password ভুলে গেছি</button></div>`;
-  const val=i=>$(i).value.trim().toLowerCase(),mail=async u=>(await db.collection("names").doc(u).get()).data()?.e||u+"@chat.invalid";
-  const tab=t=>{
-    document.querySelectorAll("[data-b]").forEach(b=>b.className=+b.dataset.b===t?"p":"");
-    const on={u:1,w:1,eye:1,n:t===1,wc:t===1,st:t===1,w2:t===2,in:t===0,up:t===1,ch:t===2,fg:t===2};
-    for(const k in on)$("#"+k).style.display=on[k]?"":"none";
-    $("#w").placeholder=t===2?"বর্তমান password (জানা থাকলে)":"Password";
-  };
-  document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>tab(+b.dataset.b));tab(0);
-  $("#eye").onclick=()=>["w","w2","wc"].forEach(k=>$("#"+k).type=$("#"+k).type==="password"?"text":"password");
-  $("#w").oninput=()=>{
-    const v=$("#w").value,n=[v.length>=8,v.length>=12,/\d/.test(v),/[^a-z0-9]/i.test(v)].filter(Boolean).length;
-    $("#st").style.width=n*25+"%";$("#st").style.background=["#e11d48","#e11d48","#f59e0b","#84cc16","#10b981"][n];
-  };
-  const run=async f=>{
-    const u=val("#u");if(!/^[a-z0-9._]{3,20}$/.test(u))return alert("Username ৩-২০ অক্ষর: a-z, 0-9, ডট");
-    busy=true;try{await f(u)}catch(e){busy=false;if(au.currentUser)await au.signOut();err(e)}
-  };
-  const make=async(u,w,reset)=>{
-    const N=db.collection("names").doc(u);if(!reset&&(await N.get()).exists)throw{message:"এই username নেওয়া হয়ে গেছে"};
-    if(w.length<8)throw{message:"Password কমপক্ষে ৮ অক্ষর"};
-    const e=reset?u+".r"+Date.now()+"@chat.invalid":u+"@chat.invalid",r=await au.createUserWithEmailAndPassword(e,w);
-    await db.collection("acc").doc(r.user.uid).set({u,n:$("#n").value.trim()||u,pid:r.user.uid,ok:false,reset,e,at:Date.now()});
-    if(!reset)await N.set({e,o:e});location.reload();
-  };
-  $("#in").onclick=()=>run(async u=>{await au.signInWithEmailAndPassword(await mail(u),$("#w").value);location.reload()});
-  $("#up").onclick=()=>run(u=>$("#w").value===$("#wc").value?make(u,$("#w").value,false):Promise.reject({message:"দুটো password মেলেনি"}));
-  $("#ch").onclick=()=>run(async u=>{
-    const n=$("#w2").value;if(n.length<8)throw{message:"নতুন password-এর ঘরে কমপক্ষে ৮ অক্ষর দিন"};
-    const r=await au.signInWithEmailAndPassword(await mail(u),$("#w").value);await r.user.updatePassword(n);
-    alert("Password বদলেছে");location.reload();
+const navHTML=active=>`
+  <nav class="bottom-nav">
+    <button class="${active==="chats"?"active":""}" data-nav="chats">💬 চ্যাট</button>
+    <button class="${active==="people"?"active":""}" data-nav="people">👥 পিপল</button>
+    <button class="${active==="saved"?"active":""}" data-nav="saved">⭐ সেভড</button>
+    <button class="${active==="admin"?"active":""}" data-nav="admin">🛡️ অ্যাডমিন</button>
+    <button class="${active==="settings"?"active":""}" data-nav="settings">⚙️ সেটিংস</button>
+  </nav>
+`;
+const bindNav=()=>document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{state.tab=b.dataset.nav;render()});
+
+function render(){
+  if(state.ghostChatId)return renderGhostChat();
+  if(state.ghostUserId)return renderGhostUser();
+  if(state.chatId)return renderChat();
+  if(state.tab==="people")return renderPeople();
+  if(state.tab==="saved")return renderSaved();
+  if(state.tab==="admin")return renderAdmin();
+  if(state.tab==="settings")return renderSettings();
+  renderChats();
+}
+
+function renderChats(){
+  const list=DB.chats
+    .filter(c=>c.members.includes(DB.me.id))
+    .filter(c=>state.filter==="all"||(state.filter==="groups"&&c.type==="group")||(state.filter==="unread"&&c.unread>0))
+    .filter(c=>!state.search||(c.name||"").toLowerCase().includes(state.search.toLowerCase())||(c.last||"").toLowerCase().includes(state.search.toLowerCase()))
+    .sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(b.at||0)-(a.at||0));
+
+  const onlineUsers=DB.users.filter(u=>u.id!==DB.me.id&&isOnline(u));
+  APP.innerHTML=`
+    <div class="topbar">
+      ${avatar(DB.me,true)}
+      <div><b>MK Chat Pro</b><small>@${esc(DB.me.user)} • ${DB.mode==="demo"?"Demo/Local":"Firestore"}</small></div>
+      <button class="icon-btn" id="newGroupBtn" title="নতুন গ্রুপ">+ গ্রুপ</button>
+    </div>
+    <div class="scroll">
+      <div class="active-strip">
+        ${onlineUsers.map(u=>`<div class="active-item" data-dm="${u.id}">${avatar(u,true)}<span>${esc(u.name.split(" ")[0])}</span></div>`).join("")}
+      </div>
+      <input class="input" id="searchInput" placeholder="চ্যাট বা মেসেজ খুঁজুন..." value="${esc(state.search)}">
+      <div class="pill-row">
+        <button class="pill ${state.filter==="all"?"active":""}" data-f="all">সব</button>
+        <button class="pill ${state.filter==="unread"?"active":""}" data-f="unread">অপঠিত</button>
+        <button class="pill ${state.filter==="groups"?"active":""}" data-f="groups">গ্রুপ</button>
+      </div>
+      ${list.map(c=>`
+        <div class="row" data-open="${c.id}">
+          ${avatar({name:c.name,seen:c.type==="dm"?userById(c.members.find(m=>m!==DB.me.id)).seen:Date.now()},c.type==="dm")}
+          <div class="meta-col">
+            <div class="title">${c.pinned?"📌 ":""}${esc(c.name)} ${c.type==="group"?'<span class="badge">গ্রুপ</span>':""}</div>
+            <div class="sub">${esc(c.last||"")}</div>
+          </div>
+          ${c.unread?`<span class="badge">${c.unread}</span>`:""}
+          <button class="icon-btn" data-pin="${c.id}" title="Pin">${c.pinned?"📍":"📌"}</button>
+        </div>
+      `).join("")||'<div class="empty">কোনো চ্যাট পাওয়া যায়নি।</div>'}
+    </div>
+    ${navHTML("chats")}
+  `;
+  bindNav();
+  $("#searchInput").oninput=e=>{state.search=e.target.value;renderChats()};
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{state.filter=b.dataset.f;renderChats()});
+  document.querySelectorAll("[data-open]").forEach(r=>r.onclick=()=>{
+    const c=DB.chats.find(x=>x.id===r.dataset.open);
+    if(c){c.unread=0;saveDB();state.chatId=c.id;state.replyTo=null;render()}
   });
-  $("#fg").onclick=()=>run(u=>make(u,$("#w2").value,true));
-}
-
-function wait(){
-  stop();
-  A.innerHTML=`<div class="s"><h1>অপেক্ষা করুন</h1><p style="text-align:center">Admin অনুমতি দিলে chat খুলবে।</p><button class="w" id="o">Log out</button></div>`;
-  $("#o").onclick=()=>au.signOut().then(()=>location.reload());
-}
-
-async function cleanupOld(){
-  if(!confirm("৫ দিনের চেয়ে পুরনো সব মেসেজ স্থায়ীভাবে মুছে যাবে। চালিয়ে যাবেন?"))return;
-  const cutoff=Date.now()-5*24*60*60*1000;let n=0;
-  try{
-    const cs=await db.collection("cc").get();
-    for(const d of cs.docs){
-      const old=await d.ref.collection("msg").where("at","<",cutoff).get();
-      if(old.empty)continue;
-      const b=db.batch();old.docs.forEach(m=>{b.delete(m.ref);n++});await b.commit();
-    }
-    alert(n+"টা পুরনো মেসেজ মুছে ফেলা হয়েছে");
-  }catch(e){err(e)}
-}
-
-async function admin(){
-  stop();view="adm";
-  const l=(await db.collection("acc").get()).docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.id!==me.uid);
-  A.innerHTML=`<header><button id="bk">‹</button><b>অনুমতি ও অ্যাডমিন</b><button id="cln" title="পুরনো মেসেজ মুছুন">🧹</button></header>
-  <div class="s">${l.map(a=>`<div class="r"><div><b>${x(a.n)}</b><small>@${x(a.u)} • ${a.reset?"Password ভুলেছে":a.ok?"চালু":"অনুমতি বাকি / বন্ধ"}</small></div>
-  <button data-gh="${x(a.id)}" data-gn="${x(a.n)}" data-gu="${x(a.u)}" title="Ghost Mode">👁️</button>
-  <button data-y="${x(a.id)}">${a.ok?"বন্ধ":"চালু"}</button><button data-z="${x(a.id)}">✕</button></div>`).join("")||"<p>কোনো অনুরোধ নেই।</p>"}</div>${bnavHtml("adm")}`;
-  $("#bk").onclick=list;$("#cln").onclick=cleanupOld;bindNav();
-  const R=i=>db.collection("acc").doc(i);
-  document.querySelectorAll("[data-gh]").forEach(b=>b.onclick=()=>ghostUser(b.dataset.gh,b.dataset.gn,b.dataset.gu));
-  document.querySelectorAll("[data-y]").forEach(b=>b.onclick=async()=>{
-    const a=l.find(v=>v.id===b.dataset.y);
-    try{
-      if(a.reset){
-        const c=l.filter(v=>v.u===a.u&&!v.reset),old=c.find(v=>v.ok)||c.find(v=>v.pid!==v.id)||c[0];
-        if(!old)return alert("এই username-এর আগের account নেই");
-        if(!confirm("@"+a.u+" নিজেই চেয়েছে, নিশ্চিত হয়েছেন?"))return;
-        const w=db.batch();w.update(R(a.id),{pid:old.pid,ok:true,reset:false});w.delete(R(old.id));
-        w.set(db.collection("names").doc(a.u),{e:a.e,o:a.e});await w.commit();
-      }else await R(a.id).update({ok:!a.ok});
-      admin();
-    }catch(e){err(e)}
+  document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=ev=>{
+    ev.stopPropagation();
+    const c=DB.chats.find(x=>x.id===b.dataset.pin);
+    if(c){c.pinned=!c.pinned;saveDB();renderChats()}
   });
-  document.querySelectorAll("[data-z]").forEach(b=>b.onclick=async()=>{if(confirm("অনুরোধ / access মুছবেন?")){await R(b.dataset.z).delete();admin()}});
-}
-
-async function ghostUser(uid,name,uname){
-  stop();view="ghost";
-  A.innerHTML=`<header><button id="bk">‹</button><b>👻 ${x(name)} (@${x(uname)})</b></header><div class="s" id="gl"><p>লোড হচ্ছে...</p></div>`;
-  $("#bk").onclick=admin;
-  try{
-    const cs=await db.collection("cc").where("m","array-contains",uid).get();
-    const list=cs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));
-    const items=await Promise.all(list.map(async c=>{
-      const o=c.m.find(i=>i!==uid);return{c,u:(await U(o).get()).data()||{n:o}};
-    }));
-    $("#gl").innerHTML=items.map(({c,u})=>`<div class="r" data-gc="${x(c.id)}" data-gn="${x(u.n||u.u||"User")}">${av(u)}<div><b>${x(u.n||u.u||"User")}</b><small>${x(c.last||"")}</small></div><span>›</span></div>`).join("")||"<p>এই ইউজারের কোনো চ্যাট নেই।</p>";
-    document.querySelectorAll("[data-gc]").forEach(el=>el.onclick=()=>ghostChat(el.dataset.gc,uid,name,uname,el.dataset.gn));
-  }catch(e){err(e)}
-}
-
-async function ghostChat(chatId,uid,name,uname,otherName){
-  stop();view="ghostChat";
-  A.innerHTML=`<header><button id="bk">‹</button><b>👻 ${x(name)} ↔ ${x(otherName)}</b></header><div class="s" id="gm"><p>মেসেজ লোড হচ্ছে...</p></div>`;
-  $("#bk").onclick=()=>ghostUser(uid,name,uname);
-  try{
-    const s=await C(chatId).collection("msg").orderBy("at").limitToLast(100).get();
-    const msgs=s.docs.map(d=>({id:d.id,...d.data()}));
-    const box=$("#gm");
-    box.innerHTML=msgs.map(m=>{
-      const body=m.e?"🔒 (E2EE Encrypted)":m.k==="img"?`<img src="${x(m.d)}">`:m.k==="voice"?`<audio controls src="${x(m.d)}"></audio>`:m.k==="file"?`📄 ${x(m.t)}`:x(m.t);
-      return`<div class="g ${m.f===uid?"me":""}">${body}<div class="meta">${new Date(m.at||0).toLocaleString("bn-BD")}</div></div>`;
-    }).join("")||"<p>কোনো মেসেজ নেই।</p>";
-    box.scrollTop=1e9;
-  }catch(e){err(e)}
-}
-
-au.onAuthStateChanged(async u=>{
-  if(busy)return;me=u;if(!u)return login();
-  const R=db.collection("acc").doc(u.uid),n=u.email.split("@")[0],boss=n==="mk_ahmed20";
-  let d=await R.get();if(!d.exists){await R.set({u:n,n,pid:u.uid,ok:false,reset:false,e:u.email,at:Date.now()});d=await R.get()}
-  if(boss&&!d.data().ok){await R.update({ok:true});d=await R.get()}
-  const a=d.data();
-  if(!a.reset){const N=db.collection("names").doc(a.u);if(!(await N.get()).exists)await N.set({e:u.email,o:u.email}).catch(()=>{})}
-  R.onSnapshot(s=>{if(!s.metadata.fromCache&&!!s.data()?.ok!==a.ok)location.reload()});
-  if(!a.ok)return wait();I=a.pid;
-  let p=await U(I).get();if(!p.exists){await U(I).set({u:a.u,n:a.n,ph:"",seen:Date.now()});p=await U(I).get()}my=p.data();
-  const dv=U(I).collection("dev").doc(dev);
-  await dv.set({n:navigator.userAgent.replace(/.*?\(([^)]*)\).*/,"$1").slice(0,60),at:Date.now()});
-  dv.onSnapshot(s=>{if(!s.exists&&!s.metadata.fromCache)au.signOut().then(()=>location.reload())});
-  const beat=()=>document.hidden||U(I).update({seen:localStorage.hs==="1"?0:Date.now()}).catch(()=>{});
-  beat();setInterval(beat,6e4);
-  db.collection("cc").where("m","array-contains",I).onSnapshot(s=>{
-    chats=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));
-    chats.forEach(ring);if(view==="list")rows();
-  },err);
-  await pinGate().catch(err);list();
-});
-
-function list(){
-  stop();view="list";
-  A.innerHTML=`<header><span id="me">${av(my,true)}</span><b>MK Chat</b></header>
-  <div class="s"><div class="act" id="act"></div>
-  <input id="f" placeholder="নতুন চ্যাট: পুরো username লিখে Enter চাপুন" autocapitalize="none">
-  <input id="sr" placeholder="চ্যাট লিস্টে নাম/username খুঁজুন">
-  <div id="l"></div></div>${bnavHtml("list")}`;
-  $("#me").onclick=()=>profile(I);bindNav();
-  $("#f").onchange=async e=>{
-    const s=await db.collection("cu").where("u","==",e.target.value.trim().toLowerCase()).limit(1).get();
-    const d=s.docs[0];if(!d||d.id===I)return alert("পাওয়া যায়নি");open(d.id);
+  document.querySelectorAll("[data-dm]").forEach(el=>el.onclick=()=>openOrCreateDM(el.dataset.dm));
+  $("#newGroupBtn").onclick=()=>{
+    const name=prompt("গ্রুপের নাম লিখুন:");
+    if(!name||!name.trim())return;
+    const id="g_"+Date.now();
+    DB.chats.unshift({id,type:"group",members:DB.users.filter(u=>u.ok).map(u=>u.id),name:name.trim(),pinned:false,muted:false,unread:0,last:"গ্রুপ তৈরি হয়েছে",at:Date.now(),msgs:[]});
+    saveDB();state.chatId=id;render();
   };
-  $("#sr").oninput=()=>{
-    const k=$("#sr").value.trim().toLowerCase();
-    document.querySelectorAll("#l [data-o]").forEach(r=>r.style.display=r.textContent.toLowerCase().includes(k)?"":"none");
+}
+
+function openOrCreateDM(uid){
+  let c=DB.chats.find(x=>x.type==="dm"&&x.members.includes(DB.me.id)&&x.members.includes(uid));
+  if(!c){
+    const u=userById(uid);
+    c={id:"dm_"+[DB.me.id,uid].sort().join("_"),type:"dm",members:[DB.me.id,uid],name:u.name,pinned:false,muted:false,unread:0,last:"",at:Date.now(),msgs:[]};
+    DB.chats.unshift(c);saveDB();
+  }
+  state.chatId=c.id;render();
+}
+
+function renderChat(){
+  const c=DB.chats.find(x=>x.id===state.chatId);
+  if(!c){state.chatId=null;return render()}
+  let lastDay="";
+  const visible=c.msgs.filter(m=>!state.hiddenMsg.has(m.id));
+  APP.innerHTML=`
+    <div class="topbar">
+      <button class="icon-btn" id="backChat">‹</button>
+      <div><b>${esc(c.name)}</b><small>${c.type==="group"?c.members.length+" জন সদস্য":"Online / Encrypted ready"}</small></div>
+      <button class="icon-btn" id="clearLocal">🧹</button>
+    </div>
+    <div class="scroll msg-wrap" id="msgScroll" style="padding-bottom:16px">
+      ${visible.map(m=>{
+        const day=fmtDay(m.at);
+        const pill=day!==lastDay?`<div class="date-pill">${day}</div>`:"";
+        lastDay=day;
+        const mine=m.from===DB.me.id;
+        const sender=userById(m.from);
+        const rx=Object.values(m.rx||{}).join(" ");
+        const star=state.starred.has(m.id)?"⭐":"";
+        return `${pill}<div class="bubble ${mine?"me":""}" data-mid="${m.id}">
+          ${!mine&&c.type==="group"?`<small style="display:block;opacity:.75;font-weight:700;margin-bottom:2px">${esc(sender.name)}</small>`:""}
+          ${m.quote?`<span class="quote">${esc(m.quote)}</span>`:""}
+          ${esc(m.text)} ${star}${rx?`<span class="rx">${esc(rx)}</span>`:""}
+          <div class="time">${fmtTime(m.at)}${mine?(m.seen?" ✓✓":" ✓"):""}</div>
+        </div>`;
+      }).join("")||'<div class="empty">প্রথম মেসেজ পাঠান।</div>'}
+    </div>
+    ${state.replyTo?`<div class="reply-bar"><span>↩️ ${esc(state.replyTo)}</span><button class="icon-btn" id="cancelRep">✕</button></div>`:""}
+    <form class="composer" id="msgForm">
+      <input id="msgInput" placeholder="মেসেজ লিখুন..." autocomplete="off">
+      <button class="btn primary" type="submit">➤</button>
+    </form>
+  `;
+  const box=$("#msgScroll");box.scrollTop=box.scrollHeight;
+  $("#backChat").onclick=()=>{state.chatId=null;render()};
+  $("#clearLocal").onclick=()=>{if(confirm("এই চ্যাটের লোকাল হাইড লিস্ট রিসেট করবেন?")){state.hiddenMsg.clear();renderChat()}};
+  if($("#cancelRep"))$("#cancelRep").onclick=()=>{state.replyTo=null;renderChat()};
+  $("#msgForm").onsubmit=e=>{
+    e.preventDefault();
+    const inp=$("#msgInput"),txt=inp.value.trim();
+    if(!txt)return;
+    const m={id:"m_"+Date.now(),from:DB.me.id,text:txt,quote:state.replyTo||"",at:Date.now(),rx:{},seen:false};
+    c.msgs.push(m);c.last=txt;c.at=m.at;state.replyTo=null;saveDB();renderChat();
   };
-  rows();
+  document.querySelectorAll("[data-mid]").forEach(el=>el.onclick=()=>{
+    const m=c.msgs.find(x=>x.id===el.dataset.mid);
+    if(m)openMsgSheet(c,m);
+  });
 }
 
-async function rows(){
-  const ps=pinSet(),ms=muteSet();
-  const l=await Promise.all(chats.map(async c=>{
-    const o=c.m.find(i=>i!==I);return{o,c,u:(await U(o).get()).data()||{}};
-  }));
-  if(view!=="list")return;
-  l.sort((a,b)=>(ps.has(b.o)?1:0)-(ps.has(a.o)?1:0));
-  const online=l.filter(({u})=>Date.now()-(u.seen||0)<13e4);
-  $("#act").innerHTML=online.map(({o,u})=>`<div class="act-i" data-ao="${x(o)}">${av(u,true)}<span>${x(u.n||u.u)}</span></div>`).join("");
-  document.querySelectorAll("[data-ao]").forEach(e=>e.onclick=()=>open(e.dataset.ao));
-  $("#l").innerHTML=l.map(({o,c,u})=>{
-    const unread=(c.at||0)>(c.read?.[I]||0),isOn=Date.now()-(u.seen||0)<13e4;
-    return`<div class="r" data-o="${x(o)}">${av(u,isOn)}<div><b>${x(u.n||u.u)}</b><small>${x(c.last||"")}</small></div>
-    ${unread?`<span style="color:var(--p);font-weight:700">●</span>`:""}
-    <button data-pin="${x(o)}" title="Pin" style="opacity:${ps.has(o)?1:.35};padding:6px">📌</button>
-    <button data-mute="${x(o)}" title="Mute" style="opacity:${ms.has(o)?1:.35};padding:6px">🔕</button></div>`;
-  }).join("")||"<p style='text-align:center;color:var(--m)'>username খুঁজে প্রথম মেসেজ পাঠান।</p>";
-  document.querySelectorAll("[data-o]").forEach(e=>e.onclick=()=>open(e.dataset.o));
-  document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();buzz();const s=pinSet();s.has(b.dataset.pin)?s.delete(b.dataset.pin):s.add(b.dataset.pin);localStorage["pin_"+I]=[...s].join(",");rows()});
-  document.querySelectorAll("[data-mute]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();buzz();const s=muteSet();s.has(b.dataset.mute)?s.delete(b.dataset.mute):s.add(b.dataset.mute);localStorage["mute_"+I]=[...s].join(",");rows()});
-}
-
-function starredView(){
-  stop();view="star";const st=starList();
-  A.innerHTML=`<header><button id="bk">‹</button><b>⭐ স্টার্ড মেসেজ</b></header>
-  <div class="s">${st.map((m,i)=>`<div class="r"><div><b>${x(m.t||"📎 মিডিয়া")}</b><small>${new Date(m.at||0).toLocaleString("bn-BD")}</small></div><button data-rs="${i}">✕</button></div>`).join("")||"<p style='text-align:center;color:var(--m)'>কোনো স্টার্ড মেসেজ নেই।</p>"}</div>${bnavHtml("star")}`;
-  $("#bk").onclick=list;bindNav();
-  document.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{const a=starList();a.splice(+b.dataset.rs,1);localStorage["star_"+I]=JSON.stringify(a);starredView()});
-}
-
-async function open(o){
-  stop();view=o;const id=cid(o),c=C(id),draftKey="dr_"+I+"_"+o;
-  A.innerHTML=`<header><button id="bk">‹</button><b id="h"></b><button id="se">🔍</button><button id="au">📞</button><button id="vd">🎥</button><button id="bl">🚫</button></header>
-  <div class="s" id="ms" style="padding-bottom:14px"></div>
-  <footer><button id="fb">📎</button><input type="file" id="fi" hidden><button id="mic">🎤</button>
-  <input id="t" placeholder="Message" maxlength="2000" value="${x(localStorage[draftKey]||"")}">
-  <button class="p" id="go">➤</button></footer>`;
-  let other={},info={},msgs=[],rep="";
-  const head=()=>{$("#h").innerHTML=`${x(other.n||"")}<br><small>${info.typ?.[o]>Date.now()-4000?"লিখছে…":Date.now()-(other.seen||0)<13e4?"🟢 online":"@"+x(other.u||"")}</small>`};
-  const draw=()=>{
-    const box=$("#ms"),hid=hiddenSet();let lastDay="";
-    const vis=msgs.filter(m=>!hid.has(m.id));
-    box.innerHTML=vis.map((m,idx)=>{
-      const dy=dayLabel(m.at),dv=dy!==lastDay?`<div class="divd"><span>${dy}</span></div>`:"";lastDay=dy;
-      const d=/^data:/.test(m.d)?x(m.d):"";
-      const tm=new Date(m.at||0).toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"});
-      const isLast=idx===vis.length-1&&m.f===I,seen=info.read?.[o]>=m.at;
-      return`${dv}<div class="g ${m.f===I?"me":""}" data-m="${m.id}">
-        ${m.q?`<small class="qt">${x(m.q)}</small>`:""}
-        ${m.k==="img"?`<img src="${d}" data-zoom="${d}">`:m.k==="voice"?`<audio controls src="${d}"></audio> <small data-spd="1" style="cursor:pointer;opacity:.8">1x</small>`:m.k==="file"?`<a href="${d}" download="${x(m.t)}">📄 ${x(m.t)}</a>`:x(m.t)}
-        ${m.ed?" <small>(বদলানো)</small>":""}${m.r?" "+Object.values(m.r).map(x).join(""):""}
-        <div class="meta">${tm}${isLast?(seen?" ✓✓":" ✓"):""}</div></div>`;
-    }).join("");
-    box.scrollTop=1e9;
-    box.querySelectorAll("[data-zoom]").forEach(img=>img.onclick=ev=>{ev.stopPropagation();const lb=document.createElement("div");lb.id="lb";lb.innerHTML=`<img src="${img.dataset.zoom}">`;lb.onclick=()=>lb.remove();document.body.append(lb)});
-    box.querySelectorAll("[data-spd]").forEach(sp=>sp.onclick=ev=>{ev.stopPropagation();const au=sp.previousElementSibling;const next=au.playbackRate===1?1.5:au.playbackRate===1.5?2:1;au.playbackRate=next;sp.textContent=next+"x"});
-    box.querySelectorAll("[data-m]").forEach(e=>e.onclick=ev=>{
-      if(ev.target.closest("a,audio,img,[data-spd]"))return;
-      const m=msgs.find(z=>z.id===e.dataset.m);
-      sheet(m,c.collection("msg").doc(m.id),t=>{rep=t;$("#t").placeholder="উত্তর: "+t;$("#t").focus()});
-    });
+function openMsgSheet(c,m){
+  const sh=document.createElement("div");sh.className="sheet";
+  sh.innerHTML=`<div class="sheet-panel">
+    <div class="emoji-row">${["❤️","😂","😮","😢","😡","👍"].map(e=>`<button data-e="${e}">${e}</button>`).join("")}</div>
+    <button class="btn full" data-a="reply">↩️ রিপ্লাই</button>
+    <button class="btn full" data-a="star">${state.starred.has(m.id)?"☆ আনস্টার":"⭐ স্টার / সেভ"}</button>
+    <button class="btn full" data-a="copy">📋 কপি</button>
+    <button class="btn full" data-a="hide">🙈 শুধু আমার কাছ থেকে লুকান</button>
+    ${m.from===DB.me.id?`<button class="btn danger full" data-a="del">🗑️ সবার কাছ থেকে মুছুন</button>`:""}
+  </div>`;
+  document.body.append(sh);
+  sh.onclick=ev=>{
+    if(ev.target===sh)return sh.remove();
+    const e=ev.target.dataset.e,a=ev.target.dataset.a;
+    if(e){m.rx[DB.me.id]=e;saveDB();toast("রিঅ্যাকশন যুক্ত হয়েছে")}
+    if(a==="reply"){state.replyTo=m.text.slice(0,80)}
+    if(a==="star"){state.starred.has(m.id)?state.starred.delete(m.id):state.starred.add(m.id);toast("আপডেট হয়েছে")}
+    if(a==="copy"){navigator.clipboard?.writeText(m.text);toast("কপি হয়েছে")}
+    if(a==="hide"){state.hiddenMsg.add(m.id);toast("লুকানো হয়েছে")}
+    if(a==="del"){c.msgs=c.msgs.filter(x=>x.id!==m.id);saveDB();toast("মুছে ফেলা হয়েছে")}
+    sh.remove();renderChat();
   };
-  const send=async(k,t,d="")=>{
+}
+
+function renderPeople(){
+  APP.innerHTML=`
+    <div class="topbar"><b>পিপল</b></div>
+    <div class="scroll">
+      ${DB.users.filter(u=>u.id!==DB.me.id).map(u=>`
+        <div class="row" data-dm="${u.id}">
+          ${avatar(u,true)}
+          <div class="meta-col">
+            <div class="title">${esc(u.name)} ${u.ok?"":'<span class="badge">Pending</span>'}</div>
+            <div class="sub">@${esc(u.user)} • ${esc(u.bio||"")}</div>
+          </div>
+          <button class="icon-btn">মেসেজ</button>
+        </div>
+      `).join("")}
+    </div>
+    ${navHTML("people")}
+  `;
+  bindNav();
+  document.querySelectorAll("[data-dm]").forEach(r=>r.onclick=()=>openOrCreateDM(r.dataset.dm));
+}
+
+function renderSaved(){
+  const items=[];
+  DB.chats.forEach(c=>c.msgs.forEach(m=>{if(state.starred.has(m.id))items.push({c,m})}));
+  APP.innerHTML=`
+    <div class="topbar"><b>স্টার্ড মেসেজ</b></div>
+    <div class="scroll">
+      ${items.map(({c,m})=>`<div class="card"><b>${esc(c.name)}</b><div style="margin-top:4px">${esc(m.text)}</div><small style="color:var(--muted)">${fmtTime(m.at)}</small></div>`).join("")||'<div class="empty">কোনো সেভড মেসেজ নেই।</div>'}
+    </div>
+    ${navHTML("saved")}
+  `;
+  bindNav();
+}
+
+function renderAdmin(){
+  const users=DB.users.filter(u=>u.id!==DB.me.id);
+  APP.innerHTML=`
+    <div class="topbar"><b>অ্যাডমিন ও Ghost Mode</b></div>
+    <div class="scroll">
+      <div class="card">
+        <b>Ghost Mode Policy</b>
+        <p class="sub" style="white-space:normal;margin-top:4px">👁️ বাটনে চাপলে read-only ভিউ খুলবে — কোনো seen/read/typ আপডেট হবে না।</p>
+      </div>
+      ${users.map(u=>`
+        <div class="row">
+          ${avatar(u,false)}
+          <div class="meta-col">
+            <div class="title">${esc(u.name)}</div>
+            <div class="sub">@${esc(u.user)} • ${u.ok?"অনুমোদিত":"অপেক্ষমাণ"}</div>
+          </div>
+          <button class="icon-btn" data-ghost="${u.id}" title="Ghost Mode">👁️</button>
+          <button class="icon-btn" data-toggle="${u.id}">${u.ok?"বন্ধ":"অনুমতি"}</button>
+        </div>
+      `).join("")}
+    </div>
+    ${navHTML("admin")}
+  `;
+  bindNav();
+  document.querySelectorAll("[data-ghost]").forEach(b=>b.onclick=()=>{
+    DB.ghostAudit.unshift({at:Date.now(),target:b.dataset.ghost});saveDB();
+    state.ghostUserId=b.dataset.ghost;render();
+  });
+  document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>{
+    const u=userById(b.dataset.toggle);u.ok=!u.ok;saveDB();renderAdmin();
+  });
+}
+
+function renderGhostUser(){
+  const u=userById(state.ghostUserId);
+  const cs=DB.chats.filter(c=>c.members.includes(u.id));
+  APP.innerHTML=`
+    <div class="ghost-banner">👻 GHOST MODE ACTIVE — Read-Only (No Read/Seen/Typing Writes)</div>
+    <div class="topbar">
+      <button class="icon-btn" id="gBack">‹</button>
+      <b>${esc(u.name)} (@${esc(u.user)})</b>
+    </div>
+    <div class="scroll">
+      ${cs.map(c=>`<div class="row" data-gc="${c.id}"><div class="meta-col"><div class="title">${esc(c.name)}</div><div class="sub">${esc(c.last||"")}</div></div><span>›</span></div>`).join("")||'<div class="empty">কোনো চ্যাট নেই।</div>'}
+    </div>
+  `;
+  $("#gBack").onclick=()=>{state.ghostUserId=null;render()};
+  document.querySelectorAll("[data-gc]").forEach(r=>r.onclick=()=>{state.ghostChatId=r.dataset.gc;render()});
+}
+
+function renderGhostChat(){
+  const u=userById(state.ghostUserId);
+  const c=DB.chats.find(x=>x.id===state.ghostChatId);
+  APP.innerHTML=`
+    <div class="ghost-banner">👻 GHOST CHAT VIEW — ${esc(u.user)}</div>
+    <div class="topbar">
+      <button class="icon-btn" id="gcBack">‹</button>
+      <b>${esc(c?.name||"Chat")}</b>
+    </div>
+    <div class="scroll msg-wrap">
+      ${(c?.msgs||[]).map(m=>`<div class="bubble ${m.from===u.id?"me":""}">${esc(m.text)}<div class="time">${fmtTime(m.at)}</div></div>`).join("")}
+    </div>
+  `;
+  $("#gcBack").onclick=()=>{state.ghostChatId=null;render()};
+}
+
+function renderSettings(){
+  APP.innerHTML=`
+    <div class="topbar"><b>সেটিংস</b></div>
+    <div class="scroll">
+      <div class="card">
+        <b>থিম ও অ্যাকসেন্ট</b>
+        <button class="btn full" id="modeBtn">${localStorage.mk_light==="1"?"🌙 Dark Mode":"☀️ Light Mode"}</button>
+        <div class="pill-row">
+          ${ACCENTS.map(([name,a,b])=>`<button class="pill" data-acc="${a},${b}">${name}</button>`).join("")}
+        </div>
+      </div>
+      <div class="card">
+        <b>Firestore Rules Sync</b>
+        <p class="sub" style="white-space:normal;margin-top:4px">আপনার rules_v4.txt এবং config.js যুক্ত করলে লাইভ Firestore মোডে চলবে; এখন লোকাল ডেমো ডেটা সক্রিয় আছে।</p>
+        <button class="btn danger full" id="resetDemo">Demo ডেটা রিসেট</button>
+      </div>
+    </div>
+    ${navHTML("settings")}
+  `;
+  bindNav();
+  $("#modeBtn").onclick=()=>{localStorage.mk_light=localStorage.mk_light==="1"?"0":"1";applyTheme();renderSettings()};
+  document.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{localStorage.mk_accent=b.dataset.acc;applyTheme();toast("থিম বদলেছে")});
+  $("#resetDemo").onclick=()=>{DB=seed();saveDB();toast("রিসেট হয়েছে");render()};
+}
+
+// Auto-connect Firebase if config.js is present
+const cfgScript=document.createElement("script");
+cfgScript.src="config.js";
+cfgScript.onload=()=>{
+  if(window.CFG && window.firebase){
     try{
-      buzz();const at=Date.now(),body=await enc(o,{f:I,k,t,d,at,...(rep?{q:rep}:{})});
-      await c.set({m:id.split("_"),at,last:body.e?"🔒 Message":k==="text"?t.slice(0,60):"📎 "+k,read:{[I]:at}},{merge:true});
-      await c.collection("msg").add(body);rep="";$("#t").placeholder="Message";localStorage.removeItem(draftKey);
-    }catch(e){err(e)}
-  };
-  const url=f=>new Promise(r=>{const q=new FileReader;q.onload=()=>r(q.result);q.readAsDataURL(f)});
-  $("#h").onclick=()=>profile(o);
-  $("#se").onclick=()=>{const k=(prompt("কী খুঁজবেন?")||"").toLowerCase();document.querySelectorAll(".g").forEach(e=>e.style.display=e.textContent.toLowerCase().includes(k)?"":"none")};
-  $("#bk").onclick=list;
-  $("#go").onclick=()=>{const t=$("#t").value.trim();if(t){$("#t").value="";send("text",t)}};
-  $("#t").onkeydown=e=>{if(e.key==="Enter")$("#go").click()};
-  let last=0;$("#t").oninput=()=>{localStorage[draftKey]=$("#t").value;if(Date.now()-last>3000){last=Date.now();c.update({["typ."+I]:last}).catch(()=>{})}};
-  $("#fb").onclick=()=>$("#fi").click();
-  $("#fi").onchange=async e=>{
-    const f=e.target.files[0];if(!f)return;
-    if(f.type.startsWith("image/")){
-      const i=await createImageBitmap(f),s=Math.min(1,1100/Math.max(i.width,i.height)),v=document.createElement("canvas");
-      v.width=i.width*s;v.height=i.height*s;v.getContext("2d").drawImage(i,0,0,v.width,v.height);
-      return send("img","",v.toDataURL("image/jpeg",.7));
-    }
-    if(f.size>5e5)return alert("ফাইল/ভিডিও সর্বোচ্চ 500 KB");send("file",f.name.slice(0,100),await url(f));
-  };
-  let rec;$("#mic").onclick=async()=>{
-    if(rec){rec.stop();return}const s=await navigator.mediaDevices.getUserMedia({audio:true}),p=[];
-    rec=new MediaRecorder(s,{audioBitsPerSecond:24000});rec.ondataavailable=e=>p.push(e.data);
-    rec.onstop=async()=>{s.getTracks().forEach(t=>t.stop());rec=null;$("#mic").textContent="🎤";const d=await url(new Blob(p,{type:"audio/webm"}));d.length<68e4?send("voice","",d):alert("Voice অনেক বড়")};
-    rec.start();$("#mic").textContent="⏹️";
-  };
-  $("#au").onclick=()=>dial(id,false);$("#vd").onclick=()=>dial(id,true);
-  $("#bl").onclick=async()=>{const b=U(I).collection("block").doc(o),on=(await b.get()).exists;if(confirm(on?"Unblock করবেন?":"Block করবেন?"))on?b.delete():b.set({at:Date.now()})};
-  subs.push(
-    U(o).onSnapshot(s=>{other=s.data()||{};head()}),
-    c.onSnapshot(s=>{info=s.data()||{};head();draw()},err),
-    c.collection("msg").orderBy("at").limitToLast(60).onSnapshot(s=>{
-      Promise.all(s.docs.map(d=>dec({id:d.id,...d.data()}))).then(v=>{
-        if(view!==o)return;msgs=v;draw();if(msgs.length&&!document.hidden)c.update({["read."+I]:Date.now()}).catch(()=>{});
-      });
-    },err)
-  );
-}
-
-function sheet(m,ref,reply){
-  const mine=m.f===I,o=document.createElement("div");o.className="ov";const txt=m.k==="text"?m.t:"📎 "+m.k;
-  o.innerHTML=`<div><div class="em">${["❤️","😂","😮","😢","😡","👍"].map(e=>`<button data-e="${e}">${e}</button>`).join("")}</div>
-  ${[["rp","↩️ উত্তর"],["cp","📋 কপি"],["st","⭐ স্টার / বুকমার্ক"],["fw","↪️ Forward"],["dm","🙈 শুধু আমার কাছ থেকে মুছুন"],...(mine&&m.k==="text"&&!m.locked?[["ed","✏️ বদলান"]]:[]),...(mine?[["dl","🗑️ সবার কাছ থেকে মুছুন"]]:[])].map(b=>`<button class="w" data-a="${b[0]}">${b[1]}</button>`).join("")}</div>`;
-  document.body.append(o);
-  o.onclick=async ev=>{
-    const b=ev.target.closest("button");if(!b){if(ev.target===o)o.remove();return}o.remove();buzz();
-    try{
-      const a=b.dataset.a;
-      if(b.dataset.e)await ref.update({["r."+I]:b.dataset.e});
-      else if(a==="rp")reply(txt.slice(0,80));
-      else if(a==="cp")await navigator.clipboard.writeText(m.t||"");
-      else if(a==="st"){const s=starList();s.unshift({t:m.t||"",at:m.at});localStorage["star_"+I]=JSON.stringify(s.slice(0,100));alert("স্টার্ড লিস্টে সেভ হয়েছে")}
-      else if(a==="fw")forward(m);
-      else if(a==="dm"){const h=hiddenSet();h.add(m.id);localStorage["hid_"+I]=[...h].join(",");open(view)}
-      else if(a==="ed"){const t=(prompt("নতুন লেখা",m.t)||"").trim();if(t)await ref.update({t:m.K?await seal(m.K,t.slice(0,2000)):t.slice(0,2000),ed:true})}
-      else if(a==="dl"&&confirm("সবার কাছ থেকে মুছবেন?"))await ref.delete();
-    }catch(e){err(e)}
-  };
-}
-
-async function forward(m){
-  if(m.locked)return alert("আগে PIN দিন");const n=(prompt("যাকে পাঠাবেন তার username")||"").trim().toLowerCase();if(!n)return;
-  const d=(await db.collection("cu").where("u","==",n).limit(1).get()).docs[0];if(!d||d.id===I)return alert("পাওয়া যায়নি");
-  const c=C(cid(d.id)),at=Date.now(),body=await enc(d.id,{f:I,k:m.k,t:m.t,d:m.d,at});
-  await c.set({m:cid(d.id).split("_"),at,last:"↪️ Forward",read:{[I]:at}},{merge:true});await c.collection("msg").add(body);alert("পাঠানো হয়েছে");
-}
-
-async function link(id,video){
-  const s=await navigator.mediaDevices.getUserMedia({audio:true,video}),pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]}),el=document.createElement("div");
-  el.id="call";el.innerHTML=`<b>কল চলছে</b><video id="rv" autoplay playsinline></video><video id="lv" autoplay playsinline muted style="max-height:20dvh"></video><button class="p" id="end">কল কাটুন</button>`;
-  document.body.append(el);$("#lv").srcObject=s;s.getTracks().forEach(t=>pc.addTrack(t,s));pc.ontrack=e=>$("#rv").srcObject=e.streams[0];
-  const ice=C(id).collection("ice");pc.onicecandidate=e=>e.candidate&&ice.add({f:I,k:call.k,c:e.candidate.toJSON()});
-  call={id,pc,s,el,off:[]};$("#end").onclick=()=>{C(id).update({call:null});hang()};return pc;
-}
-const listen=()=>{
-  const{id,pc,k}=call;
-  call.off.push(
-    C(id).collection("ice").where("k","==",k).onSnapshot(s=>s.docChanges().forEach(d=>{const v=d.doc.data();if(d.type==="added"&&v.f!==I)pc.addIceCandidate(v.c).catch(()=>{})})),
-    C(id).onSnapshot(async s=>{const v=s.data()?.call;if(!v||v.k!==k)return hang();if(v.ans&&v.from===I&&!pc.currentRemoteDescription)await pc.setRemoteDescription({type:"answer",sdp:v.ans})})
-  );
+      firebase.initializeApp(window.CFG,"mk_pro");
+      DB.mode="firestore";
+      toast("Firebase CFG detected");
+    }catch{}
+  }
+  render();
 };
-function hang(){if(!call)return;call.off.forEach(f=>f());call.s.getTracks().forEach(t=>t.stop());call.pc.close();call.el.remove();call=null}
-async function dial(id,video){if(call)return;try{await C(id).set({m:id.split("_")},{merge:true});const pc=await link(id,video);call.k=String(Date.now());const o=await pc.createOffer();await C(id).update({call:{k:call.k,from:I,video,sdp:o.sdp}});await pc.setLocalDescription(o);listen()}catch(e){hang();err(e)}}
-let rung="";async function ring(c){
-  const o=c.m?.find(i=>i!==I);if(o&&muteSet().has(o))return;
-  const v=c.call;if(!v||v.ans||v.from===I||call||rung===v.k||Date.now()-v.k>45000)return;rung=v.k;
-  if(!confirm(v.video?"ভিডিও কল আসছে। ধরবেন?":"অডিও কল আসছে। ধরবেন?"))return C(c.id).update({call:null});
-  try{const pc=await link(c.id,v.video);call.k=v.k;await pc.setRemoteDescription({type:"offer",sdp:v.sdp});const a=await pc.createAnswer();await pc.setLocalDescription(a);await C(c.id).update({"call.ans":a.sdp});listen()}catch(e){hang();err(e)}
-}
-
-async function settings(){
-  stop();view="set";const d=await U(I).collection("dev").get();
-  const themes=[["#6366f1,#ec4899","Midnight Indigo"],["#0ea5e9,#22d3ee","Ocean Neon"],["#10b981,#06b6d4","Emerald Forest"],["#f97316,#e11d48","Sunset Velvet"],["#8b5cf6,#3b82f6","Royal Violet"]];
-  A.innerHTML=`<header><button id="bk">‹</button><b>Settings</b></header><div class="s">
-  <div class="r">${av(my)}<div><b>${x(my.n)}</b><small>@${x(my.u)}</small></div></div>
-  <input id="n" value="${x(my.n)}" maxlength="30"><button class="w" id="sn">নাম সেভ</button>
-  <input id="un" value="${x(my.u)}" maxlength="20" autocapitalize="none"><button class="w" id="su">Username বদলান</button>
-  <button class="w" id="ph">প্রোফাইল ছবি বদলান</button><input type="file" accept="image/*" id="pf" hidden>
-  <h3>থিম ও চেহারা</h3>
-  <button class="w" id="dk">🌙 Dark mode</button>
-  <div style="display:flex;gap:8px;justify-content:center;margin:8px 0">${themes.map(([t,lbl])=>`<button data-t="${t}" title="${lbl}" style="background:linear-gradient(135deg,${t});width:48px;height:42px;border-radius:14px"></button>`).join("")}</div>
-  <button class="w" id="wl">🖼️ Chat wallpaper বদলান</button>
-  <button class="w" id="fs">🔠 লেখার আকার বদলান</button>
-  <button class="w" id="ls">👻 Last seen: ${localStorage.hs==="1"?"লুকানো":"দেখা যায়"}</button>
-  <button class="w" id="pn">🔒 App lock: ${localStorage.pin?"চালু":"বন্ধ"}</button>
-  <button class="w" id="cpn">🔐 Chat PIN (encryption) বানান / বদলান</button>
-  <button class="w" id="lk">🔒 Encrypted message এখন lock করুন</button>
-  <h3>${d.size}টা ডিভাইসে login আছে</h3>
-  ${d.docs.map(v=>`<div class="r"><div><b>${x(v.data().n)}</b><small>${new Date(v.data().at).toLocaleString("bn-BD")}${v.id===dev?" • এই ফোন":""}</small></div>${v.id===dev?"":`<button data-d="${x(v.id)}">Log out</button>`}</div>`).join("")}
-  <button class="p w" id="out">Log out</button></div>${bnavHtml("set")}`;
-  $("#bk").onclick=list;bindNav();
-  $("#sn").onclick=async()=>{my.n=$("#n").value.trim()||my.u;await U(I).update({n:my.n});settings()};
-  $("#su").onclick=async()=>{
-    const n=$("#un").value.trim().toLowerCase(),old=my.u;if(n===old)return;
-    if(!/^[a-z0-9._]{3,20}$/.test(n))return alert("Username ৩-২০ অক্ষর");
-    try{const N=db.collection("names"),q=await N.doc(n).get();if(q.exists&&q.data().o!==me.email)return alert("এই username নেওয়া হয়ে গেছে");
-    const e=(await N.doc(old).get()).data()?.e||me.email,w=db.batch();w.set(N.doc(n),{e,o:me.email});w.set(N.doc(old),{e:"gone@chat.invalid",o:me.email});
-    w.update(db.collection("acc").doc(me.uid),{u:n});w.update(U(I),{u:n});await w.commit();my.u=n;alert("নতুন username: "+n);settings()}catch(z){err(z)}
-  };
-  $("#ph").onclick=()=>$("#pf").click();
-  $("#pf").onchange=async e=>{
-    const i=await createImageBitmap(e.target.files[0]),v=document.createElement("canvas"),s=Math.min(i.width,i.height);
-    v.width=v.height=160;v.getContext("2d").drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,160,160);
-    my.ph=v.toDataURL("image/jpeg",.7);await U(I).update({ph:my.ph});settings();
-  };
-  $("#dk").onclick=()=>{localStorage.cd=localStorage.cd==="1"?"0":"1";theme()};
-  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{localStorage.ct=b.dataset.t;theme()});
-  $("#wl").onclick=()=>{const l=["","linear-gradient(160deg,#6366f133,#ec489933)","linear-gradient(160deg,#0ea5e933,#10b98133)","radial-gradient(#8884 1px,transparent 1px) 0 0/18px 18px","linear-gradient(160deg,#f9731633,#e11d4833)"];localStorage.wp=l[(l.indexOf(localStorage.wp||"")+1)%l.length];wall();alert("Wallpaper বদলেছে")};
-  $("#fs").onclick=()=>{const z=["1","1.1","1.2","0.92"];localStorage.zm=z[(z.indexOf(localStorage.zm||"1")+1)%4];wall()};
-  $("#ls").onclick=async()=>{localStorage.hs=localStorage.hs==="1"?"0":"1";await U(I).update({seen:localStorage.hs==="1"?0:Date.now()});settings()};
-  $("#pn").onclick=async()=>{if(localStorage.pin)localStorage.removeItem("pin");else{const p=prompt("৪-৬ সংখ্যার PIN দিন");if(!/^\d{4,6}$/.test(p||""))return;localStorage.pin=await hash(p)}settings()};
-  $("#cpn").onclick=changePin;$("#lk").onclick=()=>{priv=null;alert("Lock হয়েছে");list()};
-  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{await U(I).collection("dev").doc(b.dataset.d).delete();settings()});
-  $("#out").onclick=async()=>{await U(I).collection("dev").doc(dev).delete().catch(()=>{});await au.signOut();location.reload()};
-}
-
-if(localStorage.pin){
-  const l=document.createElement("div");l.id="lock";
-  l.innerHTML=`<h1>🔒</h1><input id="pi" type="password" inputmode="numeric" placeholder="PIN"><button class="p w" id="pg">খুলুন</button><button class="w" id="pf2">PIN ভুলে গেছি (log out)</button>`;
-  document.body.append(l);$("#pg").onclick=async()=>await hash($("#pi").value)===localStorage.pin?l.remove():alert("ভুল PIN");
-  $("#pf2").onclick=async()=>{await au.signOut();localStorage.removeItem("pin");location.reload()};
-}
-
-const te=new TextEncoder,td=new TextDecoder,SU=crypto.subtle;
-const b64=u=>{let r="";for(let i=0;i<u.length;i+=32768)r+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(r)},un=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
-const seal=async(k,v)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await SU.encrypt({name:"AES-GCM",iv},k,typeof v==="string"?te.encode(v):v)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return b64(o)};
-const unseal=async(k,t)=>{const u=un(t);return new Uint8Array(await SU.decrypt({name:"AES-GCM",iv:u.slice(0,12)},k,u.slice(12)))};
-const pinKey=async(p,salt)=>SU.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:un(salt),iterations:6e5},await SU.importKey("raw",te.encode(p),"PBKDF2",false,["deriveKey"]),{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
-const shared=async pub=>SU.deriveKey({name:"ECDH",public:await SU.importKey("raw",un(pub),{name:"ECDH",namedCurve:"P-256"},false,[])},priv,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
-const usePriv=async raw=>priv=await SU.importKey("pkcs8",raw,{name:"ECDH",namedCurve:"P-256"},false,["deriveKey"]);
-const keyDoc=()=>U(I).collection("key").doc("main");
-function form(title,fields,extra){return new Promise(done=>{const o=document.createElement("div");o.className="ov";o.innerHTML=`<div><h3>${title}</h3>${fields.map(f=>`<input type="password" placeholder="${f}">`).join("")}<button class="p w">ঠিক আছে</button>${extra?`<button class="w">${extra}</button>`:""}<button class="w">পরে</button></div>`;document.body.append(o);const b=o.querySelectorAll("button"),end=v=>{o.remove();done(v)};b[0].onclick=()=>end([...o.querySelectorAll("input")].map(i=>i.value));if(extra)b[1].onclick=()=>end("x");b[b.length-1].onclick=()=>end(null)})}
-async function makeKey(){const v=await form("Chat PIN বানান (কমপক্ষে ৬ অক্ষর)",["নতুন PIN","আবার লিখুন"]);if(!v)return;if(v[0].length<6||v[0]!==v[1])return alert("PIN ছোট বা মেলেনি"),makeKey();const k=await SU.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveKey"]),raw=new Uint8Array(await SU.exportKey("pkcs8",k.privateKey)),pk=b64(new Uint8Array(await SU.exportKey("raw",k.publicKey))),salt=b64(crypto.getRandomValues(new Uint8Array(16)));await keyDoc().set({salt,w:await seal(await pinKey(v[0],salt),raw),pk});await U(I).update({pk});my.pk=pk;await usePriv(raw)}
-async function pinGate(){if(priv)return;const d=(await keyDoc().get()).data();if(!d)return makeKey();my.pk=d.pk;const v=await form("আগের message দেখতে Chat PIN দিন",["PIN"],"PIN ভুলে গেছি");if(!v)return;if(v==="x"){if(confirm("নতুন PIN বানালে আগের encrypted message আর পড়তে পারবেন না। চালিয়ে যাবেন?"))await makeKey();return}try{await usePriv(await unseal(await pinKey(v[0],d.salt),d.w))}catch(e){alert("ভুল PIN");return pinGate()}}
-async function changePin(){const d=(await keyDoc().get()).data();if(!d)return makeKey();const v=await form("Chat PIN বদলান",["বর্তমান PIN","নতুন PIN","আবার লিখুন"]);if(!v)return;if(v[1].length<6||v[1]!==v[2])return alert("নতুন PIN ছোট বা মেলেনি");try{const raw=await unseal(await pinKey(v[0],d.salt),d.w),salt=b64(crypto.getRandomValues(new Uint8Array(16)));await keyDoc().set({salt,w:await seal(await pinKey(v[1],salt),raw),pk:d.pk});alert("PIN বদলেছে")}catch(e){alert("বর্তমান PIN ভুল")}}
-async function enc(o,m){if(!my.pk)return m;const pk=(await U(o).get()).data()?.pk;if(!pk)return m;await pinGate();if(!priv)throw{message:"Chat PIN না দিলে পাঠানো যাবে না"};const k=await shared(pk),r={...m,e:{a:my.pk,b:pk},t:await seal(k,m.t||""),d:m.d?await seal(k,m.d):""};if(m.q)r.q=await seal(k,m.q);return r}
-async function dec(m){if(!m.e)return m;try{const K=await shared(m.f===I?m.e.b:m.e.a),r={...m,K};for(const f of["t","d","q"])if(m[f])r[f]=td.decode(await unseal(K,m[f]));return r}catch(e){return{...m,k:"text",t:"🔒 PIN ছাড়া পড়া যাবে না",d:"",q:"",locked:1}}}
-async function profile(o){
-  stop();view="pro";const mine=o===I,u=(await U(o).get()).data()||{},F=[["bio","নিজের সম্পর্কে"],["city","ঠিকানা / জেলা"],["work","স্কুল, কলেজ বা কাজ"],["born","জন্মদিন"],["link","লিংক"]];
-  A.innerHTML=`<header><button id="bk">‹</button><b>Profile</b></header><div class="s" style="text-align:center"><div style="height:100px;border-radius:22px;background:linear-gradient(135deg,var(--p),var(--q))"></div><div style="display:flex;justify-content:center;margin-top:-44px;zoom:1.7">${av(u)}</div><h2>${x(u.n)}</h2><p>@${x(u.u)}</p>${F.map(([k,l])=>mine?`<input data-f="${k}" maxlength="120" placeholder="${l}" value="${x(u[k])}">`:u[k]?`<div class="r"><div><small>${l}</small>${x(u[k])}</div></div>`:"").join("")}${mine?'<button class="p w" id="sv">Profile সেভ করুন</button>':""}</div>`;
-  $("#bk").onclick=()=>mine?list():open(o);if(mine)$("#sv").onclick=async()=>{const v={};document.querySelectorAll("[data-f]").forEach(i=>v[i.dataset.f]=i.value.trim());await U(I).update(v);Object.assign(my,v);alert("সেভ হয়েছে")};
-}
+cfgScript.onerror=()=>render();
+document.head.append(cfgScript);
 </script>
 </body>
 </html>
