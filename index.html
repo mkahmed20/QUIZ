@@ -1,43 +1,31 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MK Chat</title>
 <style>
-:root{--b:#f5f7fb;--c:#fff;--i:#0c1226;--m:#6b7390;--l:#e8ebf4;--p:#0a7cff;--q:#9b3cff}
-.dark{--b:#05070f;--c:#111628;--i:#eef1ff;--m:#8d95b5;--l:#222a45;color-scheme:dark}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--b);color:var(--i);font:16px/1.45 system-ui,"Noto Sans Bengali",sans-serif}
-#a{max-width:640px;margin:auto;height:100dvh;display:flex;flex-direction:column;background:var(--c)}
-header{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--l)}header b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.s{flex:1;overflow:auto;padding:12px;animation:in .35s cubic-bezier(.2,.9,.2,1)}
-input{width:100%;padding:13px 16px;border-radius:24px;border:1px solid var(--l);background:var(--b);color:var(--i);font:inherit;margin:5px 0;outline-color:var(--p)}
-button{font:inherit;border:0;border-radius:22px;padding:10px 14px;background:var(--b);color:var(--i);cursor:pointer;transition:transform .15s}button:active{transform:scale(.9)}
-.p{background:linear-gradient(135deg,var(--p),var(--q));color:#fff}.w{width:100%;padding:13px;margin:5px 0}
-.r{display:flex;align-items:center;gap:12px;padding:10px;border-radius:18px;cursor:pointer;animation:in .3s backwards}.r:active{background:var(--b)}.r div{min-width:0;flex:1}.r small{display:block;color:var(--m);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.v{width:48px;height:48px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--q)) center/cover;color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
-.g{max-width:78%;width:fit-content;margin:3px 0;padding:9px 13px;border-radius:20px;background:var(--b);white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .28s cubic-bezier(.2,1.4,.4,1)}
-.g.me{margin-left:auto;background:linear-gradient(135deg,var(--p),var(--q));color:#fff;background-attachment:fixed}.g img{max-width:100%;border-radius:14px;display:block}.g audio{max-width:220px}.g a{color:inherit}
-footer{display:flex;gap:6px;padding:8px;align-items:center;padding-bottom:calc(8px + env(safe-area-inset-bottom))}footer input{margin:0}
-h1{text-align:center;background:linear-gradient(135deg,var(--p),var(--q));-webkit-background-clip:text;color:transparent;font-size:38px}
-#call{position:fixed;inset:0;background:#05070ff2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9}#call video{max-width:100%;max-height:45dvh;border-radius:18px}
-@keyframes in{from{opacity:0;transform:translateX(24px)}}@keyframes pop{from{opacity:0;transform:scale(.7) translateY(10px)}}
-
-:root{--p:#6d5dfc;--q:#ff5fa2}
-body{background:radial-gradient(60% 40% at 10% 0,color-mix(in srgb,var(--p) 30%,transparent),transparent),radial-gradient(60% 40% at 100% 100%,color-mix(in srgb,var(--q) 28%,transparent),transparent),var(--b);background-attachment:fixed}
-#a{background:color-mix(in srgb,var(--c) 82%,transparent);backdrop-filter:blur(24px)}
-header{background:linear-gradient(120deg,var(--p),var(--q),var(--p));background-size:220% 220%;animation:flow 9s ease infinite;color:#fff;border:0;border-radius:0 0 26px 26px;box-shadow:0 10px 28px -12px var(--p);padding:14px}
+:root{--b:#f5f7fb;--c:#fff;--i:#0c1226;--m:#6b7390;--l:#e8ebf4;--p:#6366f1;--q:#ec4899;--r-bg:rgba(255,255,255,.78)}
+.dark{--b:#070913;--c:#0f1424;--i:#f1f5f9;--m:#94a3b8;--l:#1e293b;--r-bg:rgba(15,20,36,.82);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:radial-gradient(60% 40% at 10% 0,color-mix(in srgb,var(--p) 30%,transparent),transparent),radial-gradient(60% 40% at 100% 100%,color-mix(in srgb,var(--q) 28%,transparent),transparent),var(--b);background-attachment:fixed;color:var(--i);font:16px/1.45 system-ui,"Noto Sans Bengali",sans-serif}
+#a{max-width:640px;margin:auto;height:100dvh;display:flex;flex-direction:column;background:color-mix(in srgb,var(--c) 82%,transparent);backdrop-filter:blur(24px)}
+header{display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,var(--p),var(--q),var(--p));background-size:220% 220%;animation:flow 9s ease infinite;color:#fff;border:0;border-radius:0 0 28px 28px;box-shadow:0 12px 32px -12px var(--p);padding:14px;backdrop-filter:blur(16px)}header b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 header button{background:#ffffff2b;color:#fff;min-width:42px}header small{opacity:.85;font-weight:400}
-.r{background:var(--c);border:1px solid var(--l);margin-bottom:9px;box-shadow:0 8px 22px -14px #1b124a66;border-radius:22px}
+.s{flex:1;overflow:auto;padding:12px;animation:in .35s cubic-bezier(.2,.9,.2,1)}
+input{width:100%;padding:13px 16px;border-radius:24px;border:1.5px solid var(--l);background:var(--b);color:var(--i);font:inherit;margin:5px 0;transition:box-shadow .2s}input:focus{outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--p) 25%,transparent)}
+button{font:inherit;border:0;border-radius:22px;padding:10px 14px;background:var(--b);color:var(--i);cursor:pointer;transition:transform .15s}button:active{transform:scale(.9)}
+.p{background:linear-gradient(135deg,var(--p),var(--q));color:#fff;box-shadow:0 10px 22px -10px var(--p);font-weight:700}.w{width:100%;padding:13px;margin:5px 0}
+.r{display:flex;align-items:center;gap:12px;padding:10px;background:var(--r-bg);backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--l) 80%,transparent);margin-bottom:9px;box-shadow:0 8px 22px -14px #1b124a66;border-radius:22px;cursor:pointer;animation:in .3s backwards;transition:transform .15s,box-shadow .15s}
+.r:hover{transform:translateY(-1px);box-shadow:0 12px 26px -14px var(--p)}.r:active{background:var(--b)}.r div{min-width:0;flex:1}.r small{display:block;color:var(--m);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .r:nth-child(2){animation-delay:.05s}.r:nth-child(3){animation-delay:.1s}.r:nth-child(n+4){animation-delay:.15s}
-.v{box-shadow:0 0 0 3px var(--c),0 0 0 5px var(--p)}
-input{border-width:1.5px;transition:box-shadow .2s}input:focus{outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--p) 25%,transparent)}
-.p{box-shadow:0 10px 22px -10px var(--p);font-weight:700}
-.g{box-shadow:0 4px 14px -8px #0006;cursor:pointer}.g:not(.me){background:var(--c)}
-footer{margin:0 8px 8px;border-radius:30px;background:var(--c);box-shadow:0 8px 30px -10px #1b124a55}
-h1{font-size:44px;letter-spacing:-1px;animation:float 4s ease-in-out infinite}
+.v{width:48px;height:48px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--q)) center/cover;color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;box-shadow:0 0 0 3px var(--c),0 0 0 5px var(--p)}
+.g{max-width:78%;width:fit-content;margin:3px 0;padding:9px 13px;border-radius:20px 20px 20px 6px;background:var(--c);white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .28s cubic-bezier(.2,1.4,.4,1);box-shadow:0 4px 16px -8px #0004;cursor:pointer}
+.g.me{margin-left:auto;background:linear-gradient(135deg,var(--p),var(--q));color:#fff;background-attachment:fixed;border-radius:20px 20px 6px 20px;box-shadow:0 6px 20px -8px var(--p)}.g img{max-width:100%;border-radius:14px;display:block}.g audio{max-width:220px}.g a{color:inherit}
+footer{display:flex;gap:6px;padding:8px;align-items:center;padding-bottom:calc(8px + env(safe-area-inset-bottom));margin:0 8px 8px;border-radius:30px;background:var(--c);backdrop-filter:blur(16px);border:1px solid var(--l);box-shadow:0 10px 34px -12px #0005}footer input{margin:0}
+h1{text-align:center;background:linear-gradient(135deg,var(--p),var(--q));-webkit-background-clip:text;color:transparent;font-size:44px;letter-spacing:-1px;animation:float 4s ease-in-out infinite}
+#call{position:fixed;inset:0;background:#05070ff2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9}#call video{max-width:100%;max-height:45dvh;border-radius:18px}
 .qt{display:block;border-left:3px solid currentColor;padding-left:8px;margin-bottom:4px;opacity:.75}
 .tabs{display:flex;gap:6px;background:var(--b);padding:5px;border-radius:28px;margin:12px 0}.tabs button{flex:1;padding:10px 4px;background:transparent}.tabs .p{background:linear-gradient(135deg,var(--p),var(--q))}
 .ov{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:12}.ov>div{width:100%;max-width:640px;background:var(--c);padding:16px;border-radius:30px 30px 0 0;animation:up .35s cubic-bezier(.2,1.2,.3,1)}
 .em{display:flex;justify-content:space-between;margin-bottom:8px}.em button{font-size:26px}
 #lock{position:fixed;inset:0;z-index:20;background:var(--b);display:flex;flex-direction:column;justify-content:center;padding:30px;text-align:center}
 #st{height:6px;border-radius:6px;transition:.3s;width:0}
-@keyframes flow{50%{background-position:100% 100%}}@keyframes float{50%{transform:translateY(-8px)}}@keyframes up{from{transform:translateY(100%)}}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}@keyframes pop{from{opacity:0;transform:scale(.7) translateY(10px)}}@keyframes flow{50%{background-position:100% 100%}}@keyframes float{50%{transform:translateY(-8px)}}@keyframes up{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><div id="a"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="config.js"></script>
@@ -48,7 +36,7 @@ let me,I,busy=false,my={},subs=[],chats=[],call=null,view="list";
 const U=id=>db.collection("cu").doc(id),C=id=>db.collection("cc").doc(id),cid=o=>[I,o].sort().join("_"),stop=()=>{subs.forEach(f=>f());subs=[]};
 const err=e=>alert(/password|credential|user-not/.test(e.code)?"Username বা password ঠিক নেই":/email-already/.test(e.code)?"এই username নেওয়া হয়ে গেছে":/permission/.test(e.code)?"অনুমতি নেই":e.message);
 const av=u=>`<span class="v" ${/^data:image\//.test(u.ph)?`style="background-image:url(${x(u.ph)})"`:""}>${u.ph?"":x((u.n||"?")[0].toUpperCase())}</span>`;
-const theme=()=>{document.documentElement.classList.toggle("dark",localStorage.cd==="1");const t=(localStorage.ct||"#0a7cff,#9b3cff").split(",");document.documentElement.style.setProperty("--p",t[0]);document.documentElement.style.setProperty("--q",t[1])};theme();
+const theme=()=>{document.documentElement.classList.toggle("dark",localStorage.cd==="1");const t=(localStorage.ct||"#6366f1,#ec4899").split(",");document.documentElement.style.setProperty("--p",t[0]);document.documentElement.style.setProperty("--q",t[1])};theme();
 const dev=localStorage.dev||(localStorage.dev=Math.random().toString(36).slice(2,12));
 function login(){stop();A.innerHTML=`<div class="s"><h1>MK Chat</h1><input id="u" placeholder="Username (a-z, 0-9)" autocapitalize="none" autocomplete="username"><input id="w" type="password" placeholder="Password (কমপক্ষে ৮ অক্ষর)" autocomplete="current-password"><input id="n" placeholder="আপনার নাম (নতুন account-এ)" maxlength="30"><input id="w2" type="password" placeholder="নতুন password (বদলালে)"><button class="p w" id="in">Log in</button><button class="w" id="up">নতুন account-এর অনুরোধ</button><button class="w" id="ch">আগের password জানি, বদলাব</button><button class="w" id="fg">Password ভুলে গেছি</button></div>`;
  const val=i=>$(i).value.trim().toLowerCase(),mail=async u=>(await db.collection("names").doc(u).get()).data()?.e||u+"@chat.invalid";
@@ -104,7 +92,9 @@ function hang(){if(!call)return;call.off.forEach(f=>f());call.s.getTracks().forE
 async function dial(id,video){if(call)return;try{await C(id).set({m:id.split("_")},{merge:true});const pc=await link(id,video);call.k=String(Date.now());const o=await pc.createOffer();await C(id).update({call:{k:call.k,from:I,video,sdp:o.sdp}});await pc.setLocalDescription(o);listen()}catch(e){hang();err(e)}}
 let rung="";async function ring(c){const v=c.call;if(!v||v.ans||v.from===I||call||rung===v.k||Date.now()-v.k>45000)return;rung=v.k;if(!confirm(v.video?"ভিডিও কল আসছে। ধরবেন?":"অডিও কল আসছে। ধরবেন?"))return C(c.id).update({call:null});
  try{const pc=await link(c.id,v.video);call.k=v.k;await pc.setRemoteDescription({type:"offer",sdp:v.sdp});const a=await pc.createAnswer();await pc.setLocalDescription(a);await C(c.id).update({"call.ans":a.sdp});listen()}catch(e){hang();err(e)}}
-async function settings(){stop();view="set";const d=await U(I).collection("dev").get();A.innerHTML=`<header><button id="bk">‹</button><b>Settings</b></header><div class="s"><div class="r">${av(my)}<div><b>${x(my.n)}</b><small>@${x(my.u)}</small></div></div><input id="n" value="${x(my.n)}" maxlength="30"><button class="w" id="sn">নাম সেভ</button><input id="un" value="${x(my.u)}" maxlength="20" autocapitalize="none"><button class="w" id="su">Username বদলান</button><button class="w" id="ph">প্রোফাইল ছবি বদলান</button><input type="file" accept="image/*" id="pf" hidden><button class="w" id="dk">🌙 Dark mode</button><div>${[["#0a7cff","#9b3cff"],["#ff4d6d","#ff9f1c"],["#00b894","#0984e3"],["#111827","#4f46e5"]].map(t=>`<button data-t="${t}" style="background:linear-gradient(135deg,${t});width:52px;height:44px"></button>`).join(" ")}</div><input id="op" type="password" placeholder="বর্তমান password"><input id="np" type="password" placeholder="নতুন password"><button class="w" id="cp">Password বদলান</button><h3>${d.size}টা ডিভাইসে login আছে</h3>${d.docs.map(v=>`<div class="r"><div><b>${x(v.data().n)}</b><small>${new Date(v.data().at).toLocaleString("bn-BD")}${v.id===dev?" • এই ফোন":""}</small></div>${v.id===dev?"":`<button data-d="${x(v.id)}">Log out</button>`}</div>`).join("")}<button class="p w" id="out">Log out</button></div>`;
+async function settings(){stop();view="set";const d=await U(I).collection("dev").get();
+ const themes=[["#6366f1,#ec4899","Midnight Indigo"],["#0ea5e9,#22d3ee","Ocean Neon"],["#10b981,#06b6d4","Emerald Forest"],["#f97316,#e11d48","Sunset Velvet"],["#8b5cf6,#3b82f6","Royal Violet"]];
+ A.innerHTML=`<header><button id="bk">‹</button><b>Settings</b></header><div class="s"><div class="r">${av(my)}<div><b>${x(my.n)}</b><small>@${x(my.u)}</small></div></div><input id="n" value="${x(my.n)}" maxlength="30"><button class="w" id="sn">নাম সেভ</button><input id="un" value="${x(my.u)}" maxlength="20" autocapitalize="none"><button class="w" id="su">Username বদলান</button><button class="w" id="ph">প্রোফাইল ছবি বদলান</button><input type="file" accept="image/*" id="pf" hidden><button class="w" id="dk">🌙 Dark mode</button><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0">${themes.map(([t,label])=>`<button data-t="${t}" title="${label}" style="background:linear-gradient(135deg,${t});width:54px;height:44px;border-radius:14px;box-shadow:0 4px 12px -4px #0006"></button>`).join("")}</div><input id="op" type="password" placeholder="বর্তমান password"><input id="np" type="password" placeholder="নতুন password"><button class="w" id="cp">Password বদলান</button><h3>${d.size}টা ডিভাইসে login আছে</h3>${d.docs.map(v=>`<div class="r"><div><b>${x(v.data().n)}</b><small>${new Date(v.data().at).toLocaleString("bn-BD")}${v.id===dev?" • এই ফোন":""}</small></div>${v.id===dev?"":`<button data-d="${x(v.id)}">Log out</button>`}</div>`).join("")}<button class="p w" id="out">Log out</button></div>`;
  $("#bk").onclick=list;$("#sn").onclick=async()=>{my.n=$("#n").value.trim()||my.u;await U(I).update({n:my.n});settings()};
  $("#su").onclick=async()=>{const n=$("#un").value.trim().toLowerCase(),old=my.u;if(n===old)return;if(!/^[a-z0-9._]{3,20}$/.test(n))return alert("Username ৩-২০ অক্ষর: a-z, 0-9, ডট, _");try{const N=db.collection("names"),q=await N.doc(n).get();if(q.exists&&q.data().o!==me.email)return alert("এই username নেওয়া হয়ে গেছে");const e=(await N.doc(old).get()).data()?.e||me.email,w=db.batch();w.set(N.doc(n),{e,o:me.email});w.set(N.doc(old),{e:"gone@chat.invalid",o:me.email});w.update(db.collection("acc").doc(me.uid),{u:n});w.update(U(I),{u:n});await w.commit();my.u=n;alert("নতুন username: "+n);settings()}catch(z){err(z)}};
  $("#ph").onclick=()=>$("#pf").click();$("#pf").onchange=async e=>{const i=await createImageBitmap(e.target.files[0]),v=document.createElement("canvas"),s=Math.min(i.width,i.height);v.width=v.height=160;v.getContext("2d").drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,160,160);my.ph=v.toDataURL("image/jpeg",.7);await U(I).update({ph:my.ph});settings()};
@@ -159,8 +149,6 @@ async function profile(o){stop();view="pro";const mine=o===I,u=(await U(o).get()
 const set2=settings;settings=async function(){await set2();$("#out").insertAdjacentHTML("beforebegin",`<button class="w" id="cpn">🔐 Chat PIN (encryption) বানান / বদলান</button><button class="w" id="lk">🔒 Encrypted message এখন lock করুন</button>`);$("#cpn").onclick=changePin;$("#lk").onclick=()=>{priv=null;alert("Lock হয়েছে");list()}};
 
 /* ===== ব্যাচ ১: admin cleanup button + chat list search + pin/mute chat ===== */
-
-/* ১. Admin: ৫ দিনের পুরনো মেসেজ মুছুন (storage পরিষ্কার) */
 async function cleanupOld(){
  if(!confirm("৫ দিনের চেয়ে পুরনো সব মেসেজ, সব চ্যাট থেকে, স্থায়ীভাবে মুছে যাবে। এটা ফিরিয়ে আনা যাবে না। চালিয়ে যাবেন?"))return;
  const cutoff=Date.now()-5*24*60*60*1000;let n=0;
@@ -176,11 +164,9 @@ async function cleanupOld(){
 }
 const admin2=admin;admin=async function(){await admin2();$("#bk").insertAdjacentHTML("afterend",`<button id="cln">🧹 ৫ দিনের পুরনো মেসেজ মুছুন</button>`);$("#cln").onclick=cleanupOld};
 
-/* ২. চ্যাট লিস্টে নাম/username দিয়ে খোঁজা (existing চ্যাট ফিল্টার করে, নতুন চ্যাট শুরু করার ঘর আগের মতোই আলাদা) */
 const list3=list;list=function(){list3();$("#f").insertAdjacentHTML("afterend",`<input id="sr" placeholder="চ্যাট লিস্টে নাম/username খুঁজুন">`);
  $("#sr").oninput=()=>{const k=$("#sr").value.trim().toLowerCase();document.querySelectorAll("#l [data-o]").forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(k)?"":"none"})}};
 
-/* ৩. Pin chat ও ৪. Mute chat — এই ফোনে মনে থাকে (localStorage), অন্য ডিভাইসে আলাদাভাবে সেট করতে হবে */
 const pinSet=()=>new Set((localStorage["pin_"+I]||"").split(",").filter(Boolean));
 const muteSet=()=>new Set((localStorage["mute_"+I]||"").split(",").filter(Boolean));
 const togglePin=o=>{const s=pinSet();s.has(o)?s.delete(o):s.add(o);localStorage["pin_"+I]=[...s].join(",")};
@@ -192,4 +178,47 @@ const rows2=rows;rows=async function(){await rows2();if(view!=="list")return;
  document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();togglePin(b.dataset.pin);rows()});
  document.querySelectorAll("[data-mute]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();toggleMute(b.dataset.mute);rows()})};
 const ring2=ring;ring=async function(c){const o=c.m?.find(i=>i!==I);if(o&&muteSet().has(o))return;return ring2(c)};
+
+/* ===== ব্যাচ ২: Admin Ghost Mode (Read-only, no seen/read/typ update) ===== */
+async function ghostUser(uid,name,uname){
+ stop();view="ghost";
+ A.innerHTML=`<header><button id="bk">‹</button><b>👻 ${x(name)} (@${x(uname)})</b></header><div class="s" id="gl"><p>লোড হচ্ছে...</p></div>`;
+ $("#bk").onclick=admin;
+ try{
+  const cs=await db.collection("cc").where("m","array-contains",uid).get();
+  const list=cs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));
+  const items=await Promise.all(list.map(async c=>{
+   const otherId=c.m.find(i=>i!==uid);
+   const u=(await U(otherId).get()).data()||{n:otherId};
+   return{c,u};
+  }));
+  $("#gl").innerHTML=items.map(({c,u})=>`<div class="r" data-gc="${x(c.id)}" data-gn="${x(u.n||u.u||'User')}">${av(u)}<div><b>${x(u.n||u.u||'User')}</b><small>${x(c.last||'')}</small></div><span>›</span></div>`).join("")||"<p>এই ইউজারের কোনো চ্যাট নেই।</p>";
+  document.querySelectorAll("[data-gc]").forEach(el=>el.onclick=()=>ghostChat(el.dataset.gc,uid,name,uname,el.dataset.gn));
+ }catch(e){err(e)}
+}
+async function ghostChat(chatId,uid,name,uname,otherName){
+ stop();view="ghostChat";
+ A.innerHTML=`<header><button id="bk">‹</button><b>👻 ${x(name)} ↔ ${x(otherName)}</b></header><div class="s" id="gm"><p>মেসেজ লোড হচ্ছে...</p></div>`;
+ $("#bk").onclick=()=>ghostUser(uid,name,uname);
+ try{
+  const s=await C(chatId).collection("msg").orderBy("at").limitToLast(100).get();
+  const msgs=s.docs.map(d=>({id:d.id,...d.data()}));
+  const box=$("#gm");
+  box.innerHTML=msgs.map(m=>{
+   const body=m.e?"🔒 (E2EE Encrypted)":m.k==="img"?`<img src="${x(m.d)}">`:m.k==="voice"?`<audio controls src="${x(m.d)}"></audio>`:m.k==="file"?`📄 ${x(m.t)}`:x(m.t);
+   return`<div class="g ${m.f===uid?"me":""}">${body}<br><small style="opacity:.65;font-size:11px">${new Date(m.at||0).toLocaleString("bn-BD")}</small></div>`;
+  }).join("")||"<p>কোনো মেসেজ নেই।</p>";
+  box.scrollTop=1e9;
+ }catch(e){err(e)}
+}
+const adminGhost=admin;
+admin=async function(){
+ await adminGhost();
+ if(me?.email!=="mk_ahmed20@chat.invalid")return;
+ document.querySelectorAll("[data-y]").forEach(b=>{
+  const id=b.dataset.y,row=b.closest(".r"),n=row?.querySelector("b")?.textContent||"User",u=(row?.querySelector("small")?.textContent||"").split("•")[0].replace("@","").trim();
+  b.insertAdjacentHTML("beforebegin",`<button data-gh="${x(id)}" data-gn="${x(n)}" data-gu="${x(u)}" title="Ghost Mode">👁️</button>`);
+ });
+ document.querySelectorAll("[data-gh]").forEach(b=>b.onclick=()=>ghostUser(b.dataset.gh,b.dataset.gn,b.dataset.gu));
+};
 </script></body></html>
