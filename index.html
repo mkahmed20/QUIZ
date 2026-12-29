@@ -157,4 +157,39 @@ async function profile(o){stop();view="pro";const mine=o===I,u=(await U(o).get()
  A.innerHTML=`<header><button id="bk">‹</button><b>Profile</b></header><div class="s" style="text-align:center"><div style="height:110px;border-radius:24px;background:linear-gradient(135deg,var(--p),var(--q))"></div><div style="display:flex;justify-content:center;margin-top:-48px;zoom:1.8">${av(u)}</div><h2>${x(u.n)}</h2><p>@${x(u.u)}</p>${F.map(([k,l])=>mine?`<input data-f="${k}" maxlength="120" placeholder="${l}" value="${x(u[k])}">`:u[k]?`<div class="r"><div><small>${l}</small>${x(u[k])}</div></div>`:"").join("")}${mine?'<button class="p w" id="sv">Profile সেভ করুন</button>':""}</div>`;
  $("#bk").onclick=()=>mine?list():open(o);if(mine)$("#sv").onclick=async()=>{const v={};document.querySelectorAll("[data-f]").forEach(i=>v[i.dataset.f]=i.value.trim());await U(I).update(v);Object.assign(my,v);alert("সেভ হয়েছে")}}
 const set2=settings;settings=async function(){await set2();$("#out").insertAdjacentHTML("beforebegin",`<button class="w" id="cpn">🔐 Chat PIN (encryption) বানান / বদলান</button><button class="w" id="lk">🔒 Encrypted message এখন lock করুন</button>`);$("#cpn").onclick=changePin;$("#lk").onclick=()=>{priv=null;alert("Lock হয়েছে");list()}};
+
+/* ===== ব্যাচ ১: admin cleanup button + chat list search + pin/mute chat ===== */
+
+/* ১. Admin: ৫ দিনের পুরনো মেসেজ মুছুন (storage পরিষ্কার) */
+async function cleanupOld(){
+ if(!confirm("৫ দিনের চেয়ে পুরনো সব মেসেজ, সব চ্যাট থেকে, স্থায়ীভাবে মুছে যাবে। এটা ফিরিয়ে আনা যাবে না। চালিয়ে যাবেন?"))return;
+ const cutoff=Date.now()-5*24*60*60*1000;let n=0;
+ try{
+  const cs=await db.collection("cc").get();
+  for(const d of cs.docs){
+   const old=await d.ref.collection("msg").where("at","<",cutoff).get();
+   if(old.empty)continue;
+   const b=db.batch();old.docs.forEach(m=>{b.delete(m.ref);n++});await b.commit();
+  }
+  alert(n+"টা পুরনো মেসেজ মুছে ফেলা হয়েছে");
+ }catch(e){err(e)}
+}
+const admin2=admin;admin=async function(){await admin2();$("#bk").insertAdjacentHTML("afterend",`<button id="cln">🧹 ৫ দিনের পুরনো মেসেজ মুছুন</button>`);$("#cln").onclick=cleanupOld};
+
+/* ২. চ্যাট লিস্টে নাম/username দিয়ে খোঁজা (existing চ্যাট ফিল্টার করে, নতুন চ্যাট শুরু করার ঘর আগের মতোই আলাদা) */
+const list3=list;list=function(){list3();$("#f").insertAdjacentHTML("afterend",`<input id="sr" placeholder="চ্যাট লিস্টে নাম/username খুঁজুন">`);
+ $("#sr").oninput=()=>{const k=$("#sr").value.trim().toLowerCase();document.querySelectorAll("#l [data-o]").forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(k)?"":"none"})}};
+
+/* ৩. Pin chat ও ৪. Mute chat — এই ফোনে মনে থাকে (localStorage), অন্য ডিভাইসে আলাদাভাবে সেট করতে হবে */
+const pinSet=()=>new Set((localStorage["pin_"+I]||"").split(",").filter(Boolean));
+const muteSet=()=>new Set((localStorage["mute_"+I]||"").split(",").filter(Boolean));
+const togglePin=o=>{const s=pinSet();s.has(o)?s.delete(o):s.add(o);localStorage["pin_"+I]=[...s].join(",")};
+const toggleMute=o=>{const s=muteSet();s.has(o)?s.delete(o):s.add(o);localStorage["mute_"+I]=[...s].join(",")};
+const rows2=rows;rows=async function(){await rows2();if(view!=="list")return;
+ const ps=pinSet(),ms=muteSet();
+ document.querySelectorAll("#l [data-o]").forEach(r=>{const o=r.dataset.o;r.insertAdjacentHTML("beforeend",`<button data-pin="${x(o)}" title="Pin" style="opacity:${ps.has(o)?1:.35}">📌</button><button data-mute="${x(o)}" title="Mute" style="opacity:${ms.has(o)?1:.35}">🔕</button>`)});
+ const l=$("#l");[...l.children].sort((a,b)=>(ps.has(b.dataset.o)?1:0)-(ps.has(a.dataset.o)?1:0)).forEach(e=>l.appendChild(e));
+ document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();togglePin(b.dataset.pin);rows()});
+ document.querySelectorAll("[data-mute]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();toggleMute(b.dataset.mute);rows()})};
+const ring2=ring;ring=async function(c){const o=c.m?.find(i=>i!==I);if(o&&muteSet().has(o))return;return ring2(c)};
 </script></body></html>
