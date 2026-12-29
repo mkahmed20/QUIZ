@@ -1,128 +1,571 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MK Chat</title>
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MK Chat</title>
 <style>
-:root{--b:#f5f7fb;--c:#fff;--i:#0c1226;--m:#6b7390;--l:#e8ebf4;--p:#6366f1;--q:#ec4899;--r-bg:rgba(255,255,255,.78)}
-.dark{--b:#070913;--c:#0f1424;--i:#f1f5f9;--m:#94a3b8;--l:#1e293b;--r-bg:rgba(15,20,36,.82);color-scheme:dark}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:radial-gradient(60% 40% at 10% 0,color-mix(in srgb,var(--p) 30%,transparent),transparent),radial-gradient(60% 40% at 100% 100%,color-mix(in srgb,var(--q) 28%,transparent),transparent),var(--b);background-attachment:fixed;color:var(--i);font:16px/1.45 system-ui,"Noto Sans Bengali",sans-serif}
-#a{max-width:640px;margin:auto;height:100dvh;display:flex;flex-direction:column;background:color-mix(in srgb,var(--c) 82%,transparent);backdrop-filter:blur(24px)}
-header{display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,var(--p),var(--q),var(--p));background-size:220% 220%;animation:flow 9s ease infinite;color:#fff;border:0;border-radius:0 0 28px 28px;box-shadow:0 12px 32px -12px var(--p);padding:14px;backdrop-filter:blur(16px)}header b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-header button{background:#ffffff2b;color:#fff;min-width:42px}header small{opacity:.85;font-weight:400}
-.s{flex:1;overflow:auto;padding:12px;animation:in .35s cubic-bezier(.2,.9,.2,1)}
-input{width:100%;padding:13px 16px;border-radius:24px;border:1.5px solid var(--l);background:var(--b);color:var(--i);font:inherit;margin:5px 0;transition:box-shadow .2s}input:focus{outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--p) 25%,transparent)}
-button{font:inherit;border:0;border-radius:22px;padding:10px 14px;background:var(--b);color:var(--i);cursor:pointer;transition:transform .15s}button:active{transform:scale(.9)}
-.p{background:linear-gradient(135deg,var(--p),var(--q));color:#fff;box-shadow:0 10px 22px -10px var(--p);font-weight:700}.w{width:100%;padding:13px;margin:5px 0}
-.r{display:flex;align-items:center;gap:12px;padding:10px;background:var(--r-bg);backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--l) 80%,transparent);margin-bottom:9px;box-shadow:0 8px 22px -14px #1b124a66;border-radius:22px;cursor:pointer;animation:in .3s backwards;transition:transform .15s,box-shadow .15s}
-.r:hover{transform:translateY(-1px);box-shadow:0 12px 26px -14px var(--p)}.r:active{background:var(--b)}.r div{min-width:0;flex:1}.r small{display:block;color:var(--m);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.r:nth-child(2){animation-delay:.05s}.r:nth-child(3){animation-delay:.1s}.r:nth-child(n+4){animation-delay:.15s}
-.v{width:48px;height:48px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--q)) center/cover;color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px;box-shadow:0 0 0 3px var(--c),0 0 0 5px var(--p)}
-.g{max-width:78%;width:fit-content;margin:3px 0;padding:9px 13px;border-radius:20px 20px 20px 6px;background:var(--c);white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .28s cubic-bezier(.2,1.4,.4,1);box-shadow:0 4px 16px -8px #0004;cursor:pointer}
-.g.me{margin-left:auto;background:linear-gradient(135deg,var(--p),var(--q));color:#fff;background-attachment:fixed;border-radius:20px 20px 6px 20px;box-shadow:0 6px 20px -8px var(--p)}.g img{max-width:100%;border-radius:14px;display:block}.g audio{max-width:220px}.g a{color:inherit}
-footer{display:flex;gap:6px;padding:8px;align-items:center;padding-bottom:calc(8px + env(safe-area-inset-bottom));margin:0 8px 8px;border-radius:30px;background:var(--c);backdrop-filter:blur(16px);border:1px solid var(--l);box-shadow:0 10px 34px -12px #0005}footer input{margin:0}
-h1{text-align:center;background:linear-gradient(135deg,var(--p),var(--q));-webkit-background-clip:text;color:transparent;font-size:44px;letter-spacing:-1px;animation:float 4s ease-in-out infinite}
-#call{position:fixed;inset:0;background:#05070ff2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9}#call video{max-width:100%;max-height:45dvh;border-radius:18px}
-.qt{display:block;border-left:3px solid currentColor;padding-left:8px;margin-bottom:4px;opacity:.75}
-.tabs{display:flex;gap:6px;background:var(--b);padding:5px;border-radius:28px;margin:12px 0}.tabs button{flex:1;padding:10px 4px;background:transparent}.tabs .p{background:linear-gradient(135deg,var(--p),var(--q))}
-.ov{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:12}.ov>div{width:100%;max-width:640px;background:var(--c);padding:16px;border-radius:30px 30px 0 0;animation:up .35s cubic-bezier(.2,1.2,.3,1)}
-.em{display:flex;justify-content:space-between;margin-bottom:8px}.em button{font-size:26px}
-#lock{position:fixed;inset:0;z-index:20;background:var(--b);display:flex;flex-direction:column;justify-content:center;padding:30px;text-align:center}
+:root{
+  --b:#f4f6fc;--c:#ffffffcc;--c2:#fff;--i:#0f172a;--m:#64748b;--l:#e2e8f0;
+  --p:#6366f1;--q:#ec4899;--ok:#10b981;--bad:#ef4444
+}
+.dark{
+  --b:#060812;--c:#0f1426d9;--c2:#131a30;--i:#f1f5f9;--m:#94a3b8;--l:#1e293b;
+  color-scheme:dark
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;color:var(--i);font:15.5px/1.45 system-ui,"Noto Sans Bengali",sans-serif;
+  background:
+    radial-gradient(60% 40% at 10% 0,color-mix(in srgb,var(--p) 26%,transparent),transparent),
+    radial-gradient(55% 40% at 100% 100%,color-mix(in srgb,var(--q) 24%,transparent),transparent),
+    var(--b);
+  background-attachment:fixed
+}
+#a{
+  max-width:640px;margin:auto;height:100dvh;display:flex;flex-direction:column;
+  background:var(--c);backdrop-filter:blur(22px);position:relative;overflow:hidden
+}
+header{
+  display:flex;align-items:center;gap:10px;padding:12px 14px;
+  background:linear-gradient(120deg,var(--p),var(--q),var(--p));
+  background-size:220% 220%;animation:flow 10s ease infinite;
+  color:#fff;border-radius:0 0 24px 24px;box-shadow:0 12px 28px -12px var(--p);z-index:2
+}
+header b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+header small{opacity:.88;font-weight:400;font-size:12px}
+header button{background:#ffffff2b;color:#fff;min-width:38px;padding:8px 10px;border-radius:14px}
+.s{flex:1;overflow:auto;padding:12px;padding-bottom:84px;animation:in .28s cubic-bezier(.2,.9,.2,1)}
+input,textarea{
+  width:100%;padding:12px 16px;border-radius:22px;border:1.5px solid var(--l);
+  background:var(--c2);color:var(--i);font:inherit;margin:5px 0;transition:box-shadow .2s
+}
+input:focus{outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--p) 22%,transparent);border-color:var(--p)}
+button{
+  font:inherit;border:0;border-radius:20px;padding:10px 14px;background:var(--b);color:var(--i);
+  cursor:pointer;transition:transform .14s,opacity .14s
+}
+button:active{transform:scale(.92)}
+.p{background:linear-gradient(135deg,var(--p),var(--q));color:#fff;font-weight:700;box-shadow:0 10px 22px -10px var(--p)}
+.w{width:100%;padding:12px;margin:5px 0}
+.r{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:20px;
+  cursor:pointer;background:var(--c2);border:1px solid var(--l);margin-bottom:8px;
+  box-shadow:0 8px 20px -14px #0004;transition:transform .15s,box-shadow .15s
+}
+.r:hover{transform:translateY(-1px);box-shadow:0 12px 24px -14px var(--p)}
+.r div{min-width:0;flex:1}
+.r small{display:block;color:var(--m);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.v{
+  width:46px;height:46px;flex:none;border-radius:50%;
+  background:linear-gradient(135deg,var(--p),var(--q)) center/cover;
+  color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;
+  box-shadow:0 0 0 2px var(--c2),0 0 0 4px color-mix(in srgb,var(--p) 55%,transparent);position:relative
+}
+.v.on::after{
+  content:"";position:absolute;right:0;bottom:0;width:12px;height:12px;
+  border-radius:50%;background:var(--ok);border:2px solid var(--c2)
+}
+.act{display:flex;gap:12px;overflow:auto;padding:4px 2px 12px;scrollbar-width:none}
+.act::-webkit-scrollbar{display:none}
+.act-i{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:58px;font-size:12px;cursor:pointer}
+.act-i span{max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.divd{
+  text-align:center;margin:12px 0 8px;font-size:11.5px;color:var(--m);
+  font-weight:600;letter-spacing:.3px
+}
+.divd span{background:var(--c2);padding:4px 12px;border-radius:99px;border:1px solid var(--l)}
+.g{
+  max-width:78%;width:fit-content;margin:3px 0;padding:9px 13px;
+  border-radius:20px 20px 20px 6px;background:var(--c2);border:1px solid var(--l);
+  white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 4px 14px -8px #0004;
+  animation:pop .22s cubic-bezier(.2,1.3,.4,1);cursor:pointer
+}
+.g.me{
+  margin-left:auto;border:0;border-radius:20px 20px 6px 20px;
+  background:linear-gradient(135deg,var(--p),var(--q));color:#fff;
+  box-shadow:0 8px 20px -10px var(--p)
+}
+.g img{max-width:100%;border-radius:14px;display:block;cursor:zoom-in}
+.g audio{max-width:210px;height:36px}
+.g a{color:inherit}
+.meta{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:10.5px;opacity:.7;margin-top:3px}
+.qt{display:block;border-left:3px solid currentColor;padding-left:8px;margin-bottom:4px;opacity:.78;font-size:12.5px}
+footer{
+  display:flex;gap:6px;padding:8px;margin:0 8px 8px;align-items:center;
+  border-radius:28px;background:var(--c2);border:1px solid var(--l);
+  box-shadow:0 10px 30px -12px #0005;padding-bottom:calc(8px + env(safe-area-inset-bottom))
+}
+footer input{margin:0;border:0;background:transparent;box-shadow:none!important;padding:10px}
+.bnav{
+  position:absolute;bottom:10px;left:12px;right:12px;display:flex;justify-content:space-around;
+  background:var(--c2);border:1px solid var(--l);border-radius:26px;padding:6px;
+  box-shadow:0 12px 32px -12px #0006;backdrop-filter:blur(16px);z-index:5
+}
+.bnav button{flex:1;background:transparent;font-size:12px;padding:8px 4px;border-radius:18px;color:var(--m);font-weight:600}
+.bnav button.on{background:linear-gradient(135deg,var(--p),var(--q));color:#fff}
+h1{
+  text-align:center;background:linear-gradient(135deg,var(--p),var(--q));
+  -webkit-background-clip:text;color:transparent;font-size:40px;letter-spacing:-1px;margin:14px 0 6px
+}
+.tabs{display:flex;gap:6px;background:var(--b);padding:5px;border-radius:26px;margin:12px 0}
+.tabs button{flex:1;padding:10px 4px;background:transparent}
+.tabs .p{background:linear-gradient(135deg,var(--p),var(--q))}
+.ov{
+  position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:15
+}
+.ov>div{
+  width:100%;max-width:640px;background:var(--c2);padding:16px;
+  border-radius:28px 28px 0 0;animation:up .28s cubic-bezier(.2,1.2,.3,1)
+}
+.em{display:flex;justify-content:space-between;margin-bottom:8px}
+.em button{font-size:24px;background:var(--b);border-radius:16px}
+#lb{
+  position:fixed;inset:0;background:#000e;display:grid;place-items:center;z-index:30;padding:16px;cursor:zoom-out
+}
+#lb img{max-width:100%;max-height:92dvh;border-radius:14px}
+#call{
+  position:fixed;inset:0;background:#05070ff2;color:#fff;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:25
+}
+#call video{max-width:100%;max-height:45dvh;border-radius:18px}
+#lock{
+  position:fixed;inset:0;z-index:40;background:var(--b);display:flex;
+  flex-direction:column;justify-content:center;padding:30px;text-align:center
+}
 #st{height:6px;border-radius:6px;transition:.3s;width:0}
-@keyframes in{from{opacity:0;transform:translateX(24px)}}@keyframes pop{from{opacity:0;transform:scale(.7) translateY(10px)}}@keyframes flow{50%{background-position:100% 100%}}@keyframes float{50%{transform:translateY(-8px)}}@keyframes up{from{transform:translateY(100%)}}
+@keyframes in{from{opacity:0;transform:translateX(18px)}}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(8px)}}
+@keyframes flow{50%{background-position:100% 100%}}
+@keyframes up{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></head><body><div id="a"></div>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="config.js"></script>
+</style>
+</head>
+<body>
+<div id="a"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
 <script>
-firebase.initializeApp(CFG,"chat");const app=firebase.app("chat"),au=app.auth(),db=app.firestore();
-const $=s=>document.querySelector(s),A=$("#a"),x=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-let me,I,busy=false,my={},subs=[],chats=[],call=null,view="list";
-const U=id=>db.collection("cu").doc(id),C=id=>db.collection("cc").doc(id),cid=o=>[I,o].sort().join("_"),stop=()=>{subs.forEach(f=>f());subs=[]};
+firebase.initializeApp(CFG,"chat");
+const app=firebase.app("chat"),au=app.auth(),db=app.firestore();
+const $=s=>document.querySelector(s),A=$("#a");
+const x=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(14)}catch{}};
+let me,I,busy=false,my={},subs=[],chats=[],call=null,view="list",priv=null;
+const U=id=>db.collection("cu").doc(id),C=id=>db.collection("cc").doc(id);
+const cid=o=>[I,o].sort().join("_"),stop=()=>{subs.forEach(f=>f());subs=[]};
 const err=e=>alert(/password|credential|user-not/.test(e.code)?"Username বা password ঠিক নেই":/email-already/.test(e.code)?"এই username নেওয়া হয়ে গেছে":/permission/.test(e.code)?"অনুমতি নেই":e.message);
-const av=u=>`<span class="v" ${/^data:image\//.test(u.ph)?`style="background-image:url(${x(u.ph)})"`:""}>${u.ph?"":x((u.n||"?")[0].toUpperCase())}</span>`;
-const theme=()=>{document.documentElement.classList.toggle("dark",localStorage.cd==="1");const t=(localStorage.ct||"#6366f1,#ec4899").split(",");document.documentElement.style.setProperty("--p",t[0]);document.documentElement.style.setProperty("--q",t[1])};theme();
+const av=(u,on=false)=>`<span class="v ${on?"on":""}" ${/^data:image\//.test(u.ph)?`style="background-image:url(${x(u.ph)})"`:""}>${u.ph?"":x((u.n||"?")[0].toUpperCase())}</span>`;
+const theme=()=>{
+  document.documentElement.classList.toggle("dark",localStorage.cd==="1");
+  const t=(localStorage.ct||"#6366f1,#ec4899").split(",");
+  document.documentElement.style.setProperty("--p",t[0]);
+  document.documentElement.style.setProperty("--q",t[1]);
+};theme();
+const wall=()=>{
+  document.body.style.zoom=localStorage.zm||1;
+  $("#wp")?.remove();
+  if(localStorage.wp)document.head.insertAdjacentHTML("beforeend",`<style id="wp">#ms{background:${localStorage.wp}}</style>`);
+};wall();
 const dev=localStorage.dev||(localStorage.dev=Math.random().toString(36).slice(2,12));
-function login(){stop();A.innerHTML=`<div class="s"><h1>MK Chat</h1><input id="u" placeholder="Username (a-z, 0-9)" autocapitalize="none" autocomplete="username"><input id="w" type="password" placeholder="Password (কমপক্ষে ৮ অক্ষর)" autocomplete="current-password"><input id="n" placeholder="আপনার নাম (নতুন account-এ)" maxlength="30"><input id="w2" type="password" placeholder="নতুন password (বদলালে)"><button class="p w" id="in">Log in</button><button class="w" id="up">নতুন account-এর অনুরোধ</button><button class="w" id="ch">আগের password জানি, বদলাব</button><button class="w" id="fg">Password ভুলে গেছি</button></div>`;
- const val=i=>$(i).value.trim().toLowerCase(),mail=async u=>(await db.collection("names").doc(u).get()).data()?.e||u+"@chat.invalid";
- const run=async f=>{const u=val("#u");if(!/^[a-z0-9._]{3,20}$/.test(u))return alert("Username ৩-২০ অক্ষর: a-z, 0-9, ডট");busy=true;try{await f(u)}catch(e){busy=false;if(au.currentUser)await au.signOut();err(e)}};
- const make=async(u,w,reset)=>{const N=db.collection("names").doc(u);if(!reset&&(await N.get()).exists)throw{message:"এই username নেওয়া হয়ে গেছে"};if(w.length<8)throw{message:"Password কমপক্ষে ৮ অক্ষর"};const e=reset?u+".r"+Date.now()+"@chat.invalid":u+"@chat.invalid",r=await au.createUserWithEmailAndPassword(e,w);await db.collection("acc").doc(r.user.uid).set({u,n:$("#n").value.trim()||u,pid:r.user.uid,ok:false,reset,e,at:Date.now()});if(!reset)await N.set({e,o:e});location.reload()};
- $("#in").onclick=()=>run(async u=>{await au.signInWithEmailAndPassword(await mail(u),$("#w").value);location.reload()});
- $("#up").onclick=()=>run(u=>make(u,$("#w").value,false));
- $("#ch").onclick=()=>run(async u=>{const n=$("#w2").value;if(n.length<8)throw{message:"নতুন password-এর ঘরে কমপক্ষে ৮ অক্ষর দিন"};const r=await au.signInWithEmailAndPassword(await mail(u),$("#w").value);await r.user.updatePassword(n);alert("Password বদলেছে");location.reload()});
- $("#fg").onclick=()=>run(u=>make(u,$("#w2").value,true))}
-function wait(){stop();A.innerHTML=`<div class="s"><h1>অপেক্ষা করুন</h1><p>Admin অনুমতি দিলে chat খুলবে।</p><button class="w" id="o">Log out</button></div>`;$("#o").onclick=()=>au.signOut().then(()=>location.reload())}
-async function admin(){stop();view="adm";const l=(await db.collection("acc").get()).docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.id!==me.uid);
- A.innerHTML=`<header><button id="bk">‹</button><b>অনুমতি</b></header><div class="s">${l.map(a=>`<div class="r"><div><b>${x(a.n)}</b><small>@${x(a.u)} • ${a.reset?"Password ভুলেছে":a.ok?"চালু":"অনুমতি বাকি / বন্ধ"}</small></div><button data-y="${x(a.id)}">${a.ok?"বন্ধ করুন":"অনুমতি দিন"}</button><button data-z="${x(a.id)}">✕</button></div>`).join("")||"<p>কোনো অনুরোধ নেই।</p>"}</div>`;
- $("#bk").onclick=list;const R=i=>db.collection("acc").doc(i);
- document.querySelectorAll("[data-y]").forEach(b=>b.onclick=async()=>{const a=l.find(v=>v.id===b.dataset.y);try{
-  if(a.reset){const c=l.filter(v=>v.u===a.u&&!v.reset),old=c.find(v=>v.ok)||c.find(v=>v.pid!==v.id)||c[0];if(!old)return alert("এই username-এর আগের account নেই");if(!confirm("@"+a.u+" নিজেই চেয়েছে, ফোনে নিশ্চিত হয়েছেন?"))return;const w=db.batch();w.update(R(a.id),{pid:old.pid,ok:true,reset:false});w.delete(R(old.id));w.set(db.collection("names").doc(a.u),{e:a.e,o:a.e});await w.commit()}
-  else await R(a.id).update({ok:!a.ok});admin()}catch(e){err(e)}});
- document.querySelectorAll("[data-z]").forEach(b=>b.onclick=async()=>{if(confirm("অনুরোধ / access মুছবেন?")){await R(b.dataset.z).delete();admin()}})}
-au.onAuthStateChanged(async u=>{if(busy)return;me=u;if(!u)return login();const R=db.collection("acc").doc(u.uid),n=u.email.split("@")[0],boss=n==="mk_ahmed20";
- let d=await R.get();if(!d.exists){await R.set({u:n,n,pid:u.uid,ok:false,reset:false,e:u.email,at:Date.now()});d=await R.get()}
- if(boss&&!d.data().ok){await R.update({ok:true});d=await R.get()}
- const a=d.data();if(!a.reset){const N=db.collection("names").doc(a.u);if(!(await N.get()).exists)await N.set({e:u.email,o:u.email}).catch(()=>{})}R.onSnapshot(s=>{if(!s.metadata.fromCache&&!!s.data()?.ok!==a.ok)location.reload()});if(!a.ok)return wait();I=a.pid;
- let p=await U(I).get();if(!p.exists){await U(I).set({u:a.u,n:a.n,ph:"",seen:Date.now()});p=await U(I).get()}my=p.data();
- const dv=U(I).collection("dev").doc(dev);await dv.set({n:navigator.userAgent.replace(/.*?\(([^)]*)\).*/,"$1").slice(0,60),at:Date.now()});
- dv.onSnapshot(s=>{if(!s.exists&&!s.metadata.fromCache)au.signOut().then(()=>location.reload())});
- const beat=()=>document.hidden||U(I).update({seen:localStorage.hs==="1"?0:Date.now()}).catch(()=>{});beat();setInterval(beat,6e4);
- db.collection("cc").where("m","array-contains",I).onSnapshot(s=>{chats=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));chats.forEach(ring);if(view==="list")rows()},err);await pinGate().catch(err);list()});
-function list(){stop();view="list";A.innerHTML=`<header><span id="me">${av(my)}</span><b>Chats</b>${me.email==="mk_ahmed20@chat.invalid"?'<button id="ad">🛡️</button>':""}<button id="set">⚙️</button></header><div class="s"><input id="f" placeholder="পুরো username লিখে Enter চাপুন" autocapitalize="none"><div id="l"></div></div>`;
- $("#set").onclick=settings;$("#me").onclick=()=>profile(I);if($("#ad"))$("#ad").onclick=admin;$("#f").onchange=async e=>{const s=await db.collection("cu").where("u","==",e.target.value.trim().toLowerCase()).limit(1).get();const d=s.docs[0];if(!d||d.id===I)return alert("পাওয়া যায়নি");open(d.id)};rows()}
-async function rows(){const l=await Promise.all(chats.map(async c=>{const o=c.m.find(i=>i!==I);return{o,c,u:(await U(o).get()).data()||{}}}));if(view!=="list")return;
- $("#l").innerHTML=l.map(({o,c,u})=>`<div class="r" data-o="${x(o)}">${av(u)}<div><b>${x(u.n)}</b><small>${x(c.last)}</small></div>${(c.at||0)>(c.read?.[I]||0)?"🔵":""}</div>`).join("")||"<p>username খুঁজে প্রথম মেসেজ পাঠান।</p>";
- document.querySelectorAll("[data-o]").forEach(e=>e.onclick=()=>open(e.dataset.o))}
-async function open(o){stop();view=o;const id=cid(o),c=C(id);
- A.innerHTML=`<header><button id="bk">‹</button><b id="h"></b><button id="se">🔍</button><button id="au">📞</button><button id="vd">🎥</button><button id="bl">🚫</button></header><div class="s" id="ms"></div><footer><button id="fb">📎</button><input type="file" id="fi" hidden><button id="mic">🎤</button><input id="t" placeholder="Message" maxlength="2000"><button class="p" id="go">➤</button></footer>`;
- let other={},info={},msgs=[];
- const head=()=>{$("#h").innerHTML=`${x(other.n)}<br><small>${info.typ?.[o]>Date.now()-4000?"লিখছে…":Date.now()-other.seen<13e4?"🟢 online":"@"+x(other.u)}</small>`};
- const draw=()=>{const box=$("#ms");box.innerHTML=msgs.map(m=>{const d=/^data:/.test(m.d)?x(m.d):"";return`<div class="g ${m.f===I?"me":""}" data-m="${m.id}">${m.q?`<small class="qt">${x(m.q)}</small>`:""}${m.k==="img"?`<img src="${d}">`:m.k==="voice"?`<audio controls src="${d}"></audio>`:m.k==="file"?`<a href="${d}" download="${x(m.t)}">📄 ${x(m.t)}</a>`:x(m.t)}${m.ed?" <small>(বদলানো)</small>":""}${m.r?" "+Object.values(m.r).map(x).join(""):""}</div>`}).join("")+(msgs.at(-1)?.f===I&&info.read?.[o]>=msgs.at(-1).at?`<small style="display:block;text-align:right">দেখেছে ✓</small>`:"");box.scrollTop=1e9;
-  box.querySelectorAll("[data-m]").forEach(e=>e.onclick=ev=>{if(ev.target.closest("a,audio"))return;const m=msgs.find(z=>z.id===e.dataset.m);sheet(m,c.collection("msg").doc(m.id),t=>{rep=t;$("#t").placeholder="উত্তর: "+t;$("#t").focus()})})};
- let rep="";
- const send=async(k,t,d="")=>{try{const at=Date.now(),body=await enc(o,{f:I,k,t,d,at,...(rep?{q:rep}:{})});await c.set({m:id.split("_"),at,last:body.e?"🔒 Message":k==="text"?t.slice(0,60):"📎 "+k,read:{[I]:at}},{merge:true});await c.collection("msg").add(body);rep="";$("#t").placeholder="Message"}catch(e){err(e)}};
- const url=f=>new Promise(r=>{const q=new FileReader;q.onload=()=>r(q.result);q.readAsDataURL(f)});
- $("#h").onclick=()=>profile(o);$("#se").onclick=()=>{const k=(prompt("কী খুঁজবেন?")||"").toLowerCase();document.querySelectorAll(".g").forEach(e=>e.style.display=e.textContent.toLowerCase().includes(k)?"":"none")};$("#bk").onclick=list;$("#go").onclick=()=>{const t=$("#t").value.trim();if(t){$("#t").value="";send("text",t)}};$("#t").onkeydown=e=>{if(e.key==="Enter")$("#go").click()};
- let last=0;$("#t").oninput=()=>{if(Date.now()-last>3000){last=Date.now();c.update({["typ."+I]:last}).catch(()=>{})}};
- $("#fb").onclick=()=>$("#fi").click();$("#fi").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.type.startsWith("image/")){const i=await createImageBitmap(f),s=Math.min(1,1100/Math.max(i.width,i.height)),v=document.createElement("canvas");v.width=i.width*s;v.height=i.height*s;v.getContext("2d").drawImage(i,0,0,v.width,v.height);return send("img","",v.toDataURL("image/jpeg",.7))}if(f.size>5e5)return alert("ফাইল/ভিডিও সর্বোচ্চ 500 KB");send("file",f.name.slice(0,100),await url(f))};
- let rec;$("#mic").onclick=async()=>{if(rec){rec.stop();return}const s=await navigator.mediaDevices.getUserMedia({audio:true}),p=[];rec=new MediaRecorder(s,{audioBitsPerSecond:24000});rec.ondataavailable=e=>p.push(e.data);rec.onstop=async()=>{s.getTracks().forEach(t=>t.stop());rec=null;$("#mic").textContent="🎤";const d=await url(new Blob(p,{type:"audio/webm"}));d.length<68e4?send("voice","",d):alert("Voice অনেক বড়")};rec.start();$("#mic").textContent="⏹️"};
- $("#au").onclick=()=>dial(id,false);$("#vd").onclick=()=>dial(id,true);
- $("#bl").onclick=async()=>{const b=U(I).collection("block").doc(o),on=(await b.get()).exists;if(confirm(on?"Unblock করবেন?":"Block করবেন?"))on?b.delete():b.set({at:Date.now()})};
- subs.push(U(o).onSnapshot(s=>{other=s.data()||{};head()}),c.onSnapshot(s=>{info=s.data()||{};head();draw()},err),
- c.collection("msg").orderBy("at").limitToLast(60).onSnapshot(s=>{Promise.all(s.docs.map(d=>dec({id:d.id,...d.data()}))).then(v=>{if(view!==o)return;msgs=v;draw();if(msgs.length&&!document.hidden)c.update({["read."+I]:Date.now()}).catch(()=>{})})},err))}
-async function link(id,video){const s=await navigator.mediaDevices.getUserMedia({audio:true,video}),pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]}),el=document.createElement("div");el.id="call";el.innerHTML=`<b>কল চলছে</b><video id="rv" autoplay playsinline></video><video id="lv" autoplay playsinline muted style="max-height:20dvh"></video><button class="p" id="end">কল কাটুন</button>`;document.body.append(el);$("#lv").srcObject=s;s.getTracks().forEach(t=>pc.addTrack(t,s));pc.ontrack=e=>$("#rv").srcObject=e.streams[0];
- const ice=C(id).collection("ice"),q=[];pc.onicecandidate=e=>e.candidate&&ice.add({f:I,k:call.k,c:e.candidate.toJSON()});call={id,pc,s,el,q,off:[]};$("#end").onclick=()=>{C(id).update({call:null});hang()};return pc}
-const listen=()=>{const{id,pc,k,q}=call;call.off.push(C(id).collection("ice").where("k","==",k).onSnapshot(s=>s.docChanges().forEach(d=>{const v=d.doc.data();if(d.type==="added"&&v.f!==I)pc.addIceCandidate(v.c).catch(()=>{})})),C(id).onSnapshot(async s=>{const v=s.data()?.call;if(!v||v.k!==k)return hang();if(v.ans&&v.from===I&&!pc.currentRemoteDescription)await pc.setRemoteDescription({type:"answer",sdp:v.ans})}))};
+const hash=async p=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p)))].join(",");
+const dayLabel=ts=>{
+  const d=new Date(ts||0),t=new Date(),y=new Date(Date.now()-864e5);
+  if(d.toDateString()===t.toDateString())return"আজকে";
+  if(d.toDateString()===y.toDateString())return"গতকাল";
+  return d.toLocaleDateString("bn-BD",{day:"numeric",month:"short"});
+};
+const hiddenSet=()=>new Set((localStorage["hid_"+I]||"").split(",").filter(Boolean));
+const starList=()=>{try{return JSON.parse(localStorage["star_"+I]||"[]")}catch{return[]}};
+const pinSet=()=>new Set((localStorage["pin_"+I]||"").split(",").filter(Boolean));
+const muteSet=()=>new Set((localStorage["mute_"+I]||"").split(",").filter(Boolean));
+const bnavHtml=tab=>`<nav class="bnav">
+  <button class="${tab==="list"?"on":""}" id="bnL">💬 চ্যাট</button>
+  <button class="${tab==="star"?"on":""}" id="bnS">⭐ স্টার্ড</button>
+  ${me?.email==="mk_ahmed20@chat.invalid"?`<button class="${tab==="adm"?"on":""}" id="bnA">🛡️ অ্যাডমিন</button>`:""}
+  <button class="${tab==="set"?"on":""}" id="bnC">⚙️ সেটিংস</button>
+</nav>`;
+const bindNav=()=>{
+  if($("#bnL"))$("#bnL").onclick=()=>{buzz();list()};
+  if($("#bnS"))$("#bnS").onclick=()=>{buzz();starredView()};
+  if($("#bnA"))$("#bnA").onclick=()=>{buzz();admin()};
+  if($("#bnC"))$("#bnC").onclick=()=>{buzz();settings()};
+};
+
+function login(){
+  stop();
+  A.innerHTML=`<div class="s"><h1>MK Chat</h1><div class="tabs"><button data-b="0">Login</button><button data-b="1">নতুন account</button><button data-b="2">Password</button></div>
+  <input id="u" placeholder="Username (a-z, 0-9)" autocapitalize="none" autocomplete="username">
+  <input id="w" type="password" placeholder="Password (কমপক্ষে ৮ অক্ষর)" autocomplete="current-password">
+  <div id="st"></div><input id="wc" type="password" placeholder="Password আবার লিখুন">
+  <button class="w" id="eye">👁️ Password দেখুন</button>
+  <input id="n" placeholder="আপনার নাম (নতুন account-এ)" maxlength="30">
+  <input id="w2" type="password" placeholder="নতুন password (বদলালে)">
+  <button class="p w" id="in">Log in</button><button class="p w" id="up">নতুন account-এর অনুরোধ</button>
+  <button class="w" id="ch">আগের password জানি, বদলাব</button><button class="w" id="fg">Password ভুলে গেছি</button></div>`;
+  const val=i=>$(i).value.trim().toLowerCase(),mail=async u=>(await db.collection("names").doc(u).get()).data()?.e||u+"@chat.invalid";
+  const tab=t=>{
+    document.querySelectorAll("[data-b]").forEach(b=>b.className=+b.dataset.b===t?"p":"");
+    const on={u:1,w:1,eye:1,n:t===1,wc:t===1,st:t===1,w2:t===2,in:t===0,up:t===1,ch:t===2,fg:t===2};
+    for(const k in on)$("#"+k).style.display=on[k]?"":"none";
+    $("#w").placeholder=t===2?"বর্তমান password (জানা থাকলে)":"Password";
+  };
+  document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>tab(+b.dataset.b));tab(0);
+  $("#eye").onclick=()=>["w","w2","wc"].forEach(k=>$("#"+k).type=$("#"+k).type==="password"?"text":"password");
+  $("#w").oninput=()=>{
+    const v=$("#w").value,n=[v.length>=8,v.length>=12,/\d/.test(v),/[^a-z0-9]/i.test(v)].filter(Boolean).length;
+    $("#st").style.width=n*25+"%";$("#st").style.background=["#e11d48","#e11d48","#f59e0b","#84cc16","#10b981"][n];
+  };
+  const run=async f=>{
+    const u=val("#u");if(!/^[a-z0-9._]{3,20}$/.test(u))return alert("Username ৩-২০ অক্ষর: a-z, 0-9, ডট");
+    busy=true;try{await f(u)}catch(e){busy=false;if(au.currentUser)await au.signOut();err(e)}
+  };
+  const make=async(u,w,reset)=>{
+    const N=db.collection("names").doc(u);if(!reset&&(await N.get()).exists)throw{message:"এই username নেওয়া হয়ে গেছে"};
+    if(w.length<8)throw{message:"Password কমপক্ষে ৮ অক্ষর"};
+    const e=reset?u+".r"+Date.now()+"@chat.invalid":u+"@chat.invalid",r=await au.createUserWithEmailAndPassword(e,w);
+    await db.collection("acc").doc(r.user.uid).set({u,n:$("#n").value.trim()||u,pid:r.user.uid,ok:false,reset,e,at:Date.now()});
+    if(!reset)await N.set({e,o:e});location.reload();
+  };
+  $("#in").onclick=()=>run(async u=>{await au.signInWithEmailAndPassword(await mail(u),$("#w").value);location.reload()});
+  $("#up").onclick=()=>run(u=>$("#w").value===$("#wc").value?make(u,$("#w").value,false):Promise.reject({message:"দুটো password মেলেনি"}));
+  $("#ch").onclick=()=>run(async u=>{
+    const n=$("#w2").value;if(n.length<8)throw{message:"নতুন password-এর ঘরে কমপক্ষে ৮ অক্ষর দিন"};
+    const r=await au.signInWithEmailAndPassword(await mail(u),$("#w").value);await r.user.updatePassword(n);
+    alert("Password বদলেছে");location.reload();
+  });
+  $("#fg").onclick=()=>run(u=>make(u,$("#w2").value,true));
+}
+
+function wait(){
+  stop();
+  A.innerHTML=`<div class="s"><h1>অপেক্ষা করুন</h1><p style="text-align:center">Admin অনুমতি দিলে chat খুলবে।</p><button class="w" id="o">Log out</button></div>`;
+  $("#o").onclick=()=>au.signOut().then(()=>location.reload());
+}
+
+async function cleanupOld(){
+  if(!confirm("৫ দিনের চেয়ে পুরনো সব মেসেজ স্থায়ীভাবে মুছে যাবে। চালিয়ে যাবেন?"))return;
+  const cutoff=Date.now()-5*24*60*60*1000;let n=0;
+  try{
+    const cs=await db.collection("cc").get();
+    for(const d of cs.docs){
+      const old=await d.ref.collection("msg").where("at","<",cutoff).get();
+      if(old.empty)continue;
+      const b=db.batch();old.docs.forEach(m=>{b.delete(m.ref);n++});await b.commit();
+    }
+    alert(n+"টা পুরনো মেসেজ মুছে ফেলা হয়েছে");
+  }catch(e){err(e)}
+}
+
+async function admin(){
+  stop();view="adm";
+  const l=(await db.collection("acc").get()).docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.id!==me.uid);
+  A.innerHTML=`<header><button id="bk">‹</button><b>অনুমতি ও অ্যাডমিন</b><button id="cln" title="পুরনো মেসেজ মুছুন">🧹</button></header>
+  <div class="s">${l.map(a=>`<div class="r"><div><b>${x(a.n)}</b><small>@${x(a.u)} • ${a.reset?"Password ভুলেছে":a.ok?"চালু":"অনুমতি বাকি / বন্ধ"}</small></div>
+  <button data-gh="${x(a.id)}" data-gn="${x(a.n)}" data-gu="${x(a.u)}" title="Ghost Mode">👁️</button>
+  <button data-y="${x(a.id)}">${a.ok?"বন্ধ":"চালু"}</button><button data-z="${x(a.id)}">✕</button></div>`).join("")||"<p>কোনো অনুরোধ নেই।</p>"}</div>${bnavHtml("adm")}`;
+  $("#bk").onclick=list;$("#cln").onclick=cleanupOld;bindNav();
+  const R=i=>db.collection("acc").doc(i);
+  document.querySelectorAll("[data-gh]").forEach(b=>b.onclick=()=>ghostUser(b.dataset.gh,b.dataset.gn,b.dataset.gu));
+  document.querySelectorAll("[data-y]").forEach(b=>b.onclick=async()=>{
+    const a=l.find(v=>v.id===b.dataset.y);
+    try{
+      if(a.reset){
+        const c=l.filter(v=>v.u===a.u&&!v.reset),old=c.find(v=>v.ok)||c.find(v=>v.pid!==v.id)||c[0];
+        if(!old)return alert("এই username-এর আগের account নেই");
+        if(!confirm("@"+a.u+" নিজেই চেয়েছে, নিশ্চিত হয়েছেন?"))return;
+        const w=db.batch();w.update(R(a.id),{pid:old.pid,ok:true,reset:false});w.delete(R(old.id));
+        w.set(db.collection("names").doc(a.u),{e:a.e,o:a.e});await w.commit();
+      }else await R(a.id).update({ok:!a.ok});
+      admin();
+    }catch(e){err(e)}
+  });
+  document.querySelectorAll("[data-z]").forEach(b=>b.onclick=async()=>{if(confirm("অনুরোধ / access মুছবেন?")){await R(b.dataset.z).delete();admin()}});
+}
+
+async function ghostUser(uid,name,uname){
+  stop();view="ghost";
+  A.innerHTML=`<header><button id="bk">‹</button><b>👻 ${x(name)} (@${x(uname)})</b></header><div class="s" id="gl"><p>লোড হচ্ছে...</p></div>`;
+  $("#bk").onclick=admin;
+  try{
+    const cs=await db.collection("cc").where("m","array-contains",uid).get();
+    const list=cs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));
+    const items=await Promise.all(list.map(async c=>{
+      const o=c.m.find(i=>i!==uid);return{c,u:(await U(o).get()).data()||{n:o}};
+    }));
+    $("#gl").innerHTML=items.map(({c,u})=>`<div class="r" data-gc="${x(c.id)}" data-gn="${x(u.n||u.u||"User")}">${av(u)}<div><b>${x(u.n||u.u||"User")}</b><small>${x(c.last||"")}</small></div><span>›</span></div>`).join("")||"<p>এই ইউজারের কোনো চ্যাট নেই।</p>";
+    document.querySelectorAll("[data-gc]").forEach(el=>el.onclick=()=>ghostChat(el.dataset.gc,uid,name,uname,el.dataset.gn));
+  }catch(e){err(e)}
+}
+
+async function ghostChat(chatId,uid,name,uname,otherName){
+  stop();view="ghostChat";
+  A.innerHTML=`<header><button id="bk">‹</button><b>👻 ${x(name)} ↔ ${x(otherName)}</b></header><div class="s" id="gm"><p>মেসেজ লোড হচ্ছে...</p></div>`;
+  $("#bk").onclick=()=>ghostUser(uid,name,uname);
+  try{
+    const s=await C(chatId).collection("msg").orderBy("at").limitToLast(100).get();
+    const msgs=s.docs.map(d=>({id:d.id,...d.data()}));
+    const box=$("#gm");
+    box.innerHTML=msgs.map(m=>{
+      const body=m.e?"🔒 (E2EE Encrypted)":m.k==="img"?`<img src="${x(m.d)}">`:m.k==="voice"?`<audio controls src="${x(m.d)}"></audio>`:m.k==="file"?`📄 ${x(m.t)}`:x(m.t);
+      return`<div class="g ${m.f===uid?"me":""}">${body}<div class="meta">${new Date(m.at||0).toLocaleString("bn-BD")}</div></div>`;
+    }).join("")||"<p>কোনো মেসেজ নেই।</p>";
+    box.scrollTop=1e9;
+  }catch(e){err(e)}
+}
+
+au.onAuthStateChanged(async u=>{
+  if(busy)return;me=u;if(!u)return login();
+  const R=db.collection("acc").doc(u.uid),n=u.email.split("@")[0],boss=n==="mk_ahmed20";
+  let d=await R.get();if(!d.exists){await R.set({u:n,n,pid:u.uid,ok:false,reset:false,e:u.email,at:Date.now()});d=await R.get()}
+  if(boss&&!d.data().ok){await R.update({ok:true});d=await R.get()}
+  const a=d.data();
+  if(!a.reset){const N=db.collection("names").doc(a.u);if(!(await N.get()).exists)await N.set({e:u.email,o:u.email}).catch(()=>{})}
+  R.onSnapshot(s=>{if(!s.metadata.fromCache&&!!s.data()?.ok!==a.ok)location.reload()});
+  if(!a.ok)return wait();I=a.pid;
+  let p=await U(I).get();if(!p.exists){await U(I).set({u:a.u,n:a.n,ph:"",seen:Date.now()});p=await U(I).get()}my=p.data();
+  const dv=U(I).collection("dev").doc(dev);
+  await dv.set({n:navigator.userAgent.replace(/.*?\(([^)]*)\).*/,"$1").slice(0,60),at:Date.now()});
+  dv.onSnapshot(s=>{if(!s.exists&&!s.metadata.fromCache)au.signOut().then(()=>location.reload())});
+  const beat=()=>document.hidden||U(I).update({seen:localStorage.hs==="1"?0:Date.now()}).catch(()=>{});
+  beat();setInterval(beat,6e4);
+  db.collection("cc").where("m","array-contains",I).onSnapshot(s=>{
+    chats=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));
+    chats.forEach(ring);if(view==="list")rows();
+  },err);
+  await pinGate().catch(err);list();
+});
+
+function list(){
+  stop();view="list";
+  A.innerHTML=`<header><span id="me">${av(my,true)}</span><b>MK Chat</b></header>
+  <div class="s"><div class="act" id="act"></div>
+  <input id="f" placeholder="নতুন চ্যাট: পুরো username লিখে Enter চাপুন" autocapitalize="none">
+  <input id="sr" placeholder="চ্যাট লিস্টে নাম/username খুঁজুন">
+  <div id="l"></div></div>${bnavHtml("list")}`;
+  $("#me").onclick=()=>profile(I);bindNav();
+  $("#f").onchange=async e=>{
+    const s=await db.collection("cu").where("u","==",e.target.value.trim().toLowerCase()).limit(1).get();
+    const d=s.docs[0];if(!d||d.id===I)return alert("পাওয়া যায়নি");open(d.id);
+  };
+  $("#sr").oninput=()=>{
+    const k=$("#sr").value.trim().toLowerCase();
+    document.querySelectorAll("#l [data-o]").forEach(r=>r.style.display=r.textContent.toLowerCase().includes(k)?"":"none");
+  };
+  rows();
+}
+
+async function rows(){
+  const ps=pinSet(),ms=muteSet();
+  const l=await Promise.all(chats.map(async c=>{
+    const o=c.m.find(i=>i!==I);return{o,c,u:(await U(o).get()).data()||{}};
+  }));
+  if(view!=="list")return;
+  l.sort((a,b)=>(ps.has(b.o)?1:0)-(ps.has(a.o)?1:0));
+  const online=l.filter(({u})=>Date.now()-(u.seen||0)<13e4);
+  $("#act").innerHTML=online.map(({o,u})=>`<div class="act-i" data-ao="${x(o)}">${av(u,true)}<span>${x(u.n||u.u)}</span></div>`).join("");
+  document.querySelectorAll("[data-ao]").forEach(e=>e.onclick=()=>open(e.dataset.ao));
+  $("#l").innerHTML=l.map(({o,c,u})=>{
+    const unread=(c.at||0)>(c.read?.[I]||0),isOn=Date.now()-(u.seen||0)<13e4;
+    return`<div class="r" data-o="${x(o)}">${av(u,isOn)}<div><b>${x(u.n||u.u)}</b><small>${x(c.last||"")}</small></div>
+    ${unread?`<span style="color:var(--p);font-weight:700">●</span>`:""}
+    <button data-pin="${x(o)}" title="Pin" style="opacity:${ps.has(o)?1:.35};padding:6px">📌</button>
+    <button data-mute="${x(o)}" title="Mute" style="opacity:${ms.has(o)?1:.35};padding:6px">🔕</button></div>`;
+  }).join("")||"<p style='text-align:center;color:var(--m)'>username খুঁজে প্রথম মেসেজ পাঠান।</p>";
+  document.querySelectorAll("[data-o]").forEach(e=>e.onclick=()=>open(e.dataset.o));
+  document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();buzz();const s=pinSet();s.has(b.dataset.pin)?s.delete(b.dataset.pin):s.add(b.dataset.pin);localStorage["pin_"+I]=[...s].join(",");rows()});
+  document.querySelectorAll("[data-mute]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();buzz();const s=muteSet();s.has(b.dataset.mute)?s.delete(b.dataset.mute):s.add(b.dataset.mute);localStorage["mute_"+I]=[...s].join(",");rows()});
+}
+
+function starredView(){
+  stop();view="star";const st=starList();
+  A.innerHTML=`<header><button id="bk">‹</button><b>⭐ স্টার্ড মেসেজ</b></header>
+  <div class="s">${st.map((m,i)=>`<div class="r"><div><b>${x(m.t||"📎 মিডিয়া")}</b><small>${new Date(m.at||0).toLocaleString("bn-BD")}</small></div><button data-rs="${i}">✕</button></div>`).join("")||"<p style='text-align:center;color:var(--m)'>কোনো স্টার্ড মেসেজ নেই।</p>"}</div>${bnavHtml("star")}`;
+  $("#bk").onclick=list;bindNav();
+  document.querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>{const a=starList();a.splice(+b.dataset.rs,1);localStorage["star_"+I]=JSON.stringify(a);starredView()});
+}
+
+async function open(o){
+  stop();view=o;const id=cid(o),c=C(id),draftKey="dr_"+I+"_"+o;
+  A.innerHTML=`<header><button id="bk">‹</button><b id="h"></b><button id="se">🔍</button><button id="au">📞</button><button id="vd">🎥</button><button id="bl">🚫</button></header>
+  <div class="s" id="ms" style="padding-bottom:14px"></div>
+  <footer><button id="fb">📎</button><input type="file" id="fi" hidden><button id="mic">🎤</button>
+  <input id="t" placeholder="Message" maxlength="2000" value="${x(localStorage[draftKey]||"")}">
+  <button class="p" id="go">➤</button></footer>`;
+  let other={},info={},msgs=[],rep="";
+  const head=()=>{$("#h").innerHTML=`${x(other.n||"")}<br><small>${info.typ?.[o]>Date.now()-4000?"লিখছে…":Date.now()-(other.seen||0)<13e4?"🟢 online":"@"+x(other.u||"")}</small>`};
+  const draw=()=>{
+    const box=$("#ms"),hid=hiddenSet();let lastDay="";
+    const vis=msgs.filter(m=>!hid.has(m.id));
+    box.innerHTML=vis.map((m,idx)=>{
+      const dy=dayLabel(m.at),dv=dy!==lastDay?`<div class="divd"><span>${dy}</span></div>`:"";lastDay=dy;
+      const d=/^data:/.test(m.d)?x(m.d):"";
+      const tm=new Date(m.at||0).toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"});
+      const isLast=idx===vis.length-1&&m.f===I,seen=info.read?.[o]>=m.at;
+      return`${dv}<div class="g ${m.f===I?"me":""}" data-m="${m.id}">
+        ${m.q?`<small class="qt">${x(m.q)}</small>`:""}
+        ${m.k==="img"?`<img src="${d}" data-zoom="${d}">`:m.k==="voice"?`<audio controls src="${d}"></audio> <small data-spd="1" style="cursor:pointer;opacity:.8">1x</small>`:m.k==="file"?`<a href="${d}" download="${x(m.t)}">📄 ${x(m.t)}</a>`:x(m.t)}
+        ${m.ed?" <small>(বদলানো)</small>":""}${m.r?" "+Object.values(m.r).map(x).join(""):""}
+        <div class="meta">${tm}${isLast?(seen?" ✓✓":" ✓"):""}</div></div>`;
+    }).join("");
+    box.scrollTop=1e9;
+    box.querySelectorAll("[data-zoom]").forEach(img=>img.onclick=ev=>{ev.stopPropagation();const lb=document.createElement("div");lb.id="lb";lb.innerHTML=`<img src="${img.dataset.zoom}">`;lb.onclick=()=>lb.remove();document.body.append(lb)});
+    box.querySelectorAll("[data-spd]").forEach(sp=>sp.onclick=ev=>{ev.stopPropagation();const au=sp.previousElementSibling;const next=au.playbackRate===1?1.5:au.playbackRate===1.5?2:1;au.playbackRate=next;sp.textContent=next+"x"});
+    box.querySelectorAll("[data-m]").forEach(e=>e.onclick=ev=>{
+      if(ev.target.closest("a,audio,img,[data-spd]"))return;
+      const m=msgs.find(z=>z.id===e.dataset.m);
+      sheet(m,c.collection("msg").doc(m.id),t=>{rep=t;$("#t").placeholder="উত্তর: "+t;$("#t").focus()});
+    });
+  };
+  const send=async(k,t,d="")=>{
+    try{
+      buzz();const at=Date.now(),body=await enc(o,{f:I,k,t,d,at,...(rep?{q:rep}:{})});
+      await c.set({m:id.split("_"),at,last:body.e?"🔒 Message":k==="text"?t.slice(0,60):"📎 "+k,read:{[I]:at}},{merge:true});
+      await c.collection("msg").add(body);rep="";$("#t").placeholder="Message";localStorage.removeItem(draftKey);
+    }catch(e){err(e)}
+  };
+  const url=f=>new Promise(r=>{const q=new FileReader;q.onload=()=>r(q.result);q.readAsDataURL(f)});
+  $("#h").onclick=()=>profile(o);
+  $("#se").onclick=()=>{const k=(prompt("কী খুঁজবেন?")||"").toLowerCase();document.querySelectorAll(".g").forEach(e=>e.style.display=e.textContent.toLowerCase().includes(k)?"":"none")};
+  $("#bk").onclick=list;
+  $("#go").onclick=()=>{const t=$("#t").value.trim();if(t){$("#t").value="";send("text",t)}};
+  $("#t").onkeydown=e=>{if(e.key==="Enter")$("#go").click()};
+  let last=0;$("#t").oninput=()=>{localStorage[draftKey]=$("#t").value;if(Date.now()-last>3000){last=Date.now();c.update({["typ."+I]:last}).catch(()=>{})}};
+  $("#fb").onclick=()=>$("#fi").click();
+  $("#fi").onchange=async e=>{
+    const f=e.target.files[0];if(!f)return;
+    if(f.type.startsWith("image/")){
+      const i=await createImageBitmap(f),s=Math.min(1,1100/Math.max(i.width,i.height)),v=document.createElement("canvas");
+      v.width=i.width*s;v.height=i.height*s;v.getContext("2d").drawImage(i,0,0,v.width,v.height);
+      return send("img","",v.toDataURL("image/jpeg",.7));
+    }
+    if(f.size>5e5)return alert("ফাইল/ভিডিও সর্বোচ্চ 500 KB");send("file",f.name.slice(0,100),await url(f));
+  };
+  let rec;$("#mic").onclick=async()=>{
+    if(rec){rec.stop();return}const s=await navigator.mediaDevices.getUserMedia({audio:true}),p=[];
+    rec=new MediaRecorder(s,{audioBitsPerSecond:24000});rec.ondataavailable=e=>p.push(e.data);
+    rec.onstop=async()=>{s.getTracks().forEach(t=>t.stop());rec=null;$("#mic").textContent="🎤";const d=await url(new Blob(p,{type:"audio/webm"}));d.length<68e4?send("voice","",d):alert("Voice অনেক বড়")};
+    rec.start();$("#mic").textContent="⏹️";
+  };
+  $("#au").onclick=()=>dial(id,false);$("#vd").onclick=()=>dial(id,true);
+  $("#bl").onclick=async()=>{const b=U(I).collection("block").doc(o),on=(await b.get()).exists;if(confirm(on?"Unblock করবেন?":"Block করবেন?"))on?b.delete():b.set({at:Date.now()})};
+  subs.push(
+    U(o).onSnapshot(s=>{other=s.data()||{};head()}),
+    c.onSnapshot(s=>{info=s.data()||{};head();draw()},err),
+    c.collection("msg").orderBy("at").limitToLast(60).onSnapshot(s=>{
+      Promise.all(s.docs.map(d=>dec({id:d.id,...d.data()}))).then(v=>{
+        if(view!==o)return;msgs=v;draw();if(msgs.length&&!document.hidden)c.update({["read."+I]:Date.now()}).catch(()=>{});
+      });
+    },err)
+  );
+}
+
+function sheet(m,ref,reply){
+  const mine=m.f===I,o=document.createElement("div");o.className="ov";const txt=m.k==="text"?m.t:"📎 "+m.k;
+  o.innerHTML=`<div><div class="em">${["❤️","😂","😮","😢","😡","👍"].map(e=>`<button data-e="${e}">${e}</button>`).join("")}</div>
+  ${[["rp","↩️ উত্তর"],["cp","📋 কপি"],["st","⭐ স্টার / বুকমার্ক"],["fw","↪️ Forward"],["dm","🙈 শুধু আমার কাছ থেকে মুছুন"],...(mine&&m.k==="text"&&!m.locked?[["ed","✏️ বদলান"]]:[]),...(mine?[["dl","🗑️ সবার কাছ থেকে মুছুন"]]:[])].map(b=>`<button class="w" data-a="${b[0]}">${b[1]}</button>`).join("")}</div>`;
+  document.body.append(o);
+  o.onclick=async ev=>{
+    const b=ev.target.closest("button");if(!b){if(ev.target===o)o.remove();return}o.remove();buzz();
+    try{
+      const a=b.dataset.a;
+      if(b.dataset.e)await ref.update({["r."+I]:b.dataset.e});
+      else if(a==="rp")reply(txt.slice(0,80));
+      else if(a==="cp")await navigator.clipboard.writeText(m.t||"");
+      else if(a==="st"){const s=starList();s.unshift({t:m.t||"",at:m.at});localStorage["star_"+I]=JSON.stringify(s.slice(0,100));alert("স্টার্ড লিস্টে সেভ হয়েছে")}
+      else if(a==="fw")forward(m);
+      else if(a==="dm"){const h=hiddenSet();h.add(m.id);localStorage["hid_"+I]=[...h].join(",");open(view)}
+      else if(a==="ed"){const t=(prompt("নতুন লেখা",m.t)||"").trim();if(t)await ref.update({t:m.K?await seal(m.K,t.slice(0,2000)):t.slice(0,2000),ed:true})}
+      else if(a==="dl"&&confirm("সবার কাছ থেকে মুছবেন?"))await ref.delete();
+    }catch(e){err(e)}
+  };
+}
+
+async function forward(m){
+  if(m.locked)return alert("আগে PIN দিন");const n=(prompt("যাকে পাঠাবেন তার username")||"").trim().toLowerCase();if(!n)return;
+  const d=(await db.collection("cu").where("u","==",n).limit(1).get()).docs[0];if(!d||d.id===I)return alert("পাওয়া যায়নি");
+  const c=C(cid(d.id)),at=Date.now(),body=await enc(d.id,{f:I,k:m.k,t:m.t,d:m.d,at});
+  await c.set({m:cid(d.id).split("_"),at,last:"↪️ Forward",read:{[I]:at}},{merge:true});await c.collection("msg").add(body);alert("পাঠানো হয়েছে");
+}
+
+async function link(id,video){
+  const s=await navigator.mediaDevices.getUserMedia({audio:true,video}),pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]}),el=document.createElement("div");
+  el.id="call";el.innerHTML=`<b>কল চলছে</b><video id="rv" autoplay playsinline></video><video id="lv" autoplay playsinline muted style="max-height:20dvh"></video><button class="p" id="end">কল কাটুন</button>`;
+  document.body.append(el);$("#lv").srcObject=s;s.getTracks().forEach(t=>pc.addTrack(t,s));pc.ontrack=e=>$("#rv").srcObject=e.streams[0];
+  const ice=C(id).collection("ice");pc.onicecandidate=e=>e.candidate&&ice.add({f:I,k:call.k,c:e.candidate.toJSON()});
+  call={id,pc,s,el,off:[]};$("#end").onclick=()=>{C(id).update({call:null});hang()};return pc;
+}
+const listen=()=>{
+  const{id,pc,k}=call;
+  call.off.push(
+    C(id).collection("ice").where("k","==",k).onSnapshot(s=>s.docChanges().forEach(d=>{const v=d.doc.data();if(d.type==="added"&&v.f!==I)pc.addIceCandidate(v.c).catch(()=>{})})),
+    C(id).onSnapshot(async s=>{const v=s.data()?.call;if(!v||v.k!==k)return hang();if(v.ans&&v.from===I&&!pc.currentRemoteDescription)await pc.setRemoteDescription({type:"answer",sdp:v.ans})})
+  );
+};
 function hang(){if(!call)return;call.off.forEach(f=>f());call.s.getTracks().forEach(t=>t.stop());call.pc.close();call.el.remove();call=null}
 async function dial(id,video){if(call)return;try{await C(id).set({m:id.split("_")},{merge:true});const pc=await link(id,video);call.k=String(Date.now());const o=await pc.createOffer();await C(id).update({call:{k:call.k,from:I,video,sdp:o.sdp}});await pc.setLocalDescription(o);listen()}catch(e){hang();err(e)}}
-let rung="";async function ring(c){const v=c.call;if(!v||v.ans||v.from===I||call||rung===v.k||Date.now()-v.k>45000)return;rung=v.k;if(!confirm(v.video?"ভিডিও কল আসছে। ধরবেন?":"অডিও কল আসছে। ধরবেন?"))return C(c.id).update({call:null});
- try{const pc=await link(c.id,v.video);call.k=v.k;await pc.setRemoteDescription({type:"offer",sdp:v.sdp});const a=await pc.createAnswer();await pc.setLocalDescription(a);await C(c.id).update({"call.ans":a.sdp});listen()}catch(e){hang();err(e)}}
-async function settings(){stop();view="set";const d=await U(I).collection("dev").get();
- const themes=[["#6366f1,#ec4899","Midnight Indigo"],["#0ea5e9,#22d3ee","Ocean Neon"],["#10b981,#06b6d4","Emerald Forest"],["#f97316,#e11d48","Sunset Velvet"],["#8b5cf6,#3b82f6","Royal Violet"]];
- A.innerHTML=`<header><button id="bk">‹</button><b>Settings</b></header><div class="s"><div class="r">${av(my)}<div><b>${x(my.n)}</b><small>@${x(my.u)}</small></div></div><input id="n" value="${x(my.n)}" maxlength="30"><button class="w" id="sn">নাম সেভ</button><input id="un" value="${x(my.u)}" maxlength="20" autocapitalize="none"><button class="w" id="su">Username বদলান</button><button class="w" id="ph">প্রোফাইল ছবি বদলান</button><input type="file" accept="image/*" id="pf" hidden><button class="w" id="dk">🌙 Dark mode</button><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0">${themes.map(([t,label])=>`<button data-t="${t}" title="${label}" style="background:linear-gradient(135deg,${t});width:54px;height:44px;border-radius:14px;box-shadow:0 4px 12px -4px #0006"></button>`).join("")}</div><input id="op" type="password" placeholder="বর্তমান password"><input id="np" type="password" placeholder="নতুন password"><button class="w" id="cp">Password বদলান</button><h3>${d.size}টা ডিভাইসে login আছে</h3>${d.docs.map(v=>`<div class="r"><div><b>${x(v.data().n)}</b><small>${new Date(v.data().at).toLocaleString("bn-BD")}${v.id===dev?" • এই ফোন":""}</small></div>${v.id===dev?"":`<button data-d="${x(v.id)}">Log out</button>`}</div>`).join("")}<button class="p w" id="out">Log out</button></div>`;
- $("#bk").onclick=list;$("#sn").onclick=async()=>{my.n=$("#n").value.trim()||my.u;await U(I).update({n:my.n});settings()};
- $("#su").onclick=async()=>{const n=$("#un").value.trim().toLowerCase(),old=my.u;if(n===old)return;if(!/^[a-z0-9._]{3,20}$/.test(n))return alert("Username ৩-২০ অক্ষর: a-z, 0-9, ডট, _");try{const N=db.collection("names"),q=await N.doc(n).get();if(q.exists&&q.data().o!==me.email)return alert("এই username নেওয়া হয়ে গেছে");const e=(await N.doc(old).get()).data()?.e||me.email,w=db.batch();w.set(N.doc(n),{e,o:me.email});w.set(N.doc(old),{e:"gone@chat.invalid",o:me.email});w.update(db.collection("acc").doc(me.uid),{u:n});w.update(U(I),{u:n});await w.commit();my.u=n;alert("নতুন username: "+n);settings()}catch(z){err(z)}};
- $("#ph").onclick=()=>$("#pf").click();$("#pf").onchange=async e=>{const i=await createImageBitmap(e.target.files[0]),v=document.createElement("canvas"),s=Math.min(i.width,i.height);v.width=v.height=160;v.getContext("2d").drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,160,160);my.ph=v.toDataURL("image/jpeg",.7);await U(I).update({ph:my.ph});settings()};
- $("#dk").onclick=()=>{localStorage.cd=localStorage.cd==="1"?"0":"1";theme()};document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{localStorage.ct=b.dataset.t;theme()});
- $("#cp").onclick=async()=>{try{const n=$("#np").value;if(n.length<8)return alert("কমপক্ষে ৮ অক্ষর");await me.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(me.email,$("#op").value));await me.updatePassword(n);alert("বদলানো হয়েছে")}catch(e){err(e)}};
- document.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{await U(I).collection("dev").doc(b.dataset.d).delete();settings()});
- $("#out").onclick=async()=>{await U(I).collection("dev").doc(dev).delete().catch(()=>{});await au.signOut();location.reload()}}
-function sheet(m,ref,reply){const mine=m.f===I,o=document.createElement("div");o.className="ov";const txt=m.k==="text"?m.t:"📎 "+m.k;
- o.innerHTML=`<div><div class="em">${["❤️","😂","😮","😢","😡","👍"].map(e=>`<button data-e="${e}">${e}</button>`).join("")}</div>${[["rp","↩️ উত্তর"],["cp","📋 কপি"],["fw","↪️ Forward"],...(mine&&m.k==="text"&&!m.locked?[["ed","✏️ বদলান"]]:[]),...(mine?[["dl","🗑️ সবার কাছ থেকে মুছুন"]]:[])].map(b=>`<button class="w" data-a="${b[0]}">${b[1]}</button>`).join("")}</div>`;document.body.append(o);
- o.onclick=async ev=>{const b=ev.target.closest("button");if(!b){if(ev.target===o)o.remove();return}o.remove();try{const a=b.dataset.a;if(b.dataset.e)await ref.update({["r."+I]:b.dataset.e});else if(a==="rp")reply(txt.slice(0,80));else if(a==="cp")await navigator.clipboard.writeText(m.t||"");else if(a==="fw")forward(m);else if(a==="ed"){const t=(prompt("নতুন লেখা",m.t)||"").trim();if(t)await ref.update({t:m.K?await seal(m.K,t.slice(0,2000)):t.slice(0,2000),ed:true})}else if(a==="dl"&&confirm("মুছবেন?"))await ref.delete()}catch(e){err(e)}}}
-async function forward(m){if(m.locked)return alert("আগে PIN দিন");const n=(prompt("যাকে পাঠাবেন তার username")||"").trim().toLowerCase();if(!n)return;const d=(await db.collection("cu").where("u","==",n).limit(1).get()).docs[0];if(!d||d.id===I)return alert("পাওয়া যায়নি");const c=C(cid(d.id)),at=Date.now(),body=await enc(d.id,{f:I,k:m.k,t:m.t,d:m.d,at});await c.set({m:cid(d.id).split("_"),at,last:"↪️ Forward",read:{[I]:at}},{merge:true});await c.collection("msg").add(body);alert("পাঠানো হয়েছে")}
-const baseLogin=login;login=function(){baseLogin();$("h1").insertAdjacentHTML("afterend",`<div class="tabs"><button data-b="0">Login</button><button data-b="1">নতুন account</button><button data-b="2">Password</button></div>`);
- $("#w").insertAdjacentHTML("afterend",`<div id="st"></div><input id="wc" type="password" placeholder="Password আবার লিখুন"><button id="eye">👁️ Password দেখুন</button>`);
- const tab=t=>{document.querySelectorAll("[data-b]").forEach(b=>b.className=+b.dataset.b===t?"p":"");const on={u:1,w:1,eye:1,n:t===1,wc:t===1,st:t===1,w2:t===2,in:t===0,up:t===1,ch:t===2,fg:t===2};for(const k in on)$("#"+k).style.display=on[k]?"":"none";$("#w").placeholder=t===2?"বর্তমান password (জানা থাকলে)":"Password"};
- document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>tab(+b.dataset.b));tab(0);
- $("#eye").onclick=()=>["w","w2","wc"].forEach(k=>$("#"+k).type=$("#"+k).type==="password"?"text":"password");
- $("#w").oninput=()=>{const v=$("#w").value,n=[v.length>=8,v.length>=12,/\d/.test(v),/[^a-z0-9]/i.test(v)].filter(Boolean).length;$("#st").style.width=n*25+"%";$("#st").style.background=["#e11d48","#e11d48","#f59e0b","#84cc16","#10b981"][n]};
- const up=$("#up").onclick;$("#up").onclick=()=>$("#w").value===$("#wc").value?up():alert("দুটো password মেলেনি")};
-const wall=()=>{document.body.style.zoom=localStorage.zm||1;$("#wp")?.remove();if(localStorage.wp)document.head.insertAdjacentHTML("beforeend",`<style id="wp">#ms{background:${localStorage.wp}}</style>`)};wall();
-const hash=async p=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p)))].join(",");
-const baseSet=settings;settings=async function(){await baseSet();$("#out").insertAdjacentHTML("beforebegin",`<h3>চেহারা ও গোপনীয়তা</h3><button class="w" id="wl">🖼️ Chat wallpaper বদলান</button><button class="w" id="fs">🔠 লেখার আকার বদলান</button><button class="w" id="ls">👻 Last seen: ${localStorage.hs==="1"?"লুকানো":"দেখা যায়"}</button><button class="w" id="pn">🔒 App lock: ${localStorage.pin?"চালু":"বন্ধ"}</button>`);
- $("#wl").onclick=()=>{const l=["","linear-gradient(160deg,#6d5dfc33,#ff5fa233)","linear-gradient(160deg,#00c6a733,#0984e333)","radial-gradient(#8884 1px,transparent 1px) 0 0/18px 18px","linear-gradient(160deg,#ff9f4333,#ee525333)"];localStorage.wp=l[(l.indexOf(localStorage.wp||"")+1)%l.length];wall();alert("Wallpaper বদলেছে")};
- $("#fs").onclick=()=>{const z=["1","1.12","1.25","0.9"];localStorage.zm=z[(z.indexOf(localStorage.zm||"1")+1)%4];wall()};
- $("#ls").onclick=async()=>{localStorage.hs=localStorage.hs==="1"?"0":"1";await U(I).update({seen:localStorage.hs==="1"?0:Date.now()});settings()};
- $("#pn").onclick=async()=>{if(localStorage.pin)localStorage.removeItem("pin");else{const p=prompt("৪-৬ সংখ্যার PIN দিন");if(!/^\d{4,6}$/.test(p||""))return;localStorage.pin=await hash(p)}settings()}};
-if(localStorage.pin){const l=document.createElement("div");l.id="lock";l.innerHTML=`<h1>🔒</h1><input id="pi" type="password" inputmode="numeric" placeholder="PIN"><button class="p w" id="pg">খুলুন</button><button class="w" id="pf2">PIN ভুলে গেছি (log out)</button>`;document.body.append(l);
- $("#pg").onclick=async()=>await hash($("#pi").value)===localStorage.pin?l.remove():alert("ভুল PIN");$("#pf2").onclick=async()=>{await au.signOut();localStorage.removeItem("pin");location.reload()}}
-let priv=null;
+let rung="";async function ring(c){
+  const o=c.m?.find(i=>i!==I);if(o&&muteSet().has(o))return;
+  const v=c.call;if(!v||v.ans||v.from===I||call||rung===v.k||Date.now()-v.k>45000)return;rung=v.k;
+  if(!confirm(v.video?"ভিডিও কল আসছে। ধরবেন?":"অডিও কল আসছে। ধরবেন?"))return C(c.id).update({call:null});
+  try{const pc=await link(c.id,v.video);call.k=v.k;await pc.setRemoteDescription({type:"offer",sdp:v.sdp});const a=await pc.createAnswer();await pc.setLocalDescription(a);await C(c.id).update({"call.ans":a.sdp});listen()}catch(e){hang();err(e)}
+}
+
+async function settings(){
+  stop();view="set";const d=await U(I).collection("dev").get();
+  const themes=[["#6366f1,#ec4899","Midnight Indigo"],["#0ea5e9,#22d3ee","Ocean Neon"],["#10b981,#06b6d4","Emerald Forest"],["#f97316,#e11d48","Sunset Velvet"],["#8b5cf6,#3b82f6","Royal Violet"]];
+  A.innerHTML=`<header><button id="bk">‹</button><b>Settings</b></header><div class="s">
+  <div class="r">${av(my)}<div><b>${x(my.n)}</b><small>@${x(my.u)}</small></div></div>
+  <input id="n" value="${x(my.n)}" maxlength="30"><button class="w" id="sn">নাম সেভ</button>
+  <input id="un" value="${x(my.u)}" maxlength="20" autocapitalize="none"><button class="w" id="su">Username বদলান</button>
+  <button class="w" id="ph">প্রোফাইল ছবি বদলান</button><input type="file" accept="image/*" id="pf" hidden>
+  <h3>থিম ও চেহারা</h3>
+  <button class="w" id="dk">🌙 Dark mode</button>
+  <div style="display:flex;gap:8px;justify-content:center;margin:8px 0">${themes.map(([t,lbl])=>`<button data-t="${t}" title="${lbl}" style="background:linear-gradient(135deg,${t});width:48px;height:42px;border-radius:14px"></button>`).join("")}</div>
+  <button class="w" id="wl">🖼️ Chat wallpaper বদলান</button>
+  <button class="w" id="fs">🔠 লেখার আকার বদলান</button>
+  <button class="w" id="ls">👻 Last seen: ${localStorage.hs==="1"?"লুকানো":"দেখা যায়"}</button>
+  <button class="w" id="pn">🔒 App lock: ${localStorage.pin?"চালু":"বন্ধ"}</button>
+  <button class="w" id="cpn">🔐 Chat PIN (encryption) বানান / বদলান</button>
+  <button class="w" id="lk">🔒 Encrypted message এখন lock করুন</button>
+  <h3>${d.size}টা ডিভাইসে login আছে</h3>
+  ${d.docs.map(v=>`<div class="r"><div><b>${x(v.data().n)}</b><small>${new Date(v.data().at).toLocaleString("bn-BD")}${v.id===dev?" • এই ফোন":""}</small></div>${v.id===dev?"":`<button data-d="${x(v.id)}">Log out</button>`}</div>`).join("")}
+  <button class="p w" id="out">Log out</button></div>${bnavHtml("set")}`;
+  $("#bk").onclick=list;bindNav();
+  $("#sn").onclick=async()=>{my.n=$("#n").value.trim()||my.u;await U(I).update({n:my.n});settings()};
+  $("#su").onclick=async()=>{
+    const n=$("#un").value.trim().toLowerCase(),old=my.u;if(n===old)return;
+    if(!/^[a-z0-9._]{3,20}$/.test(n))return alert("Username ৩-২০ অক্ষর");
+    try{const N=db.collection("names"),q=await N.doc(n).get();if(q.exists&&q.data().o!==me.email)return alert("এই username নেওয়া হয়ে গেছে");
+    const e=(await N.doc(old).get()).data()?.e||me.email,w=db.batch();w.set(N.doc(n),{e,o:me.email});w.set(N.doc(old),{e:"gone@chat.invalid",o:me.email});
+    w.update(db.collection("acc").doc(me.uid),{u:n});w.update(U(I),{u:n});await w.commit();my.u=n;alert("নতুন username: "+n);settings()}catch(z){err(z)}
+  };
+  $("#ph").onclick=()=>$("#pf").click();
+  $("#pf").onchange=async e=>{
+    const i=await createImageBitmap(e.target.files[0]),v=document.createElement("canvas"),s=Math.min(i.width,i.height);
+    v.width=v.height=160;v.getContext("2d").drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,160,160);
+    my.ph=v.toDataURL("image/jpeg",.7);await U(I).update({ph:my.ph});settings();
+  };
+  $("#dk").onclick=()=>{localStorage.cd=localStorage.cd==="1"?"0":"1";theme()};
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{localStorage.ct=b.dataset.t;theme()});
+  $("#wl").onclick=()=>{const l=["","linear-gradient(160deg,#6366f133,#ec489933)","linear-gradient(160deg,#0ea5e933,#10b98133)","radial-gradient(#8884 1px,transparent 1px) 0 0/18px 18px","linear-gradient(160deg,#f9731633,#e11d4833)"];localStorage.wp=l[(l.indexOf(localStorage.wp||"")+1)%l.length];wall();alert("Wallpaper বদলেছে")};
+  $("#fs").onclick=()=>{const z=["1","1.1","1.2","0.92"];localStorage.zm=z[(z.indexOf(localStorage.zm||"1")+1)%4];wall()};
+  $("#ls").onclick=async()=>{localStorage.hs=localStorage.hs==="1"?"0":"1";await U(I).update({seen:localStorage.hs==="1"?0:Date.now()});settings()};
+  $("#pn").onclick=async()=>{if(localStorage.pin)localStorage.removeItem("pin");else{const p=prompt("৪-৬ সংখ্যার PIN দিন");if(!/^\d{4,6}$/.test(p||""))return;localStorage.pin=await hash(p)}settings()};
+  $("#cpn").onclick=changePin;$("#lk").onclick=()=>{priv=null;alert("Lock হয়েছে");list()};
+  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{await U(I).collection("dev").doc(b.dataset.d).delete();settings()});
+  $("#out").onclick=async()=>{await U(I).collection("dev").doc(dev).delete().catch(()=>{});await au.signOut();location.reload()};
+}
+
+if(localStorage.pin){
+  const l=document.createElement("div");l.id="lock";
+  l.innerHTML=`<h1>🔒</h1><input id="pi" type="password" inputmode="numeric" placeholder="PIN"><button class="p w" id="pg">খুলুন</button><button class="w" id="pf2">PIN ভুলে গেছি (log out)</button>`;
+  document.body.append(l);$("#pg").onclick=async()=>await hash($("#pi").value)===localStorage.pin?l.remove():alert("ভুল PIN");
+  $("#pf2").onclick=async()=>{await au.signOut();localStorage.removeItem("pin");location.reload()};
+}
+
 const te=new TextEncoder,td=new TextDecoder,SU=crypto.subtle;
 const b64=u=>{let r="";for(let i=0;i<u.length;i+=32768)r+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(r)},un=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 const seal=async(k,v)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await SU.encrypt({name:"AES-GCM",iv},k,typeof v==="string"?te.encode(v):v)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return b64(o)};
@@ -131,94 +574,17 @@ const pinKey=async(p,salt)=>SU.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:un(s
 const shared=async pub=>SU.deriveKey({name:"ECDH",public:await SU.importKey("raw",un(pub),{name:"ECDH",namedCurve:"P-256"},false,[])},priv,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
 const usePriv=async raw=>priv=await SU.importKey("pkcs8",raw,{name:"ECDH",namedCurve:"P-256"},false,["deriveKey"]);
 const keyDoc=()=>U(I).collection("key").doc("main");
-function form(title,fields,extra){return new Promise(done=>{const o=document.createElement("div");o.className="ov";o.innerHTML=`<div><h3>${title}</h3>${fields.map(f=>`<input type="password" placeholder="${f}">`).join("")}<button class="p w">ঠিক আছে</button>${extra?`<button class="w">${extra}</button>`:""}<button class="w">পরে</button></div>`;document.body.append(o);
- const b=o.querySelectorAll("button"),end=v=>{o.remove();done(v)};b[0].onclick=()=>end([...o.querySelectorAll("input")].map(i=>i.value));if(extra)b[1].onclick=()=>end("x");b[b.length-1].onclick=()=>end(null)})}
-async function makeKey(){const v=await form("Chat PIN বানান (কমপক্ষে ৬ অক্ষর)",["নতুন PIN","আবার লিখুন"]);if(!v)return;if(v[0].length<6||v[0]!==v[1])return alert("PIN ছোট বা মেলেনি"),makeKey();
- const k=await SU.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveKey"]),raw=new Uint8Array(await SU.exportKey("pkcs8",k.privateKey)),pk=b64(new Uint8Array(await SU.exportKey("raw",k.publicKey))),salt=b64(crypto.getRandomValues(new Uint8Array(16)));
- await keyDoc().set({salt,w:await seal(await pinKey(v[0],salt),raw),pk});await U(I).update({pk});my.pk=pk;await usePriv(raw)}
-async function pinGate(){if(priv)return;const d=(await keyDoc().get()).data();if(!d)return makeKey();my.pk=d.pk;const v=await form("আগের message দেখতে Chat PIN দিন",["PIN"],"PIN ভুলে গেছি");if(!v)return;
- if(v==="x"){if(confirm("নতুন PIN বানালে আগের encrypted message আর পড়তে পারবেন না। চালিয়ে যাবেন?"))await makeKey();return}
- try{await usePriv(await unseal(await pinKey(v[0],d.salt),d.w))}catch(e){alert("ভুল PIN");return pinGate()}}
-async function changePin(){const d=(await keyDoc().get()).data();if(!d)return makeKey();const v=await form("Chat PIN বদলান",["বর্তমান PIN","নতুন PIN","আবার লিখুন"]);if(!v)return;if(v[1].length<6||v[1]!==v[2])return alert("নতুন PIN ছোট বা মেলেনি");
- try{const raw=await unseal(await pinKey(v[0],d.salt),d.w),salt=b64(crypto.getRandomValues(new Uint8Array(16)));await keyDoc().set({salt,w:await seal(await pinKey(v[1],salt),raw),pk:d.pk});alert("PIN বদলেছে")}catch(e){alert("বর্তমান PIN ভুল")}}
+function form(title,fields,extra){return new Promise(done=>{const o=document.createElement("div");o.className="ov";o.innerHTML=`<div><h3>${title}</h3>${fields.map(f=>`<input type="password" placeholder="${f}">`).join("")}<button class="p w">ঠিক আছে</button>${extra?`<button class="w">${extra}</button>`:""}<button class="w">পরে</button></div>`;document.body.append(o);const b=o.querySelectorAll("button"),end=v=>{o.remove();done(v)};b[0].onclick=()=>end([...o.querySelectorAll("input")].map(i=>i.value));if(extra)b[1].onclick=()=>end("x");b[b.length-1].onclick=()=>end(null)})}
+async function makeKey(){const v=await form("Chat PIN বানান (কমপক্ষে ৬ অক্ষর)",["নতুন PIN","আবার লিখুন"]);if(!v)return;if(v[0].length<6||v[0]!==v[1])return alert("PIN ছোট বা মেলেনি"),makeKey();const k=await SU.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveKey"]),raw=new Uint8Array(await SU.exportKey("pkcs8",k.privateKey)),pk=b64(new Uint8Array(await SU.exportKey("raw",k.publicKey))),salt=b64(crypto.getRandomValues(new Uint8Array(16)));await keyDoc().set({salt,w:await seal(await pinKey(v[0],salt),raw),pk});await U(I).update({pk});my.pk=pk;await usePriv(raw)}
+async function pinGate(){if(priv)return;const d=(await keyDoc().get()).data();if(!d)return makeKey();my.pk=d.pk;const v=await form("আগের message দেখতে Chat PIN দিন",["PIN"],"PIN ভুলে গেছি");if(!v)return;if(v==="x"){if(confirm("নতুন PIN বানালে আগের encrypted message আর পড়তে পারবেন না। চালিয়ে যাবেন?"))await makeKey();return}try{await usePriv(await unseal(await pinKey(v[0],d.salt),d.w))}catch(e){alert("ভুল PIN");return pinGate()}}
+async function changePin(){const d=(await keyDoc().get()).data();if(!d)return makeKey();const v=await form("Chat PIN বদলান",["বর্তমান PIN","নতুন PIN","আবার লিখুন"]);if(!v)return;if(v[1].length<6||v[1]!==v[2])return alert("নতুন PIN ছোট বা মেলেনি");try{const raw=await unseal(await pinKey(v[0],d.salt),d.w),salt=b64(crypto.getRandomValues(new Uint8Array(16)));await keyDoc().set({salt,w:await seal(await pinKey(v[1],salt),raw),pk:d.pk});alert("PIN বদলেছে")}catch(e){alert("বর্তমান PIN ভুল")}}
 async function enc(o,m){if(!my.pk)return m;const pk=(await U(o).get()).data()?.pk;if(!pk)return m;await pinGate();if(!priv)throw{message:"Chat PIN না দিলে পাঠানো যাবে না"};const k=await shared(pk),r={...m,e:{a:my.pk,b:pk},t:await seal(k,m.t||""),d:m.d?await seal(k,m.d):""};if(m.q)r.q=await seal(k,m.q);return r}
 async function dec(m){if(!m.e)return m;try{const K=await shared(m.f===I?m.e.b:m.e.a),r={...m,K};for(const f of["t","d","q"])if(m[f])r[f]=td.decode(await unseal(K,m[f]));return r}catch(e){return{...m,k:"text",t:"🔒 PIN ছাড়া পড়া যাবে না",d:"",q:"",locked:1}}}
-async function profile(o){stop();view="pro";const mine=o===I,u=(await U(o).get()).data()||{},F=[["bio","নিজের সম্পর্কে"],["city","ঠিকানা / জেলা"],["work","স্কুল, কলেজ বা কাজ"],["born","জন্মদিন"],["link","লিংক"]];
- A.innerHTML=`<header><button id="bk">‹</button><b>Profile</b></header><div class="s" style="text-align:center"><div style="height:110px;border-radius:24px;background:linear-gradient(135deg,var(--p),var(--q))"></div><div style="display:flex;justify-content:center;margin-top:-48px;zoom:1.8">${av(u)}</div><h2>${x(u.n)}</h2><p>@${x(u.u)}</p>${F.map(([k,l])=>mine?`<input data-f="${k}" maxlength="120" placeholder="${l}" value="${x(u[k])}">`:u[k]?`<div class="r"><div><small>${l}</small>${x(u[k])}</div></div>`:"").join("")}${mine?'<button class="p w" id="sv">Profile সেভ করুন</button>':""}</div>`;
- $("#bk").onclick=()=>mine?list():open(o);if(mine)$("#sv").onclick=async()=>{const v={};document.querySelectorAll("[data-f]").forEach(i=>v[i.dataset.f]=i.value.trim());await U(I).update(v);Object.assign(my,v);alert("সেভ হয়েছে")}}
-const set2=settings;settings=async function(){await set2();$("#out").insertAdjacentHTML("beforebegin",`<button class="w" id="cpn">🔐 Chat PIN (encryption) বানান / বদলান</button><button class="w" id="lk">🔒 Encrypted message এখন lock করুন</button>`);$("#cpn").onclick=changePin;$("#lk").onclick=()=>{priv=null;alert("Lock হয়েছে");list()}};
-
-/* ===== ব্যাচ ১: admin cleanup button + chat list search + pin/mute chat ===== */
-async function cleanupOld(){
- if(!confirm("৫ দিনের চেয়ে পুরনো সব মেসেজ, সব চ্যাট থেকে, স্থায়ীভাবে মুছে যাবে। এটা ফিরিয়ে আনা যাবে না। চালিয়ে যাবেন?"))return;
- const cutoff=Date.now()-5*24*60*60*1000;let n=0;
- try{
-  const cs=await db.collection("cc").get();
-  for(const d of cs.docs){
-   const old=await d.ref.collection("msg").where("at","<",cutoff).get();
-   if(old.empty)continue;
-   const b=db.batch();old.docs.forEach(m=>{b.delete(m.ref);n++});await b.commit();
-  }
-  alert(n+"টা পুরনো মেসেজ মুছে ফেলা হয়েছে");
- }catch(e){err(e)}
+async function profile(o){
+  stop();view="pro";const mine=o===I,u=(await U(o).get()).data()||{},F=[["bio","নিজের সম্পর্কে"],["city","ঠিকানা / জেলা"],["work","স্কুল, কলেজ বা কাজ"],["born","জন্মদিন"],["link","লিংক"]];
+  A.innerHTML=`<header><button id="bk">‹</button><b>Profile</b></header><div class="s" style="text-align:center"><div style="height:100px;border-radius:22px;background:linear-gradient(135deg,var(--p),var(--q))"></div><div style="display:flex;justify-content:center;margin-top:-44px;zoom:1.7">${av(u)}</div><h2>${x(u.n)}</h2><p>@${x(u.u)}</p>${F.map(([k,l])=>mine?`<input data-f="${k}" maxlength="120" placeholder="${l}" value="${x(u[k])}">`:u[k]?`<div class="r"><div><small>${l}</small>${x(u[k])}</div></div>`:"").join("")}${mine?'<button class="p w" id="sv">Profile সেভ করুন</button>':""}</div>`;
+  $("#bk").onclick=()=>mine?list():open(o);if(mine)$("#sv").onclick=async()=>{const v={};document.querySelectorAll("[data-f]").forEach(i=>v[i.dataset.f]=i.value.trim());await U(I).update(v);Object.assign(my,v);alert("সেভ হয়েছে")};
 }
-const admin2=admin;admin=async function(){await admin2();$("#bk").insertAdjacentHTML("afterend",`<button id="cln">🧹 ৫ দিনের পুরনো মেসেজ মুছুন</button>`);$("#cln").onclick=cleanupOld};
-
-const list3=list;list=function(){list3();$("#f").insertAdjacentHTML("afterend",`<input id="sr" placeholder="চ্যাট লিস্টে নাম/username খুঁজুন">`);
- $("#sr").oninput=()=>{const k=$("#sr").value.trim().toLowerCase();document.querySelectorAll("#l [data-o]").forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(k)?"":"none"})}};
-
-const pinSet=()=>new Set((localStorage["pin_"+I]||"").split(",").filter(Boolean));
-const muteSet=()=>new Set((localStorage["mute_"+I]||"").split(",").filter(Boolean));
-const togglePin=o=>{const s=pinSet();s.has(o)?s.delete(o):s.add(o);localStorage["pin_"+I]=[...s].join(",")};
-const toggleMute=o=>{const s=muteSet();s.has(o)?s.delete(o):s.add(o);localStorage["mute_"+I]=[...s].join(",")};
-const rows2=rows;rows=async function(){await rows2();if(view!=="list")return;
- const ps=pinSet(),ms=muteSet();
- document.querySelectorAll("#l [data-o]").forEach(r=>{const o=r.dataset.o;r.insertAdjacentHTML("beforeend",`<button data-pin="${x(o)}" title="Pin" style="opacity:${ps.has(o)?1:.35}">📌</button><button data-mute="${x(o)}" title="Mute" style="opacity:${ms.has(o)?1:.35}">🔕</button>`)});
- const l=$("#l");[...l.children].sort((a,b)=>(ps.has(b.dataset.o)?1:0)-(ps.has(a.dataset.o)?1:0)).forEach(e=>l.appendChild(e));
- document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();togglePin(b.dataset.pin);rows()});
- document.querySelectorAll("[data-mute]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();toggleMute(b.dataset.mute);rows()})};
-const ring2=ring;ring=async function(c){const o=c.m?.find(i=>i!==I);if(o&&muteSet().has(o))return;return ring2(c)};
-
-/* ===== ব্যাচ ২: Admin Ghost Mode (Read-only, no seen/read/typ update) ===== */
-async function ghostUser(uid,name,uname){
- stop();view="ghost";
- A.innerHTML=`<header><button id="bk">‹</button><b>👻 ${x(name)} (@${x(uname)})</b></header><div class="s" id="gl"><p>লোড হচ্ছে...</p></div>`;
- $("#bk").onclick=admin;
- try{
-  const cs=await db.collection("cc").where("m","array-contains",uid).get();
-  const list=cs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));
-  const items=await Promise.all(list.map(async c=>{
-   const otherId=c.m.find(i=>i!==uid);
-   const u=(await U(otherId).get()).data()||{n:otherId};
-   return{c,u};
-  }));
-  $("#gl").innerHTML=items.map(({c,u})=>`<div class="r" data-gc="${x(c.id)}" data-gn="${x(u.n||u.u||'User')}">${av(u)}<div><b>${x(u.n||u.u||'User')}</b><small>${x(c.last||'')}</small></div><span>›</span></div>`).join("")||"<p>এই ইউজারের কোনো চ্যাট নেই।</p>";
-  document.querySelectorAll("[data-gc]").forEach(el=>el.onclick=()=>ghostChat(el.dataset.gc,uid,name,uname,el.dataset.gn));
- }catch(e){err(e)}
-}
-async function ghostChat(chatId,uid,name,uname,otherName){
- stop();view="ghostChat";
- A.innerHTML=`<header><button id="bk">‹</button><b>👻 ${x(name)} ↔ ${x(otherName)}</b></header><div class="s" id="gm"><p>মেসেজ লোড হচ্ছে...</p></div>`;
- $("#bk").onclick=()=>ghostUser(uid,name,uname);
- try{
-  const s=await C(chatId).collection("msg").orderBy("at").limitToLast(100).get();
-  const msgs=s.docs.map(d=>({id:d.id,...d.data()}));
-  const box=$("#gm");
-  box.innerHTML=msgs.map(m=>{
-   const body=m.e?"🔒 (E2EE Encrypted)":m.k==="img"?`<img src="${x(m.d)}">`:m.k==="voice"?`<audio controls src="${x(m.d)}"></audio>`:m.k==="file"?`📄 ${x(m.t)}`:x(m.t);
-   return`<div class="g ${m.f===uid?"me":""}">${body}<br><small style="opacity:.65;font-size:11px">${new Date(m.at||0).toLocaleString("bn-BD")}</small></div>`;
-  }).join("")||"<p>কোনো মেসেজ নেই।</p>";
-  box.scrollTop=1e9;
- }catch(e){err(e)}
-}
-const adminGhost=admin;
-admin=async function(){
- await adminGhost();
- if(me?.email!=="mk_ahmed20@chat.invalid")return;
- document.querySelectorAll("[data-y]").forEach(b=>{
-  const id=b.dataset.y,row=b.closest(".r"),n=row?.querySelector("b")?.textContent||"User",u=(row?.querySelector("small")?.textContent||"").split("•")[0].replace("@","").trim();
-  b.insertAdjacentHTML("beforebegin",`<button data-gh="${x(id)}" data-gn="${x(n)}" data-gu="${x(u)}" title="Ghost Mode">👁️</button>`);
- });
- document.querySelectorAll("[data-gh]").forEach(b=>b.onclick=()=>ghostUser(b.dataset.gh,b.dataset.gn,b.dataset.gu));
-};
-</script></body></html>
+</script>
+</body>
+</html>
