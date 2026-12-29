@@ -1,4 +1,5 @@
-// MK Chat Live - Firebase Config
+// MK Chat Firebase Web App Config
+// Firebase Console -> Project settings -> Your apps -> Web app থেকে আসল মান বসান
 window.CFG = {
   apiKey: "PASTE_YOUR_API_KEY",
   authDomain: "PASTE_YOUR_AUTH_DOMAIN",
