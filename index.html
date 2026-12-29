@@ -29,6 +29,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1
 .composer{display:flex;gap:8px;padding:10px;background:var(--surface-2);border-top:1px solid var(--line)}
 .composer input{flex:1;margin:0;border-radius:999px;padding:10px 14px}
 .err{color:#fca5a5;font-size:13px;margin-top:6px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;background:rgba(16,185,129,.18);color:#6ee7b7}
 </style>
 </head>
 <body>
@@ -42,23 +43,23 @@ const $=s=>document.querySelector(s),APP=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const cfg=window.CFG||window.FIREBASE_CONFIG;
 
-if(!cfg || !cfg.apiKey || String(cfg.apiKey).startsWith("YOUR_")){
+if(!cfg || !cfg.apiKey || String(cfg.apiKey).startsWith("PASTE_") || String(cfg.apiKey).startsWith("YOUR_")){
   APP.innerHTML=`<div class="topbar"><b>MK Chat Live</b></div><div class="scroll"><div class="card">
-    <h3>config.js missing or incomplete</h3>
-    <p style="color:var(--muted)">Demo mode disabled. Add real Firebase Web App credentials in <code>config.js</code> next to <code>index.html</code> and reload.</p>
+    <h3>config.js incomplete</h3>
+    <p style="color:var(--muted)">Demo mode disabled. <code>index.html</code>-er pashe <code>config.js</code>-e real Firebase Web App credentials boshie reload korun.</p>
   </div></div>`;
   throw new Error("Missing Firebase CFG");
 }
 
 const app=firebase.apps.find(a=>a.name==="mk_live")||firebase.initializeApp(cfg,"mk_live");
 const auth=app.auth(),db=app.firestore();
-let me=null,chats=[],activeChat=null,unsubChats=null,unsubMsgs=null,ghostTarget=null;
+let me=null,chats=[],activeChat=null,unsubChats=null,unsubMsgs=null;
 
 const cidOf=other=>[me.uid,other].sort().join("_");
 const isBoss=()=>me && me.email==="mk_ahmed20@chat.invalid";
 
 function renderAuth(errMsg=""){
-  APP.innerHTML=`<div class="topbar"><b>MK Chat Live Login</b></div><div class="scroll"><div class="card">
+  APP.innerHTML=`<div class="topbar"><b>MK Chat Live</b><span class="pill">LIVE</span></div><div class="scroll"><div class="card">
     <h3>Sign in / Register</h3>
     <input class="input" id="em" placeholder="Email (e.g. mk_ahmed20@chat.invalid)">
     <input class="input" id="pw" type="password" placeholder="Password (min 8 chars)">
@@ -126,7 +127,7 @@ function openChat(chatId,title,readOnly=false){
     <b>${readOnly?"👻 ":""}${esc(title)}</b>
   </div><div class="scroll" id="msgs"></div>
   ${readOnly?"":`<form class="composer" id="f"><input id="t" placeholder="Message..." autocomplete="off"><button class="btn primary">Send</button></form>`}`;
-  $("#bk").onclick=()=>{activeChat=null;ghostTarget=null;renderChats()};
+  $("#bk").onclick=()=>{activeChat=null;renderChats()};
   if(unsubMsgs){unsubMsgs();unsubMsgs=null}
   unsubMsgs=db.collection("cc").doc(chatId).collection("msg").orderBy("at").limitToLast(80).onSnapshot(snap=>{
     const box=$("#msgs");if(!box)return;
