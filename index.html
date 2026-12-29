@@ -17,6 +17,28 @@ footer{display:flex;gap:6px;padding:8px;align-items:center;padding-bottom:calc(8
 h1{text-align:center;background:linear-gradient(135deg,var(--p),var(--q));-webkit-background-clip:text;color:transparent;font-size:38px}
 #call{position:fixed;inset:0;background:#05070ff2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9}#call video{max-width:100%;max-height:45dvh;border-radius:18px}
 @keyframes in{from{opacity:0;transform:translateX(24px)}}@keyframes pop{from{opacity:0;transform:scale(.7) translateY(10px)}}
+
+:root{--p:#6d5dfc;--q:#ff5fa2}
+body{background:radial-gradient(60% 40% at 10% 0,color-mix(in srgb,var(--p) 30%,transparent),transparent),radial-gradient(60% 40% at 100% 100%,color-mix(in srgb,var(--q) 28%,transparent),transparent),var(--b);background-attachment:fixed}
+#a{background:color-mix(in srgb,var(--c) 82%,transparent);backdrop-filter:blur(24px)}
+header{background:linear-gradient(120deg,var(--p),var(--q),var(--p));background-size:220% 220%;animation:flow 9s ease infinite;color:#fff;border:0;border-radius:0 0 26px 26px;box-shadow:0 10px 28px -12px var(--p);padding:14px}
+header button{background:#ffffff2b;color:#fff;min-width:42px}header small{opacity:.85;font-weight:400}
+.r{background:var(--c);border:1px solid var(--l);margin-bottom:9px;box-shadow:0 8px 22px -14px #1b124a66;border-radius:22px}
+.r:nth-child(2){animation-delay:.05s}.r:nth-child(3){animation-delay:.1s}.r:nth-child(n+4){animation-delay:.15s}
+.v{box-shadow:0 0 0 3px var(--c),0 0 0 5px var(--p)}
+input{border-width:1.5px;transition:box-shadow .2s}input:focus{outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--p) 25%,transparent)}
+.p{box-shadow:0 10px 22px -10px var(--p);font-weight:700}
+.g{box-shadow:0 4px 14px -8px #0006;cursor:pointer}.g:not(.me){background:var(--c)}
+footer{margin:0 8px 8px;border-radius:30px;background:var(--c);box-shadow:0 8px 30px -10px #1b124a55}
+h1{font-size:44px;letter-spacing:-1px;animation:float 4s ease-in-out infinite}
+.qt{display:block;border-left:3px solid currentColor;padding-left:8px;margin-bottom:4px;opacity:.75}
+.tabs{display:flex;gap:6px;background:var(--b);padding:5px;border-radius:28px;margin:12px 0}.tabs button{flex:1;padding:10px 4px;background:transparent}.tabs .p{background:linear-gradient(135deg,var(--p),var(--q))}
+.ov{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:12}.ov>div{width:100%;max-width:640px;background:var(--c);padding:16px;border-radius:30px 30px 0 0;animation:up .35s cubic-bezier(.2,1.2,.3,1)}
+.em{display:flex;justify-content:space-between;margin-bottom:8px}.em button{font-size:26px}
+#lock{position:fixed;inset:0;z-index:20;background:var(--b);display:flex;flex-direction:column;justify-content:center;padding:30px;text-align:center}
+#st{height:6px;border-radius:6px;transition:.3s;width:0}
+@keyframes flow{50%{background-position:100% 100%}}@keyframes float{50%{transform:translateY(-8px)}}@keyframes up{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><div id="a"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="config.js"></script>
 <script>
@@ -51,7 +73,7 @@ au.onAuthStateChanged(async u=>{if(busy)return;me=u;if(!u)return login();const R
  let p=await U(I).get();if(!p.exists){await U(I).set({u:a.u,n:a.n,ph:"",seen:Date.now()});p=await U(I).get()}my=p.data();
  const dv=U(I).collection("dev").doc(dev);await dv.set({n:navigator.userAgent.replace(/.*?\(([^)]*)\).*/,"$1").slice(0,60),at:Date.now()});
  dv.onSnapshot(s=>{if(!s.exists&&!s.metadata.fromCache)au.signOut().then(()=>location.reload())});
- const beat=()=>document.hidden||U(I).update({seen:Date.now()}).catch(()=>{});beat();setInterval(beat,6e4);
+ const beat=()=>document.hidden||U(I).update({seen:localStorage.hs==="1"?0:Date.now()}).catch(()=>{});beat();setInterval(beat,6e4);
  db.collection("cc").where("m","array-contains",I).onSnapshot(s=>{chats=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));chats.forEach(ring);if(view==="list")rows()},err);list()});
 function list(){stop();view="list";A.innerHTML=`<header>${av(my)}<b>Chats</b>${me.email==="mk_ahmed20@chat.invalid"?'<button id="ad">🛡️</button>':""}<button id="set">⚙️</button></header><div class="s"><input id="f" placeholder="পুরো username লিখে Enter চাপুন" autocapitalize="none"><div id="l"></div></div>`;
  $("#set").onclick=settings;if($("#ad"))$("#ad").onclick=admin;$("#f").onchange=async e=>{const s=await db.collection("cu").where("u","==",e.target.value.trim().toLowerCase()).limit(1).get();const d=s.docs[0];if(!d||d.id===I)return alert("পাওয়া যায়নি");open(d.id)};rows()}
@@ -59,14 +81,15 @@ async function rows(){const l=await Promise.all(chats.map(async c=>{const o=c.m.
  $("#l").innerHTML=l.map(({o,c,u})=>`<div class="r" data-o="${x(o)}">${av(u)}<div><b>${x(u.n)}</b><small>${x(c.last)}</small></div>${(c.at||0)>(c.read?.[I]||0)?"🔵":""}</div>`).join("")||"<p>username খুঁজে প্রথম মেসেজ পাঠান।</p>";
  document.querySelectorAll("[data-o]").forEach(e=>e.onclick=()=>open(e.dataset.o))}
 async function open(o){stop();view=o;const id=cid(o),c=C(id);
- A.innerHTML=`<header><button id="bk">‹</button><b id="h"></b><button id="au">📞</button><button id="vd">🎥</button><button id="bl">🚫</button></header><div class="s" id="ms"></div><footer><button id="fb">📎</button><input type="file" id="fi" hidden><button id="mic">🎤</button><input id="t" placeholder="Message" maxlength="2000"><button class="p" id="go">➤</button></footer>`;
+ A.innerHTML=`<header><button id="bk">‹</button><b id="h"></b><button id="se">🔍</button><button id="au">📞</button><button id="vd">🎥</button><button id="bl">🚫</button></header><div class="s" id="ms"></div><footer><button id="fb">📎</button><input type="file" id="fi" hidden><button id="mic">🎤</button><input id="t" placeholder="Message" maxlength="2000"><button class="p" id="go">➤</button></footer>`;
  let other={},info={},msgs=[];
  const head=()=>{$("#h").innerHTML=`${x(other.n)}<br><small>${info.typ?.[o]>Date.now()-4000?"লিখছে…":Date.now()-other.seen<13e4?"🟢 online":"@"+x(other.u)}</small>`};
- const draw=()=>{const box=$("#ms");box.innerHTML=msgs.map(m=>{const d=/^data:/.test(m.d)?x(m.d):"";return`<div class="g ${m.f===I?"me":""}" data-m="${m.id}">${m.k==="img"?`<img src="${d}">`:m.k==="voice"?`<audio controls src="${d}"></audio>`:m.k==="file"?`<a href="${d}" download="${x(m.t)}">📄 ${x(m.t)}</a>`:x(m.t)}${m.r?" "+Object.values(m.r).map(x).join(""):""}</div>`}).join("")+(msgs.at(-1)?.f===I&&info.read?.[o]>=msgs.at(-1).at?`<small style="display:block;text-align:right">দেখেছে ✓</small>`:"");box.scrollTop=1e9;
-  box.querySelectorAll("[data-m]").forEach(e=>e.ondblclick=()=>{const m=msgs.find(z=>z.id===e.dataset.m),r=c.collection("msg").doc(m.id);if(m.f===I){if(confirm("সবার কাছ থেকে মুছবেন?"))r.delete().catch(err)}else r.update({["r."+I]:"❤️"}).catch(err)})};
- const send=async(k,t,d="")=>{try{const at=Date.now();await c.set({m:id.split("_"),at,last:k==="text"?t.slice(0,60):"📎 "+k,read:{[I]:at}},{merge:true});await c.collection("msg").add({f:I,k,t,d,at})}catch(e){err(e)}};
+ const draw=()=>{const box=$("#ms");box.innerHTML=msgs.map(m=>{const d=/^data:/.test(m.d)?x(m.d):"";return`<div class="g ${m.f===I?"me":""}" data-m="${m.id}">${m.q?`<small class="qt">${x(m.q)}</small>`:""}${m.k==="img"?`<img src="${d}">`:m.k==="voice"?`<audio controls src="${d}"></audio>`:m.k==="file"?`<a href="${d}" download="${x(m.t)}">📄 ${x(m.t)}</a>`:x(m.t)}${m.ed?" <small>(বদলানো)</small>":""}${m.r?" "+Object.values(m.r).map(x).join(""):""}</div>`}).join("")+(msgs.at(-1)?.f===I&&info.read?.[o]>=msgs.at(-1).at?`<small style="display:block;text-align:right">দেখেছে ✓</small>`:"");box.scrollTop=1e9;
+  box.querySelectorAll("[data-m]").forEach(e=>e.onclick=ev=>{if(ev.target.closest("a,audio"))return;const m=msgs.find(z=>z.id===e.dataset.m);sheet(m,c.collection("msg").doc(m.id),t=>{rep=t;$("#t").placeholder="উত্তর: "+t;$("#t").focus()})})};
+ let rep="";
+ const send=async(k,t,d="")=>{try{const at=Date.now();await c.set({m:id.split("_"),at,last:k==="text"?t.slice(0,60):"📎 "+k,read:{[I]:at}},{merge:true});await c.collection("msg").add({f:I,k,t,d,at,...(rep?{q:rep}:{})});rep="";$("#t").placeholder="Message"}catch(e){err(e)}};
  const url=f=>new Promise(r=>{const q=new FileReader;q.onload=()=>r(q.result);q.readAsDataURL(f)});
- $("#bk").onclick=list;$("#go").onclick=()=>{const t=$("#t").value.trim();if(t){$("#t").value="";send("text",t)}};$("#t").onkeydown=e=>{if(e.key==="Enter")$("#go").click()};
+ $("#se").onclick=()=>{const k=(prompt("কী খুঁজবেন?")||"").toLowerCase();document.querySelectorAll(".g").forEach(e=>e.style.display=e.textContent.toLowerCase().includes(k)?"":"none")};$("#bk").onclick=list;$("#go").onclick=()=>{const t=$("#t").value.trim();if(t){$("#t").value="";send("text",t)}};$("#t").onkeydown=e=>{if(e.key==="Enter")$("#go").click()};
  let last=0;$("#t").oninput=()=>{if(Date.now()-last>3000){last=Date.now();c.update({["typ."+I]:last}).catch(()=>{})}};
  $("#fb").onclick=()=>$("#fi").click();$("#fi").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.type.startsWith("image/")){const i=await createImageBitmap(f),s=Math.min(1,1100/Math.max(i.width,i.height)),v=document.createElement("canvas");v.width=i.width*s;v.height=i.height*s;v.getContext("2d").drawImage(i,0,0,v.width,v.height);return send("img","",v.toDataURL("image/jpeg",.7))}if(f.size>7e5)return alert("ফাইল/ভিডিও সর্বোচ্চ 700 KB");send("file",f.name.slice(0,100),await url(f))};
  let rec;$("#mic").onclick=async()=>{if(rec){rec.stop();return}const s=await navigator.mediaDevices.getUserMedia({audio:true}),p=[];rec=new MediaRecorder(s,{audioBitsPerSecond:24000});rec.ondataavailable=e=>p.push(e.data);rec.onstop=async()=>{s.getTracks().forEach(t=>t.stop());rec=null;$("#mic").textContent="🎤";const d=await url(new Blob(p,{type:"audio/webm"}));d.length<95e4?send("voice","",d):alert("Voice অনেক বড়")};rec.start();$("#mic").textContent="⏹️"};
@@ -89,4 +112,24 @@ async function settings(){stop();view="set";const d=await U(I).collection("dev")
  $("#cp").onclick=async()=>{try{const n=$("#np").value;if(n.length<8)return alert("কমপক্ষে ৮ অক্ষর");await me.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(me.email,$("#op").value));await me.updatePassword(n);alert("বদলানো হয়েছে")}catch(e){err(e)}};
  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{await U(I).collection("dev").doc(b.dataset.d).delete();settings()});
  $("#out").onclick=async()=>{await U(I).collection("dev").doc(dev).delete().catch(()=>{});await au.signOut();location.reload()}}
+function sheet(m,ref,reply){const mine=m.f===I,o=document.createElement("div");o.className="ov";const txt=m.k==="text"?m.t:"📎 "+m.k;
+ o.innerHTML=`<div><div class="em">${["❤️","😂","😮","😢","😡","👍"].map(e=>`<button data-e="${e}">${e}</button>`).join("")}</div>${[["rp","↩️ উত্তর"],["cp","📋 কপি"],["fw","↪️ Forward"],...(mine&&m.k==="text"?[["ed","✏️ বদলান"]]:[]),...(mine?[["dl","🗑️ সবার কাছ থেকে মুছুন"]]:[])].map(b=>`<button class="w" data-a="${b[0]}">${b[1]}</button>`).join("")}</div>`;document.body.append(o);
+ o.onclick=async ev=>{const b=ev.target.closest("button");if(!b){if(ev.target===o)o.remove();return}o.remove();try{const a=b.dataset.a;if(b.dataset.e)await ref.update({["r."+I]:b.dataset.e});else if(a==="rp")reply(txt.slice(0,80));else if(a==="cp")await navigator.clipboard.writeText(m.t||"");else if(a==="fw")forward(m);else if(a==="ed"){const t=(prompt("নতুন লেখা",m.t)||"").trim();if(t)await ref.update({t:t.slice(0,2000),ed:true})}else if(a==="dl"&&confirm("মুছবেন?"))await ref.delete()}catch(e){err(e)}}}
+async function forward(m){const n=(prompt("যাকে পাঠাবেন তার username")||"").trim().toLowerCase();if(!n)return;const d=(await db.collection("cu").where("u","==",n).limit(1).get()).docs[0];if(!d||d.id===I)return alert("পাওয়া যায়নি");const c=C(cid(d.id)),at=Date.now();await c.set({m:cid(d.id).split("_"),at,last:"↪️ Forward",read:{[I]:at}},{merge:true});await c.collection("msg").add({f:I,k:m.k,t:m.t,d:m.d,at});alert("পাঠানো হয়েছে")}
+const baseLogin=login;login=function(){baseLogin();$("h1").insertAdjacentHTML("afterend",`<div class="tabs"><button data-b="0">Login</button><button data-b="1">নতুন account</button><button data-b="2">Password</button></div>`);
+ $("#w").insertAdjacentHTML("afterend",`<div id="st"></div><input id="wc" type="password" placeholder="Password আবার লিখুন"><button id="eye">👁️ Password দেখুন</button>`);
+ const tab=t=>{document.querySelectorAll("[data-b]").forEach(b=>b.className=+b.dataset.b===t?"p":"");const on={u:1,w:1,eye:1,n:t===1,wc:t===1,st:t===1,w2:t===2,in:t===0,up:t===1,ch:t===2,fg:t===2};for(const k in on)$("#"+k).style.display=on[k]?"":"none";$("#w").placeholder=t===2?"বর্তমান password (জানা থাকলে)":"Password"};
+ document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>tab(+b.dataset.b));tab(0);
+ $("#eye").onclick=()=>["w","w2","wc"].forEach(k=>$("#"+k).type=$("#"+k).type==="password"?"text":"password");
+ $("#w").oninput=()=>{const v=$("#w").value,n=[v.length>=8,v.length>=12,/\d/.test(v),/[^a-z0-9]/i.test(v)].filter(Boolean).length;$("#st").style.width=n*25+"%";$("#st").style.background=["#e11d48","#e11d48","#f59e0b","#84cc16","#10b981"][n]};
+ const up=$("#up").onclick;$("#up").onclick=()=>$("#w").value===$("#wc").value?up():alert("দুটো password মেলেনি")};
+const wall=()=>{document.body.style.zoom=localStorage.zm||1;$("#wp")?.remove();if(localStorage.wp)document.head.insertAdjacentHTML("beforeend",`<style id="wp">#ms{background:${localStorage.wp}}</style>`)};wall();
+const hash=async p=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p)))].join(",");
+const baseSet=settings;settings=async function(){await baseSet();$("#out").insertAdjacentHTML("beforebegin",`<h3>চেহারা ও গোপনীয়তা</h3><button class="w" id="wl">🖼️ Chat wallpaper বদলান</button><button class="w" id="fs">🔠 লেখার আকার বদলান</button><button class="w" id="ls">👻 Last seen: ${localStorage.hs==="1"?"লুকানো":"দেখা যায়"}</button><button class="w" id="pn">🔒 App lock: ${localStorage.pin?"চালু":"বন্ধ"}</button>`);
+ $("#wl").onclick=()=>{const l=["","linear-gradient(160deg,#6d5dfc33,#ff5fa233)","linear-gradient(160deg,#00c6a733,#0984e333)","radial-gradient(#8884 1px,transparent 1px) 0 0/18px 18px","linear-gradient(160deg,#ff9f4333,#ee525333)"];localStorage.wp=l[(l.indexOf(localStorage.wp||"")+1)%l.length];wall();alert("Wallpaper বদলেছে")};
+ $("#fs").onclick=()=>{const z=["1","1.12","1.25","0.9"];localStorage.zm=z[(z.indexOf(localStorage.zm||"1")+1)%4];wall()};
+ $("#ls").onclick=async()=>{localStorage.hs=localStorage.hs==="1"?"0":"1";await U(I).update({seen:localStorage.hs==="1"?0:Date.now()});settings()};
+ $("#pn").onclick=async()=>{if(localStorage.pin)localStorage.removeItem("pin");else{const p=prompt("৪-৬ সংখ্যার PIN দিন");if(!/^\d{4,6}$/.test(p||""))return;localStorage.pin=await hash(p)}settings()}};
+if(localStorage.pin){const l=document.createElement("div");l.id="lock";l.innerHTML=`<h1>🔒</h1><input id="pi" type="password" inputmode="numeric" placeholder="PIN"><button class="p w" id="pg">খুলুন</button><button class="w" id="pf2">PIN ভুলে গেছি (log out)</button>`;document.body.append(l);
+ $("#pg").onclick=async()=>await hash($("#pi").value)===localStorage.pin?l.remove():alert("ভুল PIN");$("#pf2").onclick=async()=>{await au.signOut();localStorage.removeItem("pin");location.reload()}}
 </script></body></html>
