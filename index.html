@@ -4,544 +4,196 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1021">
-<title>MK Chat Pro</title>
+<title>MK Chat Live</title>
 <style>
 :root{
-  --bg:#0b1021;
-  --surface:#121933;
-  --surface-2:#192345;
-  --glass:rgba(18,25,51,.76);
-  --ink:#f3f6ff;
-  --muted:#9aa7cc;
-  --line:rgba(255,255,255,.10);
-  --accent:#4f7cff;
-  --accent-2:#a855f7;
-  --ok:#10b981;
-  --warn:#f59e0b;
-  --bad:#ef4444;
-  --bub-in:#192345;
-  --bub-out:linear-gradient(135deg,#4f7cff,#8b5cf6);
-}
-.light{
-  --bg:#eef2f9;
-  --surface:#ffffff;
-  --surface-2:#f4f6fb;
-  --glass:rgba(255,255,255,.82);
-  --ink:#0f172a;
-  --muted:#64748b;
-  --line:rgba(15,23,42,.10);
-  --bub-in:#ffffff;
-  --bub-out:linear-gradient(135deg,#2563eb,#7c3aed);
+  --bg:#0b1021;--surface:#121933;--surface-2:#192345;--ink:#f3f6ff;--muted:#9aa7cc;
+  --line:rgba(255,255,255,.12);--accent:#4f7cff;--accent-2:#a855f7;--ok:#10b981;--bad:#ef4444
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-body{
-  background:
-    radial-gradient(55% 45% at 15% 0%,color-mix(in srgb,var(--accent) 26%,transparent),transparent),
-    radial-gradient(55% 45% at 90% 100%,color-mix(in srgb,var(--accent-2) 22%,transparent),transparent),
-    var(--bg);
-}
-#app{
-  max-width:680px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;
-  background:var(--glass);backdrop-filter:blur(20px);border-left:1px solid var(--line);border-right:1px solid var(--line);
-  position:relative;overflow:hidden
-}
-.topbar{
-  display:flex;align-items:center;gap:10px;padding:12px 14px;
-  background:var(--surface);border-bottom:1px solid var(--line);z-index:4
-}
-.topbar h1,.topbar b{margin:0;font-size:16px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topbar small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
-.icon-btn{
-  border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
-  border-radius:12px;padding:8px 10px;cursor:pointer;font:inherit;font-size:14px;
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s
-}
-.icon-btn:active{transform:scale(.94)}
-.btn{
-  border:0;border-radius:14px;padding:11px 14px;font:inherit;font-weight:600;
-  cursor:pointer;background:var(--surface-2);color:var(--ink);transition:.15s
-}
+#app{max-width:680px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--surface);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.topbar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scroll{flex:1;overflow:auto;padding:14px}
+.card{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:6px 0}
+.btn{border:0;border-radius:12px;padding:11px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--surface-2);color:var(--ink)}
 .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
-.btn.danger{background:color-mix(in srgb,var(--bad) 18%,var(--surface-2));color:#fca5a5;border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
 .btn.full{width:100%;margin:5px 0}
-.scroll{flex:1;overflow:auto;padding:12px 14px 88px}
-.card{
-  background:var(--surface);border:1px solid var(--line);border-radius:16px;
-  padding:12px;margin-bottom:10px
-}
-.row{
-  display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;
-  background:var(--surface);border:1px solid var(--line);margin-bottom:8px;cursor:pointer;transition:.15s
-}
-.row:hover{border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
-.row .meta-col{flex:1;min-width:0}
-.row .title{font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px}
-.row .sub{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.badge{
-  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
-  font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px
-}
-.avatar{
-  width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;
-  font-weight:700;font-size:17px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2)) center/cover;
-  position:relative;border:2px solid var(--line)
-}
-.avatar.online::after{
-  content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;
-  background:var(--ok);border:2px solid var(--surface)
-}
-.active-strip{display:flex;gap:12px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}
-.active-strip::-webkit-scrollbar{display:none}
-.active-item{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:60px;cursor:pointer;font-size:11.5px;color:var(--muted)}
-.active-item span{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.input{
-  width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);
-  background:var(--surface);color:var(--ink);font:inherit;margin:5px 0
-}
-.input:focus{outline:none;border-color:var(--accent)}
-.msg-wrap{display:flex;flex-direction:column;gap:4px}
-.date-pill{align-self:center;font-size:11px;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:3px 10px;border-radius:999px;margin:8px 0}
-.bubble{
-  max-width:78%;width:fit-content;padding:9px 13px;border-radius:18px 18px 18px 5px;
-  background:var(--bub-in);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;
-  cursor:pointer;position:relative
-}
-.bubble.me{
-  margin-left:auto;background:var(--bub-out);color:#fff;border:0;border-radius:18px 18px 5px 18px
-}
-.bubble .quote{
-  display:block;font-size:12px;opacity:.8;border-left:2.5px solid currentColor;padding-left:7px;margin-bottom:4px
-}
-.bubble .time{display:flex;justify-content:flex-end;gap:4px;font-size:10.5px;opacity:.72;margin-top:3px}
-.bubble .rx{display:inline-flex;gap:3px;margin-left:6px;font-size:12px}
-.composer{
-  display:flex;align-items:center;gap:8px;padding:8px 10px;
-  background:var(--surface);border-top:1px solid var(--line);
-  padding-bottom:calc(8px + env(safe-area-inset-bottom))
-}
+.row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:8px;cursor:pointer}
+.row .meta{flex:1;min-width:0}
+.row small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble{max-width:78%;width:fit-content;padding:9px 13px;border-radius:16px;background:var(--surface-2);border:1px solid var(--line);margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.me{margin-left:auto;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border:0}
+.composer{display:flex;gap:8px;padding:10px;background:var(--surface-2);border-top:1px solid var(--line)}
 .composer input{flex:1;margin:0;border-radius:999px;padding:10px 14px}
-.reply-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:8px 14px;background:var(--surface-2);border-top:1px solid var(--line);font-size:12.5px
-}
-.bottom-nav{
-  position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:6px;
-  background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px;
-  box-shadow:0 12px 30px rgba(0,0,0,.28);z-index:5
-}
-.bottom-nav button{
-  flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;
-  font-weight:600;padding:9px 6px;border-radius:14px;cursor:pointer
-}
-.bottom-nav button.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
-.sheet{
-  position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center;z-index:30
-}
-.sheet-panel{
-  width:100%;max-width:680px;background:var(--surface);border-top:1px solid var(--line);
-  border-radius:24px 24px 0 0;padding:16px
-}
-.emoji-row{display:flex;justify-content:space-between;gap:6px;margin-bottom:10px}
-.emoji-row button{flex:1;font-size:22px;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer}
-.ghost-banner{
-  background:color-mix(in srgb,var(--warn) 18%,var(--surface));
-  border-bottom:1px solid color-mix(in srgb,var(--warn) 40%,transparent);
-  color:#fde68a;padding:7px 14px;font-size:12px;text-align:center;font-weight:600
-}
-.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.pill{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:12.5px;cursor:pointer}
-.pill.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--surface-2))}
-.empty{text-align:center;color:var(--muted);padding:32px 12px}
-.toast{
-  position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0f172a;color:#fff;
-  padding:8px 14px;border-radius:999px;font-size:12.5px;z-index:60;border:1px solid var(--line)
-}
+.err{color:#fca5a5;font-size:13px;margin-top:6px}
 </style>
 </head>
 <body>
 <div id="app"></div>
-
-<!-- Optional Firebase SDKs (auto-enabled when config.js provides CFG) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),APP=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const toast=msg=>{const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),1800)};
+const cfg=window.CFG||window.FIREBASE_CONFIG;
 
-// ===== Theme & Accent Presets =====
-const ACCENTS=[
-  ["Cobalt","#4f7cff","#a855f7"],
-  ["Emerald","#10b981","#06b6d4"],
-  ["Rose","#f43f5e","#fb923c"],
-  ["Amber","#f59e0b","#ef4444"]
-];
-const applyTheme=()=>{
-  document.documentElement.classList.toggle("light",localStorage.mk_light==="1");
-  const [a,b]=(localStorage.mk_accent||"#4f7cff,#a855f7").split(",");
-  document.documentElement.style.setProperty("--accent",a);
-  document.documentElement.style.setProperty("--accent-2",b);
-};
-applyTheme();
+if(!cfg || !cfg.apiKey || String(cfg.apiKey).startsWith("YOUR_")){
+  APP.innerHTML=`<div class="topbar"><b>MK Chat Live</b></div><div class="scroll"><div class="card">
+    <h3>config.js missing or incomplete</h3>
+    <p style="color:var(--muted)">Demo mode disabled. Add real Firebase Web App credentials in <code>config.js</code> next to <code>index.html</code> and reload.</p>
+  </div></div>`;
+  throw new Error("Missing Firebase CFG");
+}
 
-// ===== Storage Adapter (Firestore if CFG exists, otherwise Local Demo Mode) =====
-const STORE_KEY="mk_chat_pro_v1";
-const seed=()=>{
-  const now=Date.now();
-  return {
-    mode:"demo",
-    me:{id:"boss",name:"MK Ahmed",user:"mk_ahmed20",role:"admin",bio:"Founder & Admin",seen:now},
-    users:[
-      {id:"boss",name:"MK Ahmed",user:"mk_ahmed20",role:"admin",bio:"Founder & Admin",seen:now,ok:true},
-      {id:"u1",name:"Nadia Rahman",user:"nadia_r",role:"user",bio:"HSC Science",seen:now-20000,ok:true},
-      {id:"u2",name:"Rafiq Hasan",user:"rafiq_h",role:"user",bio:"Designer",seen:now-3600000,ok:true},
-      {id:"u3",name:"Sadia Islam",user:"sadia_i",role:"user",bio:"Pending approval",seen:now-900000,ok:false}
-    ],
-    chats:[
-      {
-        id:"c_boss_u1",type:"dm",members:["boss","u1"],name:"Nadia Rahman",pinned:true,muted:false,unread:2,
-        last:"আজকের নোটগুলো পাঠিয়ে দিও",at:now-120000,
-        msgs:[
-          {id:"m1",from:"u1",text:"ভাইয়া, কেমন আছেন?",at:now-86400000*1.1,rx:{}},
-          {id:"m2",from:"boss",text:"আলহামদুলিল্লাহ, ভালো। তুমি?",at:now-3600000,rx:{"boss":"👍"},seen:true},
-          {id:"m3",from:"u1",text:"আজকের নোটগুলো পাঠিয়ে দিও",at:now-120000,rx:{}}
-        ]
-      },
-      {
-        id:"g_core",type:"group",members:["boss","u1","u2"],name:"MK Core Squad",pinned:false,muted:false,unread:0,
-        last:"নতুন থিমটা দারুণ লাগছে",at:now-5400000,
-        msgs:[
-          {id:"gm1",from:"u2",text:"নতুন থিমটা দারুণ লাগছে",at:now-5400000,rx:{"u1":"❤️"}}
-        ]
-      }
-    ],
-    ghostAudit:[]
+const app=firebase.apps.find(a=>a.name==="mk_live")||firebase.initializeApp(cfg,"mk_live");
+const auth=app.auth(),db=app.firestore();
+let me=null,chats=[],activeChat=null,unsubChats=null,unsubMsgs=null,ghostTarget=null;
+
+const cidOf=other=>[me.uid,other].sort().join("_");
+const isBoss=()=>me && me.email==="mk_ahmed20@chat.invalid";
+
+function renderAuth(errMsg=""){
+  APP.innerHTML=`<div class="topbar"><b>MK Chat Live Login</b></div><div class="scroll"><div class="card">
+    <h3>Sign in / Register</h3>
+    <input class="input" id="em" placeholder="Email (e.g. mk_ahmed20@chat.invalid)">
+    <input class="input" id="pw" type="password" placeholder="Password (min 8 chars)">
+    <button class="btn primary full" id="loginBtn">Log in</button>
+    <button class="btn full" id="regBtn">Create account (pending approval)</button>
+    ${errMsg?`<div class="err">${esc(errMsg)}</div>`:""}
+  </div></div>`;
+  $("#loginBtn").onclick=async()=>{
+    try{await auth.signInWithEmailAndPassword($("#em").value.trim(),$("#pw").value)}
+    catch(e){renderAuth(e.message)}
   };
-};
-let DB=(()=>{try{return JSON.parse(localStorage.getItem(STORE_KEY))||seed()}catch{return seed()}})();
-const saveDB=()=>localStorage.setItem(STORE_KEY,JSON.stringify(DB));
+  $("#regBtn").onclick=async()=>{
+    const em=$("#em").value.trim().toLowerCase(),pw=$("#pw").value;
+    if(!em.endsWith("@chat.invalid"))return renderAuth("Use *@chat.invalid email format");
+    try{
+      const cred=await auth.createUserWithEmailAndPassword(em,pw);
+      const u=em.split("@")[0];
+      await db.collection("acc").doc(cred.user.uid).set({
+        u,n:u,pid:cred.user.uid,ok:false,reset:false,e:em,at:Date.now()
+      });
+    }catch(e){renderAuth(e.message)}
+  };
+}
 
-let state={tab:"chats",chatId:null,ghostUserId:null,ghostChatId:null,replyTo:null,search:"",filter:"all",hiddenMsg:new Set(),starred:new Set()};
-const userById=id=>DB.users.find(u=>u.id===id)||{id,name:id,user:id,seen:0};
-const isOnline=u=>Date.now()-(u.seen||0)<130000;
-const avatar=(u,showOn=true)=>`<div class="avatar ${showOn&&isOnline(u)?"online":""}">${esc((u.name||"?")[0].toUpperCase())}</div>`;
-const fmtTime=ts=>new Date(ts||Date.now()).toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"});
-const fmtDay=ts=>{
-  const d=new Date(ts||Date.now()),t=new Date(),y=new Date(Date.now()-864e5);
-  if(d.toDateString()===t.toDateString())return"আজকে";
-  if(d.toDateString()===y.toDateString())return"গতকাল";
-  return d.toLocaleDateString("bn-BD",{day:"numeric",month:"short"});
-};
-
-const navHTML=active=>`
-  <nav class="bottom-nav">
-    <button class="${active==="chats"?"active":""}" data-nav="chats">💬 চ্যাট</button>
-    <button class="${active==="people"?"active":""}" data-nav="people">👥 পিপল</button>
-    <button class="${active==="saved"?"active":""}" data-nav="saved">⭐ সেভড</button>
-    <button class="${active==="admin"?"active":""}" data-nav="admin">🛡️ অ্যাডমিন</button>
-    <button class="${active==="settings"?"active":""}" data-nav="settings">⚙️ সেটিংস</button>
-  </nav>
-`;
-const bindNav=()=>document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{state.tab=b.dataset.nav;render()});
-
-function render(){
-  if(state.ghostChatId)return renderGhostChat();
-  if(state.ghostUserId)return renderGhostUser();
-  if(state.chatId)return renderChat();
-  if(state.tab==="people")return renderPeople();
-  if(state.tab==="saved")return renderSaved();
-  if(state.tab==="admin")return renderAdmin();
-  if(state.tab==="settings")return renderSettings();
-  renderChats();
+function renderWait(accData){
+  APP.innerHTML=`<div class="topbar"><b>Approval Pending</b></div><div class="scroll"><div class="card">
+    <h3>Waiting for Admin</h3>
+    <p style="color:var(--muted)">Account <b>${esc(accData?.u||me.email)}</b> is waiting for approval from <code>mk_ahmed20</code>.</p>
+    <button class="btn full" id="outBtn">Log out</button>
+  </div></div>`;
+  $("#outBtn").onclick=()=>auth.signOut();
 }
 
 function renderChats(){
-  const list=DB.chats
-    .filter(c=>c.members.includes(DB.me.id))
-    .filter(c=>state.filter==="all"||(state.filter==="groups"&&c.type==="group")||(state.filter==="unread"&&c.unread>0))
-    .filter(c=>!state.search||(c.name||"").toLowerCase().includes(state.search.toLowerCase())||(c.last||"").toLowerCase().includes(state.search.toLowerCase()))
-    .sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(b.at||0)-(a.at||0));
-
-  const onlineUsers=DB.users.filter(u=>u.id!==DB.me.id&&isOnline(u));
-  APP.innerHTML=`
-    <div class="topbar">
-      ${avatar(DB.me,true)}
-      <div><b>MK Chat Pro</b><small>@${esc(DB.me.user)} • ${DB.mode==="demo"?"Demo/Local":"Firestore"}</small></div>
-      <button class="icon-btn" id="newGroupBtn" title="নতুন গ্রুপ">+ গ্রুপ</button>
-    </div>
-    <div class="scroll">
-      <div class="active-strip">
-        ${onlineUsers.map(u=>`<div class="active-item" data-dm="${u.id}">${avatar(u,true)}<span>${esc(u.name.split(" ")[0])}</span></div>`).join("")}
-      </div>
-      <input class="input" id="searchInput" placeholder="চ্যাট বা মেসেজ খুঁজুন..." value="${esc(state.search)}">
-      <div class="pill-row">
-        <button class="pill ${state.filter==="all"?"active":""}" data-f="all">সব</button>
-        <button class="pill ${state.filter==="unread"?"active":""}" data-f="unread">অপঠিত</button>
-        <button class="pill ${state.filter==="groups"?"active":""}" data-f="groups">গ্রুপ</button>
-      </div>
-      ${list.map(c=>`
-        <div class="row" data-open="${c.id}">
-          ${avatar({name:c.name,seen:c.type==="dm"?userById(c.members.find(m=>m!==DB.me.id)).seen:Date.now()},c.type==="dm")}
-          <div class="meta-col">
-            <div class="title">${c.pinned?"📌 ":""}${esc(c.name)} ${c.type==="group"?'<span class="badge">গ্রুপ</span>':""}</div>
-            <div class="sub">${esc(c.last||"")}</div>
-          </div>
-          ${c.unread?`<span class="badge">${c.unread}</span>`:""}
-          <button class="icon-btn" data-pin="${c.id}" title="Pin">${c.pinned?"📍":"📌"}</button>
-        </div>
-      `).join("")||'<div class="empty">কোনো চ্যাট পাওয়া যায়নি।</div>'}
-    </div>
-    ${navHTML("chats")}
-  `;
-  bindNav();
-  $("#searchInput").oninput=e=>{state.search=e.target.value;renderChats()};
-  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{state.filter=b.dataset.f;renderChats()});
-  document.querySelectorAll("[data-open]").forEach(r=>r.onclick=()=>{
-    const c=DB.chats.find(x=>x.id===r.dataset.open);
-    if(c){c.unread=0;saveDB();state.chatId=c.id;state.replyTo=null;render()}
-  });
-  document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=ev=>{
-    ev.stopPropagation();
-    const c=DB.chats.find(x=>x.id===b.dataset.pin);
-    if(c){c.pinned=!c.pinned;saveDB();renderChats()}
-  });
-  document.querySelectorAll("[data-dm]").forEach(el=>el.onclick=()=>openOrCreateDM(el.dataset.dm));
-  $("#newGroupBtn").onclick=()=>{
-    const name=prompt("গ্রুপের নাম লিখুন:");
-    if(!name||!name.trim())return;
-    const id="g_"+Date.now();
-    DB.chats.unshift({id,type:"group",members:DB.users.filter(u=>u.ok).map(u=>u.id),name:name.trim(),pinned:false,muted:false,unread:0,last:"গ্রুপ তৈরি হয়েছে",at:Date.now(),msgs:[]});
-    saveDB();state.chatId=id;render();
-  };
-}
-
-function openOrCreateDM(uid){
-  let c=DB.chats.find(x=>x.type==="dm"&&x.members.includes(DB.me.id)&&x.members.includes(uid));
-  if(!c){
-    const u=userById(uid);
-    c={id:"dm_"+[DB.me.id,uid].sort().join("_"),type:"dm",members:[DB.me.id,uid],name:u.name,pinned:false,muted:false,unread:0,last:"",at:Date.now(),msgs:[]};
-    DB.chats.unshift(c);saveDB();
-  }
-  state.chatId=c.id;render();
-}
-
-function renderChat(){
-  const c=DB.chats.find(x=>x.id===state.chatId);
-  if(!c){state.chatId=null;return render()}
-  let lastDay="";
-  const visible=c.msgs.filter(m=>!state.hiddenMsg.has(m.id));
-  APP.innerHTML=`
-    <div class="topbar">
-      <button class="icon-btn" id="backChat">‹</button>
-      <div><b>${esc(c.name)}</b><small>${c.type==="group"?c.members.length+" জন সদস্য":"Online / Encrypted ready"}</small></div>
-      <button class="icon-btn" id="clearLocal">🧹</button>
-    </div>
-    <div class="scroll msg-wrap" id="msgScroll" style="padding-bottom:16px">
-      ${visible.map(m=>{
-        const day=fmtDay(m.at);
-        const pill=day!==lastDay?`<div class="date-pill">${day}</div>`:"";
-        lastDay=day;
-        const mine=m.from===DB.me.id;
-        const sender=userById(m.from);
-        const rx=Object.values(m.rx||{}).join(" ");
-        const star=state.starred.has(m.id)?"⭐":"";
-        return `${pill}<div class="bubble ${mine?"me":""}" data-mid="${m.id}">
-          ${!mine&&c.type==="group"?`<small style="display:block;opacity:.75;font-weight:700;margin-bottom:2px">${esc(sender.name)}</small>`:""}
-          ${m.quote?`<span class="quote">${esc(m.quote)}</span>`:""}
-          ${esc(m.text)} ${star}${rx?`<span class="rx">${esc(rx)}</span>`:""}
-          <div class="time">${fmtTime(m.at)}${mine?(m.seen?" ✓✓":" ✓"):""}</div>
-        </div>`;
-      }).join("")||'<div class="empty">প্রথম মেসেজ পাঠান।</div>'}
-    </div>
-    ${state.replyTo?`<div class="reply-bar"><span>↩️ ${esc(state.replyTo)}</span><button class="icon-btn" id="cancelRep">✕</button></div>`:""}
-    <form class="composer" id="msgForm">
-      <input id="msgInput" placeholder="মেসেজ লিখুন..." autocomplete="off">
-      <button class="btn primary" type="submit">➤</button>
-    </form>
-  `;
-  const box=$("#msgScroll");box.scrollTop=box.scrollHeight;
-  $("#backChat").onclick=()=>{state.chatId=null;render()};
-  $("#clearLocal").onclick=()=>{if(confirm("এই চ্যাটের লোকাল হাইড লিস্ট রিসেট করবেন?")){state.hiddenMsg.clear();renderChat()}};
-  if($("#cancelRep"))$("#cancelRep").onclick=()=>{state.replyTo=null;renderChat()};
-  $("#msgForm").onsubmit=e=>{
-    e.preventDefault();
-    const inp=$("#msgInput"),txt=inp.value.trim();
-    if(!txt)return;
-    const m={id:"m_"+Date.now(),from:DB.me.id,text:txt,quote:state.replyTo||"",at:Date.now(),rx:{},seen:false};
-    c.msgs.push(m);c.last=txt;c.at=m.at;state.replyTo=null;saveDB();renderChat();
-  };
-  document.querySelectorAll("[data-mid]").forEach(el=>el.onclick=()=>{
-    const m=c.msgs.find(x=>x.id===el.dataset.mid);
-    if(m)openMsgSheet(c,m);
-  });
-}
-
-function openMsgSheet(c,m){
-  const sh=document.createElement("div");sh.className="sheet";
-  sh.innerHTML=`<div class="sheet-panel">
-    <div class="emoji-row">${["❤️","😂","😮","😢","😡","👍"].map(e=>`<button data-e="${e}">${e}</button>`).join("")}</div>
-    <button class="btn full" data-a="reply">↩️ রিপ্লাই</button>
-    <button class="btn full" data-a="star">${state.starred.has(m.id)?"☆ আনস্টার":"⭐ স্টার / সেভ"}</button>
-    <button class="btn full" data-a="copy">📋 কপি</button>
-    <button class="btn full" data-a="hide">🙈 শুধু আমার কাছ থেকে লুকান</button>
-    ${m.from===DB.me.id?`<button class="btn danger full" data-a="del">🗑️ সবার কাছ থেকে মুছুন</button>`:""}
+  if(unsubMsgs){unsubMsgs();unsubMsgs=null}
+  APP.innerHTML=`<div class="topbar">
+    <b>MK Chat Live</b>
+    ${isBoss()?`<button class="btn" id="admBtn">Admin</button>`:""}
+    <button class="btn" id="outBtn">Out</button>
+  </div><div class="scroll">
+    <input class="input" id="newDm" placeholder="Start DM by username (e.g. nadia_r) + Enter">
+    <div id="chatList"></div>
   </div>`;
-  document.body.append(sh);
-  sh.onclick=ev=>{
-    if(ev.target===sh)return sh.remove();
-    const e=ev.target.dataset.e,a=ev.target.dataset.a;
-    if(e){m.rx[DB.me.id]=e;saveDB();toast("রিঅ্যাকশন যুক্ত হয়েছে")}
-    if(a==="reply"){state.replyTo=m.text.slice(0,80)}
-    if(a==="star"){state.starred.has(m.id)?state.starred.delete(m.id):state.starred.add(m.id);toast("আপডেট হয়েছে")}
-    if(a==="copy"){navigator.clipboard?.writeText(m.text);toast("কপি হয়েছে")}
-    if(a==="hide"){state.hiddenMsg.add(m.id);toast("লুকানো হয়েছে")}
-    if(a==="del"){c.msgs=c.msgs.filter(x=>x.id!==m.id);saveDB();toast("মুছে ফেলা হয়েছে")}
-    sh.remove();renderChat();
+  $("#outBtn").onclick=()=>auth.signOut();
+  if($("#admBtn"))$("#admBtn").onclick=renderAdmin;
+  $("#newDm").onchange=async e=>{
+    const uname=e.target.value.trim().toLowerCase();
+    if(!uname)return;
+    const snap=await db.collection("cu").where("u","==",uname).limit(1).get();
+    if(snap.empty)return alert("User not found in cu/");
+    openChat(cidOf(snap.docs[0].id),uname);
   };
+  const box=$("#chatList");
+  box.innerHTML=chats.map(c=>{
+    const other=(c.m||[]).find(x=>x!==me.uid)||c.id;
+    return`<div class="row" data-cid="${esc(c.id)}" data-other="${esc(other)}"><div class="meta"><b>${esc(other)}</b><small>${esc(c.last||"")}</small></div></div>`;
+  }).join("")||`<div class="card" style="color:var(--muted)">No live chats yet.</div>`;
+  box.querySelectorAll("[data-cid]").forEach(r=>r.onclick=()=>openChat(r.dataset.cid,r.dataset.other));
 }
 
-function renderPeople(){
-  APP.innerHTML=`
-    <div class="topbar"><b>পিপল</b></div>
-    <div class="scroll">
-      ${DB.users.filter(u=>u.id!==DB.me.id).map(u=>`
-        <div class="row" data-dm="${u.id}">
-          ${avatar(u,true)}
-          <div class="meta-col">
-            <div class="title">${esc(u.name)} ${u.ok?"":'<span class="badge">Pending</span>'}</div>
-            <div class="sub">@${esc(u.user)} • ${esc(u.bio||"")}</div>
-          </div>
-          <button class="icon-btn">মেসেজ</button>
-        </div>
-      `).join("")}
-    </div>
-    ${navHTML("people")}
-  `;
-  bindNav();
-  document.querySelectorAll("[data-dm]").forEach(r=>r.onclick=()=>openOrCreateDM(r.dataset.dm));
-}
-
-function renderSaved(){
-  const items=[];
-  DB.chats.forEach(c=>c.msgs.forEach(m=>{if(state.starred.has(m.id))items.push({c,m})}));
-  APP.innerHTML=`
-    <div class="topbar"><b>স্টার্ড মেসেজ</b></div>
-    <div class="scroll">
-      ${items.map(({c,m})=>`<div class="card"><b>${esc(c.name)}</b><div style="margin-top:4px">${esc(m.text)}</div><small style="color:var(--muted)">${fmtTime(m.at)}</small></div>`).join("")||'<div class="empty">কোনো সেভড মেসেজ নেই।</div>'}
-    </div>
-    ${navHTML("saved")}
-  `;
-  bindNav();
-}
-
-function renderAdmin(){
-  const users=DB.users.filter(u=>u.id!==DB.me.id);
-  APP.innerHTML=`
-    <div class="topbar"><b>অ্যাডমিন ও Ghost Mode</b></div>
-    <div class="scroll">
-      <div class="card">
-        <b>Ghost Mode Policy</b>
-        <p class="sub" style="white-space:normal;margin-top:4px">👁️ বাটনে চাপলে read-only ভিউ খুলবে — কোনো seen/read/typ আপডেট হবে না।</p>
-      </div>
-      ${users.map(u=>`
-        <div class="row">
-          ${avatar(u,false)}
-          <div class="meta-col">
-            <div class="title">${esc(u.name)}</div>
-            <div class="sub">@${esc(u.user)} • ${u.ok?"অনুমোদিত":"অপেক্ষমাণ"}</div>
-          </div>
-          <button class="icon-btn" data-ghost="${u.id}" title="Ghost Mode">👁️</button>
-          <button class="icon-btn" data-toggle="${u.id}">${u.ok?"বন্ধ":"অনুমতি"}</button>
-        </div>
-      `).join("")}
-    </div>
-    ${navHTML("admin")}
-  `;
-  bindNav();
-  document.querySelectorAll("[data-ghost]").forEach(b=>b.onclick=()=>{
-    DB.ghostAudit.unshift({at:Date.now(),target:b.dataset.ghost});saveDB();
-    state.ghostUserId=b.dataset.ghost;render();
+function openChat(chatId,title,readOnly=false){
+  activeChat={chatId,title,readOnly};
+  APP.innerHTML=`<div class="topbar">
+    <button class="btn" id="bk">‹</button>
+    <b>${readOnly?"👻 ":""}${esc(title)}</b>
+  </div><div class="scroll" id="msgs"></div>
+  ${readOnly?"":`<form class="composer" id="f"><input id="t" placeholder="Message..." autocomplete="off"><button class="btn primary">Send</button></form>`}`;
+  $("#bk").onclick=()=>{activeChat=null;ghostTarget=null;renderChats()};
+  if(unsubMsgs){unsubMsgs();unsubMsgs=null}
+  unsubMsgs=db.collection("cc").doc(chatId).collection("msg").orderBy("at").limitToLast(80).onSnapshot(snap=>{
+    const box=$("#msgs");if(!box)return;
+    box.innerHTML=snap.docs.map(d=>{
+      const m=d.data()||{};
+      const mine=m.f===me.uid;
+      return`<div class="bubble ${mine?"me":""}">${esc(m.t||"")}</div>`;
+    }).join("")||`<div style="color:var(--muted);text-align:center">No messages</div>`;
+    box.scrollTop=box.scrollHeight;
   });
-  document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>{
-    const u=userById(b.dataset.toggle);u.ok=!u.ok;saveDB();renderAdmin();
-  });
-}
-
-function renderGhostUser(){
-  const u=userById(state.ghostUserId);
-  const cs=DB.chats.filter(c=>c.members.includes(u.id));
-  APP.innerHTML=`
-    <div class="ghost-banner">👻 GHOST MODE ACTIVE — Read-Only (No Read/Seen/Typing Writes)</div>
-    <div class="topbar">
-      <button class="icon-btn" id="gBack">‹</button>
-      <b>${esc(u.name)} (@${esc(u.user)})</b>
-    </div>
-    <div class="scroll">
-      ${cs.map(c=>`<div class="row" data-gc="${c.id}"><div class="meta-col"><div class="title">${esc(c.name)}</div><div class="sub">${esc(c.last||"")}</div></div><span>›</span></div>`).join("")||'<div class="empty">কোনো চ্যাট নেই।</div>'}
-    </div>
-  `;
-  $("#gBack").onclick=()=>{state.ghostUserId=null;render()};
-  document.querySelectorAll("[data-gc]").forEach(r=>r.onclick=()=>{state.ghostChatId=r.dataset.gc;render()});
-}
-
-function renderGhostChat(){
-  const u=userById(state.ghostUserId);
-  const c=DB.chats.find(x=>x.id===state.ghostChatId);
-  APP.innerHTML=`
-    <div class="ghost-banner">👻 GHOST CHAT VIEW — ${esc(u.user)}</div>
-    <div class="topbar">
-      <button class="icon-btn" id="gcBack">‹</button>
-      <b>${esc(c?.name||"Chat")}</b>
-    </div>
-    <div class="scroll msg-wrap">
-      ${(c?.msgs||[]).map(m=>`<div class="bubble ${m.from===u.id?"me":""}">${esc(m.text)}<div class="time">${fmtTime(m.at)}</div></div>`).join("")}
-    </div>
-  `;
-  $("#gcBack").onclick=()=>{state.ghostChatId=null;render()};
-}
-
-function renderSettings(){
-  APP.innerHTML=`
-    <div class="topbar"><b>সেটিংস</b></div>
-    <div class="scroll">
-      <div class="card">
-        <b>থিম ও অ্যাকসেন্ট</b>
-        <button class="btn full" id="modeBtn">${localStorage.mk_light==="1"?"🌙 Dark Mode":"☀️ Light Mode"}</button>
-        <div class="pill-row">
-          ${ACCENTS.map(([name,a,b])=>`<button class="pill" data-acc="${a},${b}">${name}</button>`).join("")}
-        </div>
-      </div>
-      <div class="card">
-        <b>Firestore Rules Sync</b>
-        <p class="sub" style="white-space:normal;margin-top:4px">আপনার rules_v4.txt এবং config.js যুক্ত করলে লাইভ Firestore মোডে চলবে; এখন লোকাল ডেমো ডেটা সক্রিয় আছে।</p>
-        <button class="btn danger full" id="resetDemo">Demo ডেটা রিসেট</button>
-      </div>
-    </div>
-    ${navHTML("settings")}
-  `;
-  bindNav();
-  $("#modeBtn").onclick=()=>{localStorage.mk_light=localStorage.mk_light==="1"?"0":"1";applyTheme();renderSettings()};
-  document.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{localStorage.mk_accent=b.dataset.acc;applyTheme();toast("থিম বদলেছে")});
-  $("#resetDemo").onclick=()=>{DB=seed();saveDB();toast("রিসেট হয়েছে");render()};
-}
-
-// Auto-connect Firebase if config.js is present
-const cfgScript=document.createElement("script");
-cfgScript.src="config.js";
-cfgScript.onload=()=>{
-  if(window.CFG && window.firebase){
-    try{
-      firebase.initializeApp(window.CFG,"mk_pro");
-      DB.mode="firestore";
-      toast("Firebase CFG detected");
-    }catch{}
+  if(!readOnly){
+    $("#f").onsubmit=async e=>{
+      e.preventDefault();
+      const inp=$("#t"),t=inp.value.trim();if(!t)return;
+      inp.value="";
+      const at=Date.now();
+      const members=chatId.split("_");
+      await db.collection("cc").doc(chatId).set({m:members,at,last:t.slice(0,60)},{merge:true});
+      await db.collection("cc").doc(chatId).collection("msg").add({f:me.uid,k:"text",t,d:"",at});
+    };
   }
-  render();
-};
-cfgScript.onerror=()=>render();
-document.head.append(cfgScript);
+}
+
+async function renderAdmin(){
+  if(unsubMsgs){unsubMsgs();unsubMsgs=null}
+  const snap=await db.collection("acc").get();
+  const rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.id!==me.uid);
+  APP.innerHTML=`<div class="topbar"><button class="btn" id="bk">‹</button><b>Admin & Ghost Mode</b></div><div class="scroll">
+    ${rows.map(a=>`<div class="row"><div class="meta"><b>${esc(a.n||a.u)}</b><small>@${esc(a.u)} • ${a.ok?"Approved":"Pending"}</small></div>
+      <button class="btn" data-gh="${esc(a.pid||a.id)}" data-u="${esc(a.u)}">👁️</button>
+      <button class="btn primary" data-ok="${esc(a.id)}" data-v="${!a.ok}">${a.ok?"Revoke":"Approve"}</button>
+    </div>`).join("")||`<div class="card">No other accounts.</div>`}
+  </div>`;
+  $("#bk").onclick=renderChats;
+  document.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{
+    await db.collection("acc").doc(b.dataset.ok).update({ok:b.dataset.v==="true"});
+    renderAdmin();
+  });
+  document.querySelectorAll("[data-gh]").forEach(b=>b.onclick=async()=>{
+    const target=b.dataset.gh,uname=b.dataset.u;
+    const cs=await db.collection("cc").where("m","array-contains",target).get();
+    APP.innerHTML=`<div class="topbar"><button class="btn" id="bk">‹</button><b>👻 ${esc(uname)} chats</b></div><div class="scroll">
+      ${cs.docs.map(d=>`<div class="row" data-gc="${esc(d.id)}"><div class="meta"><b>${esc(d.id)}</b><small>${esc(d.data().last||"")}</small></div></div>`).join("")||`<div class="card">No chats.</div>`}
+    </div>`;
+    $("#bk").onclick=renderAdmin;
+    document.querySelectorAll("[data-gc]").forEach(r=>r.onclick=()=>openChat(r.dataset.gc,uname+" / "+r.dataset.gc,true));
+  });
+}
+
+auth.onAuthStateChanged(async u=>{
+  if(unsubChats){unsubChats();unsubChats=null}
+  me=u;
+  if(!u)return renderAuth();
+  const accRef=db.collection("acc").doc(u.uid);
+  let accSnap=await accRef.get();
+  if(!accSnap.exists && isBoss()){
+    await accRef.set({u:"mk_ahmed20",n:"MK Ahmed",pid:u.uid,ok:true,reset:false,e:u.email,at:Date.now()});
+    accSnap=await accRef.get();
+  }
+  const acc=accSnap.data();
+  if(!acc?.ok && !isBoss())return renderWait(acc);
+  await db.collection("cu").doc(u.uid).set({u:acc?.u||u.email.split("@")[0],n:acc?.n||u.email.split("@")[0],ph:"",seen:Date.now()},{merge:true}).catch(()=>{});
+  unsubChats=db.collection("cc").where("m","array-contains",u.uid).onSnapshot(snap=>{
+    chats=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));
+    if(!activeChat)renderChats();
+  },e=>alert(e.message));
+});
 </script>
 </body>
 </html>
