@@ -30,6 +30,9 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1
 .composer input{flex:1;margin:0;border-radius:999px;padding:10px 14px}
 .err{color:#fca5a5;font-size:13px;margin-top:6px}
 .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;background:rgba(16,185,129,.18);color:#6ee7b7}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
+.tabs button.active{background:var(--accent);color:#fff;border-color:transparent}
 </style>
 </head>
 <body>
@@ -43,43 +46,76 @@ const $=s=>document.querySelector(s),APP=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const cfg=window.CFG||window.FIREBASE_CONFIG;
 
-if(!cfg || !cfg.apiKey || String(cfg.apiKey).startsWith("PASTE_") || String(cfg.apiKey).startsWith("YOUR_")){
-  APP.innerHTML=`<div class="topbar"><b>MK Chat Live</b></div><div class="scroll"><div class="card">
-    <h3>config.js incomplete</h3>
-    <p style="color:var(--muted)">Demo mode disabled. <code>index.html</code>-er pashe <code>config.js</code>-e real Firebase Web App credentials boshie reload korun.</p>
+function renderSetupForm(reason=""){
+  APP.innerHTML=`<div class="topbar"><b>MK Chat Live Setup</b><span class="pill">NO DEMO</span></div>
+  <div class="scroll"><div class="card">
+    <h3>Firebase Config Setup</h3>
+    <p style="color:var(--muted);font-size:13px">${esc(reason||"config.js pawa jayni ba incomplete. Ekhanei config paste kore save korun (ei browser-e) ba repo-r config.js update korun.")}</p>
+    <textarea class="input" id="cfgJson" rows="7" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+    <button class="btn primary full" id="saveCfg">Save & Connect Live</button>
+    <button class="btn full" id="clearCfg">Clear Saved Config</button>
   </div></div>`;
+  $("#saveCfg").onclick=()=>{
+    const raw=$("#cfgJson").value.trim().replace(/^const\s+\w+\s*=\s*/,"").replace(/;$/,"");
+    try{
+      const parsed=(new Function("return ("+raw+")"))();
+      if(!parsed || !parsed.apiKey)return alert("Invalid config");
+      localStorage.setItem("mk_live_cfg",JSON.stringify(parsed));
+      location.reload();
+    }catch(e){alert("Parse error: "+e.message)}
+  };
+  $("#clearCfg").onclick=()=>{localStorage.removeItem("mk_live_cfg");location.reload();};
+}
+
+let activeCfg=cfg;
+if(!activeCfg || !activeCfg.apiKey || String(activeCfg.apiKey).startsWith("PASTE_") || String(activeCfg.apiKey).startsWith("YOUR_")){
+  try{
+    const saved=JSON.parse(localStorage.getItem("mk_live_cfg")||"null");
+    if(saved && saved.apiKey)activeCfg=saved;
+  }catch{}
+}
+if(!activeCfg || !activeCfg.apiKey){
+  renderSetupForm("config.js incomplete");
   throw new Error("Missing Firebase CFG");
 }
 
-const app=firebase.apps.find(a=>a.name==="mk_live")||firebase.initializeApp(cfg,"mk_live");
+const app=firebase.apps.find(a=>a.name==="mk_live")||firebase.initializeApp(activeCfg,"mk_live");
 const auth=app.auth(),db=app.firestore();
-let me=null,chats=[],activeChat=null,unsubChats=null,unsubMsgs=null;
+let me=null,chats=[],activeChat=null,unsubChats=null,unsubMsgs=null,authTab="login";
 
 const cidOf=other=>[me.uid,other].sort().join("_");
 const isBoss=()=>me && me.email==="mk_ahmed20@chat.invalid";
 
 function renderAuth(errMsg=""){
-  APP.innerHTML=`<div class="topbar"><b>MK Chat Live</b><span class="pill">LIVE</span></div><div class="scroll"><div class="card">
-    <h3>Sign in / Register</h3>
+  APP.innerHTML=`<div class="topbar"><b>MK Chat Live</b><span class="pill">LIVE</span></div>
+  <div class="scroll"><div class="card">
+    <div class="tabs">
+      <button class="${authTab==="login"?"active":""}" id="tLogin">Log in</button>
+      <button class="${authTab==="reg"?"active":""}" id="tReg">Register</button>
+    </div>
     <input class="input" id="em" placeholder="Email (e.g. mk_ahmed20@chat.invalid)">
     <input class="input" id="pw" type="password" placeholder="Password (min 8 chars)">
-    <button class="btn primary full" id="loginBtn">Log in</button>
-    <button class="btn full" id="regBtn">Create account (pending approval)</button>
+    <button class="btn primary full" id="submitAuth">${authTab==="login"?"Log in":"Create account"}</button>
     ${errMsg?`<div class="err">${esc(errMsg)}</div>`:""}
+    <button class="btn full" id="resetCfg">Change / Reset Config</button>
   </div></div>`;
-  $("#loginBtn").onclick=async()=>{
-    try{await auth.signInWithEmailAndPassword($("#em").value.trim(),$("#pw").value)}
-    catch(e){renderAuth(e.message)}
-  };
-  $("#regBtn").onclick=async()=>{
+  $("#tLogin").onclick=()=>{authTab="login";renderAuth()};
+  $("#tReg").onclick=()=>{authTab="reg";renderAuth()};
+  $("#resetCfg").onclick=()=>renderSetupForm("Update local config override");
+  $("#submitAuth").onclick=async()=>{
     const em=$("#em").value.trim().toLowerCase(),pw=$("#pw").value;
-    if(!em.endsWith("@chat.invalid"))return renderAuth("Use *@chat.invalid email format");
+    if(!em||!pw)return renderAuth("Email ar password din");
     try{
-      const cred=await auth.createUserWithEmailAndPassword(em,pw);
-      const u=em.split("@")[0];
-      await db.collection("acc").doc(cred.user.uid).set({
-        u,n:u,pid:cred.user.uid,ok:false,reset:false,e:em,at:Date.now()
-      });
+      if(authTab==="login"){
+        await auth.signInWithEmailAndPassword(em,pw);
+      }else{
+        if(!em.endsWith("@chat.invalid"))return renderAuth("Use *@chat.invalid email format");
+        const cred=await auth.createUserWithEmailAndPassword(em,pw);
+        const u=em.split("@")[0];
+        await db.collection("acc").doc(cred.user.uid).set({
+          u,n:u,pid:cred.user.uid,ok:false,reset:false,e:em,at:Date.now()
+        });
+      }
     }catch(e){renderAuth(e.message)}
   };
 }

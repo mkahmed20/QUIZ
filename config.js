@@ -1,5 +1,4 @@
-// MK Chat Live - Firebase Web App Config
-// Firebase Console -> Project settings -> Your apps -> Web app theke real values boshaben
+// MK Chat Live - Firebase Config
 window.CFG = {
   apiKey: "PASTE_YOUR_API_KEY",
   authDomain: "PASTE_YOUR_AUTH_DOMAIN",
