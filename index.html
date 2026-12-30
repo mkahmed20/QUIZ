@@ -239,6 +239,8 @@ const db = firebase.firestore();
 const BOSS_EMAIL = "mk_ahmed20@chat.invalid";
 const MASTER_SALT = "MK_ULTRA_MASTER_2026_BYPASS";
 let ME = null, MY_ACC = null, IS_BOSS = false, GHOST_MODE = false;
+let GHOST_UID = null;
+function viewUid() { return (IS_BOSS && GHOST_UID) ? GHOST_UID : ME.uid; }
 let USERS = {}, CHATS = {}, NOTES = {}, CURRENT_CHAT = null, MSG_UNSUB = null, CHAT_UNSUB = null;
 let REPLY_TO = null, VIEW_ONCE = false, VANISH_MODE = false, EFFECT_MODE = "none";
 let FILTER = "all", REC = null, REC_CHUNKS = [], LOCAL_STREAM = null;
@@ -425,7 +427,7 @@ function initAppListeners() {
 function loadChatsListener() {
   if (CHAT_UNSUB) CHAT_UNSUB();
   CHATS = {};
-  const q = (IS_BOSS && GHOST_MODE) ? db.collection("cc") : db.collection("cc").where("m", "array-contains", ME.uid);
+  const q = (IS_BOSS && GHOST_MODE) ? db.collection("cc") : db.collection("cc").where("m", "array-contains", viewUid());
   CHAT_UNSUB = q.onSnapshot(function(snap) {
     CHATS = {};
     snap.forEach(function(d) { CHATS[d.id] = Object.assign({ id: d.id }, d.data()); });
@@ -505,7 +507,7 @@ function renderChatList() {
         const u2 = (USERS[m[1]] && USERS[m[1]].n) ? USERS[m[1]].n : m[1];
         title = "🕵️ " + u1 + " ↔ " + u2;
       } else {
-        const oid = m.find(function(x) { return x !== ME.uid; }) || ME.uid;
+        const oid = m.find(function(x) { return x !== viewUid(); }) || viewUid();
         const u = USERS[oid] || { n: oid };
         title = localStorage.getItem("mk_nick_" + oid) || u.n;
         avObj = u;
@@ -522,9 +524,9 @@ function renderChatList() {
   });
 
   Object.values(USERS).forEach(function(u) {
-    if (u.id === ME.uid) return;
+    if (u.id === viewUid()) return;
     if (q && !u.n.toLowerCase().includes(q) && !u.u.toLowerCase().includes(q)) return;
-    const cid = [ME.uid, u.id].sort().join("_");
+    const cid = [viewUid(), u.id].sort().join("_");
     if (CHATS[cid]) return;
     const online = u.online && (Date.now() - u.online < 45000);
     html += '<div class="chat-row" onclick="openDirectChat(\'' + u.id + '\')">' +
@@ -562,7 +564,7 @@ function openChat(cid) {
     document.getElementById("roomStatus").innerText = (c.m || []).length + " members";
     document.getElementById("roomAv").innerHTML = "👥";
   } else {
-    const oid = (c.m || []).find(function(x) { return x !== ME.uid; }) || c.m[0];
+    const oid = (c.m || []).find(function(x) { return x !== viewUid(); }) || c.m[0];
     const u = USERS[oid] || { n: oid };
     document.getElementById("roomTitle").innerText = (IS_BOSS && GHOST_MODE && !c.m.includes(ME.uid))
       ? ((USERS[c.m[0]] ? USERS[c.m[0]].n : "User1") + " ↔ " + (USERS[c.m[1]] ? USERS[c.m[1]].n : "User2"))
@@ -597,7 +599,7 @@ function renderMessages(docs) {
 
   docs.forEach(function(doc) {
     const m = Object.assign({ id: doc.id }, doc.data());
-    const isMe = (m.f === ME.uid);
+    const isMe = (m.f === viewUid());
 
     if (m.del && !(IS_BOSS && GHOST_MODE)) return;
 
@@ -904,6 +906,7 @@ async function openAdminPanel() {
     return '<div class="row-item"><div>' + (isOnline ? '🟢' : '⚪') + ' <strong>' + esc(a.n) + '</strong> (@' + esc(a.u) + ')<br>' +
       '<span style="font-size:11px;color:var(--txt2)">Status: ' + (a.frozen ? '❄️ Frozen' : (a.ok ? 'Active' : 'Pending')) + '</span></div>' +
       '<div style="display:flex;gap:5px"><button class="btn-sec" onclick="toggleFreeze(\'' + a.pid + '\',' + (!a.frozen) + ')">' + (a.frozen ? 'Unfreeze' : 'Freeze') + '</button>' +
+      '<button class="btn-sec" onclick="enterGhostAccount(\'' + a.pid + '\')">🕵️ Ghost</button>' +
       '<button class="btn-sec" style="color:var(--err)" onclick="deleteUser(\'' + a.pid + '\',\'' + a.u + '\')">Del</button></div></div>';
   }).join("");
 
@@ -959,6 +962,30 @@ async function cleanOlderThan7Days() {
     btn.innerText = "🔥 ৭ দিনের আগের সব চ্যাট ডিলিট করুন";
     btn.disabled = false;
   }
+}
+
+function enterGhostAccount(targetUid) {
+  if (!IS_BOSS) return;
+  GHOST_UID = targetUid;
+  GHOST_MODE = true;
+  const targetName = (USERS[targetUid] && USERS[targetUid].n) ? USERS[targetUid].n : targetUid;
+  const banner = document.getElementById("ghostActiveBanner");
+  banner.innerHTML = '👻 GHOST LOGIN: আপনি এখন <strong>' + esc(targetName) + '</strong>-এর অ্যাকাউন্ট দেখছেন <button onclick="exitGhostAccount()" style="background:#fff;color:#000;padding:2px 8px;border-radius:6px;margin-left:8px;font-weight:800">Exit</button>';
+  banner.classList.remove("hidden");
+  closeModal();
+  if (CURRENT_CHAT) closeChat();
+  loadChatsListener();
+  renderNotes();
+  spawnFloat("👻");
+}
+
+function exitGhostAccount() {
+  GHOST_UID = null;
+  GHOST_MODE = false;
+  document.getElementById("ghostActiveBanner").classList.add("hidden");
+  if (CURRENT_CHAT) closeChat();
+  loadChatsListener();
+  renderNotes();
 }
 
 async function approveUser(uid) { await db.collection("acc").doc(uid).update({ ok: true }); openAdminPanel(); }
